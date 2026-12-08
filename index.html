@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mohamed Younis | مطوّر أنظمة ERP وبرامج مخصصة</title>
-<meta name="description" content="محمد يونس — مطوّر أنظمة ERP وبرامج مخصصة أوفلاين وأونلاين. خبرة أكثر من 6 سنوات وأكثر من 20 مشروع للمصانع والشركات الخدمية.">
-<meta property="og:title" content="Mohamed Younis | مطوّر أنظمة ERP">
-<meta property="og:description" content="أنظمة ERP وبرامج مخصصة للمصانع والشركات الخدمية — +6 سنوات خبرة، +20 مشروع.">
-<meta property="og:image" content="assets/mohamed-younis.jpg">
+<title>Mohamed Younis | ERP & Odoo Developer</title>
+<meta name="description" content="Mohamed Younis — ERP & Odoo developer (v13 → latest). Custom offline & online business software. 6+ years, 20+ projects in Egypt, Saudi Arabia, UAE and Tunisia. | محمد يونس — مطوّر أنظمة ERP و Odoo.">
+<meta property="og:title" content="Mohamed Younis | ERP & Odoo Developer">
+<meta property="og:description" content="ERP, Odoo, SAP & QuickBooks projects — 6+ years, 20+ projects. أنظمة ERP وبرامج مخصصة للمصانع والشركات.">
+<meta property="og:image" content="https://moyounis-ux.github.io/assets/mohamed-younis.jpg">
 <meta name="theme-color" content="#070b18">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%237c3aed'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>MY</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,53 +16,48 @@
 <style>
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 :root{
-  --bg:#070b18;
-  --text:#eef2ff; --muted:#a3acc9;
-  --v:#8b5cf6; --c:#22d3ee; --o:#fb923c; --p:#f472b6;
-  --glass:rgba(255,255,255,.06); --glass2:rgba(255,255,255,.1);
-  --stroke:rgba(255,255,255,.12); --stroke2:rgba(255,255,255,.22);
-  --blur:blur(18px) saturate(160%);
-  --radius:24px;
+  --bg:#070b18;--text:#eef2ff;--muted:#a3acc9;
+  --v:#8b5cf6;--c:#22d3ee;--o:#fb923c;--p:#f472b6;
+  --glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);
+  --stroke:rgba(255,255,255,.12);--stroke2:rgba(255,255,255,.22);
+  --blur:blur(18px) saturate(160%);--radius:24px;
   --grad:linear-gradient(120deg,var(--c),var(--v) 50%,var(--p));
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:hidden}
 @supports(overflow:clip){html,body{overflow-x:clip}}
-body{font-family:'Readex Pro','Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;overflow-x:hidden}
+body{font-family:'Readex Pro','Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 img{max-width:100%}
 ::selection{background:var(--v);color:#fff}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:linear-gradient(var(--c),var(--v));border-radius:10px}
+body.switching main,body.switching header{animation:langFade .5s ease}
+@keyframes langFade{from{opacity:.2;filter:blur(6px)}}
 
-/* ===== Animated background ===== */
+/* background */
 .bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
 .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 22s ease-in-out infinite alternate}
 .b1{width:520px;height:520px;background:var(--v);top:-120px;right:-80px}
 .b2{width:460px;height:460px;background:var(--c);bottom:-140px;left:-100px;animation-delay:-6s;opacity:.4}
 .b3{width:380px;height:380px;background:var(--p);top:40%;left:35%;animation-delay:-12s;opacity:.28}
 .b4{width:300px;height:300px;background:var(--o);top:15%;left:5%;animation-delay:-3s;opacity:.22}
-@keyframes float{
-  0%{transform:translate(0,0) scale(1)}
-  33%{transform:translate(80px,60px) scale(1.15)}
-  66%{transform:translate(-60px,100px) scale(.9)}
-  100%{transform:translate(40px,-60px) scale(1.05)}
-}
+@keyframes float{0%{transform:translate(0,0) scale(1)}33%{transform:translate(80px,60px) scale(1.15)}66%{transform:translate(-60px,100px) scale(.9)}100%{transform:translate(40px,-60px) scale(1.05)}}
 .grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
   background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
   background-size:60px 60px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
 .cursor-glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;
   background:radial-gradient(circle,rgba(139,92,246,.22),transparent 65%);transform:translate(-50%,-50%);left:-500px;top:-500px}
 
-/* ===== Glass base ===== */
+/* glass */
 .glass{background:var(--glass);border:1px solid var(--stroke);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
   border-radius:var(--radius);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.25)}
 .spot{position:relative;overflow:hidden}
 .spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
   background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.12),transparent 45%)}
 .spot:hover::after{opacity:1}
-.tilt{transform-style:preserve-3d;transition:transform .25s ease,border-color .3s,box-shadow .3s,opacity .8s cubic-bezier(.2,.8,.2,1),filter .8s;will-change:transform}
+.tilt{transform-style:preserve-3d;will-change:transform}
 .tilt:hover{border-color:var(--stroke2);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.35),0 0 0 1px rgba(139,92,246,.25)}
 
 .wrap{max-width:1180px;margin:auto;padding:0 22px}
@@ -73,7 +68,7 @@ section{padding:110px 0;position:relative}
 h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;line-height:1.35;margin-bottom:12px}
 .gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:200% center}}
-.sub{color:var(--muted);max-width:640px;margin-bottom:48px;font-size:1.05rem}
+.sub{color:var(--muted);max-width:660px;margin-bottom:48px;font-size:1.05rem}
 .center{text-align:center}.center .sub{margin-inline:auto}
 
 /* buttons */
@@ -86,9 +81,9 @@ h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;line-height:1.35;margin-bo
 .btn:hover::before{left:140%}
 .btn.ghost{background:var(--glass);border:1px solid var(--stroke2);backdrop-filter:var(--blur);box-shadow:none}
 .btn.ghost:hover{background:var(--glass2);box-shadow:0 0 30px rgba(34,211,238,.2)}
-.btn.sm{padding:10px 20px;font-size:.92rem;border-radius:13px}
+.btn.sm{padding:10px 20px;font-size:.92rem;border-radius:13px;white-space:nowrap}
 
-/* ===== Preloader ===== */
+/* loader */
 .loader{position:fixed;inset:0;z-index:999;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
 .loader.done{opacity:0;visibility:hidden}
 .loader .ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1.6rem;position:relative}
@@ -97,16 +92,22 @@ h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;line-height:1.35;margin-bo
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 1s linear infinite}
 @keyframes rot{to{--ang:360deg}}
 
-/* ===== Progress + Nav ===== */
-.progress{position:fixed;top:0;right:0;height:3px;width:0;z-index:60;background:var(--grad);box-shadow:0 0 12px var(--v)}
-nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(1140px,calc(100% - 24px));
-  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 18px;transition:top .3s}
+/* nav */
+.progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;z-index:60;background:var(--grad);box-shadow:0 0 12px var(--v)}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(1160px,calc(100% - 24px));
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;transition:top .3s}
 nav.scrolled{top:8px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;direction:ltr}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;direction:ltr;white-space:nowrap}
 .logo b{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--grad);font-size:.95rem;color:#fff}
-.links{display:flex;gap:4px}
-.links a{padding:8px 14px;border-radius:12px;color:var(--muted);font-size:.95rem;font-weight:500;transition:.25s}
+.links{display:flex;gap:2px}
+.links a{padding:8px 12px;border-radius:12px;color:var(--muted);font-size:.92rem;font-weight:500;transition:.25s;white-space:nowrap}
 .links a:hover,.links a.active{color:#fff;background:var(--glass2)}
+.nav-end{display:flex;align-items:center;gap:8px}
+.lang{height:42px;min-width:56px;padding:0 12px;border-radius:12px;background:var(--glass2);border:1px solid var(--stroke2);font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:6px;transition:.3s}
+.lang:hover{border-color:var(--c);box-shadow:0 0 20px rgba(34,211,238,.3)}
+.lang span{display:inline-block;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.lang:hover span{transform:rotate(360deg)}
 .burger{display:none;width:42px;height:42px;border-radius:12px;background:var(--glass2);place-items:center}
 .burger span{display:block;width:18px;height:2px;background:#fff;border-radius:2px;position:relative;transition:.3s}
 .burger span::before,.burger span::after{content:"";position:absolute;right:0;width:18px;height:2px;background:#fff;border-radius:2px;transition:.3s}
@@ -115,8 +116,8 @@ nav.open .burger span{background:transparent}
 nav.open .burger span::before{top:0;transform:rotate(45deg)}
 nav.open .burger span::after{top:0;transform:rotate(-45deg)}
 
-/* ===== Hero ===== */
-.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 80px;overflow:clip}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 80px;overflow:clip;position:relative}
 .hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:50px;align-items:center}
 .status{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font-size:.9rem}
 .pulse{width:9px;height:9px;border-radius:50%;background:#22c55e;position:relative}
@@ -124,17 +125,19 @@ nav.open .burger span::after{top:0;transform:rotate(-45deg)}
 @keyframes ping{to{transform:scale(3);opacity:0}}
 .hello{margin:22px 0 6px;color:var(--muted);font-size:1.1rem}
 .hello b{color:#fff;font-weight:600}
-.hello span{direction:ltr;display:inline-block;margin-inline-start:8px;font-weight:600;color:var(--c)}
-.hero h1{font-size:clamp(2.1rem,5.2vw,3.6rem);font-weight:700;line-height:1.35}
+.hello .en{direction:ltr;display:inline-block;font-weight:600;color:var(--c)}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.5rem);font-weight:700;line-height:1.35}
 .type{display:block;min-height:1.4em}
 .type .caret{display:inline-block;width:3px;height:.9em;background:var(--c);margin-inline-start:4px;vertical-align:-0.08em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.hero p.lead{color:var(--muted);font-size:1.1rem;max-width:560px;margin:18px 0 32px}
+.hero p.lead{color:var(--muted);font-size:1.1rem;max-width:570px;margin:18px 0 22px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.hero-tags span{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.85rem;background:var(--glass);border:1px solid var(--stroke)}
+.hero-tags img{width:18px;height:18px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
 .split .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);filter:blur(8px);animation:wordIn .8s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes wordIn{to{opacity:1;transform:none;filter:none}}
 
-/* photo + orbit */
 .visual{--size:min(380px,74vw);position:relative;justify-self:center;width:var(--size);aspect-ratio:1}
 .frame{position:absolute;inset:0;border-radius:36px;padding:3px;overflow:hidden;animation:bob 6s ease-in-out infinite}
 .frame::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from var(--ang),var(--c),var(--v),var(--p),var(--o),var(--c));animation:rot 6s linear infinite}
@@ -143,10 +146,10 @@ nav.open .burger span::after{top:0;transform:rotate(-45deg)}
 .orbit{position:absolute;inset:-58px;border-radius:50%;border:1px dashed rgba(255,255,255,.14);animation:spin 40s linear infinite;pointer-events:none}
 .orbit .o{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px;
   transform:rotate(var(--a)) translate(calc(var(--size) / 2 + 58px)) rotate(calc(-1 * var(--a)))}
-.orbit .o div{width:100%;height:100%;border-radius:18px;display:grid;place-items:center;animation:spin 40s linear infinite reverse;background:rgba(255,255,255,.88)}
+.orbit .o div{width:100%;height:100%;border-radius:18px;display:grid;place-items:center;animation:spin 40s linear infinite reverse;background:rgba(255,255,255,.9);box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .orbit .o img{width:30px;height:30px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.badge-f{background:rgba(14,19,40,.78)!important;position:absolute;padding:10px 16px;border-radius:16px;font-weight:600;font-size:.9rem;white-space:nowrap;z-index:2;animation:bob 5s ease-in-out infinite}
+.badge-f{position:absolute;padding:10px 16px;border-radius:16px;font-weight:600;font-size:.9rem;white-space:nowrap;z-index:2;animation:bob 5s ease-in-out infinite;background:rgba(14,19,40,.8)!important}
 .badge-f small{display:block;color:var(--muted);font-weight:400;font-size:.75rem}
 .bf1{top:10%;left:-16%;animation-delay:-1s;direction:ltr;text-align:left}
 .bf2{bottom:8%;right:-12%;animation-delay:-3s}
@@ -154,24 +157,24 @@ nav.open .burger span::after{top:0;transform:rotate(-45deg)}
 .mouse::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.6s infinite}
 @keyframes wheel{to{transform:translateY(12px);opacity:0}}
 
-/* ===== Stats ===== */
+/* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .stat{padding:26px;text-align:center}
-.stat b{display:block;font-size:2.6rem;font-weight:700;line-height:1.2}
+.stat b{display:block;font-size:2.6rem;font-weight:700;line-height:1.2;direction:ltr}
 .stat span{color:var(--muted);font-size:.95rem}
 
-/* ===== Marquee ===== */
+/* marquee */
 .marquee{overflow:hidden;padding:26px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);direction:ltr}
-.track{display:flex;gap:18px;width:max-content;animation:scroll 35s linear infinite}
+.track{display:flex;gap:18px;width:max-content;animation:scroll 40s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
 @keyframes scroll{to{transform:translateX(-50%)}}
 .pill{display:flex;align-items:center;gap:12px;padding:12px 22px;border-radius:18px;white-space:nowrap;font-weight:600}
 .pill img{width:28px;height:28px;background:#fff;border-radius:8px;padding:3px}
 .pill .em{font-size:1.4rem}
 
-/* ===== Bento services ===== */
+/* bento */
 .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.bento .card{padding:30px}
+.card{padding:30px}
 .bento .wide{grid-column:span 2}
 .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;margin-bottom:18px;
   background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(139,92,246,.25));border:1px solid var(--stroke);transition:transform .4s}
@@ -181,7 +184,32 @@ nav.open .burger span::after{top:0;transform:rotate(-45deg)}
 .mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .mini span{font-size:.8rem;padding:4px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--stroke)}
 
-/* ===== Projects ===== */
+/* platforms */
+.plats{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px}
+.plat{padding:32px;display:flex;flex-direction:column}
+.plat .pl{width:84px;height:84px;border-radius:24px;background:#fff;display:grid;place-items:center;margin-bottom:20px;box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.plat:hover .pl{transform:rotate(-10deg) scale(1.08)}
+.plat .pl img{width:54px;height:54px}
+.plat h3{font-size:1.4rem;font-weight:700;margin-bottom:6px;direction:ltr;text-align:start}
+.plat p{color:var(--muted);font-size:.97rem}
+.vers{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;direction:ltr}
+.vers span{padding:6px 12px;border-radius:12px;font-weight:600;font-size:.85rem;background:var(--glass2);border:1px solid var(--stroke);
+  opacity:0;transform:scale(.5);transition:.4s cubic-bezier(.3,1.6,.5,1)}
+.rv.in .vers span{opacity:1;transform:none}
+.vers span.latest{background:linear-gradient(135deg,#714B67,#a46b94);border-color:transparent}
+.vers .arrow{background:none;border:0;color:var(--c);padding:6px 2px}
+
+/* experience */
+.exp{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.job{padding:28px;display:flex;gap:20px;align-items:flex-start}
+.job .jl{width:64px;height:64px;flex:none;border-radius:20px;display:grid;place-items:center;font-weight:700;font-size:1.05rem;direction:ltr;box-shadow:0 10px 25px rgba(0,0,0,.35)}
+.job .jl img{width:40px;height:40px}
+.job h3{font-size:1.18rem;font-weight:600;line-height:1.5}
+.job .where{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.job .where span{font-size:.78rem;padding:3px 10px;border-radius:999px;background:rgba(34,211,238,.12);color:var(--c);border:1px solid rgba(34,211,238,.25)}
+.job p{color:var(--muted);font-size:.95rem}
+
+/* projects */
 .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .proj{padding:28px;cursor:pointer;display:flex;flex-direction:column}
 .proj .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
@@ -192,12 +220,13 @@ nav.open .burger span::after{top:0;transform:rotate(-45deg)}
 .proj .more{margin-top:18px;display:flex;align-items:center;gap:8px;color:var(--c);font-weight:600;font-size:.92rem}
 .proj .more i{transition:transform .3s;font-style:normal}
 .proj:hover .more i{transform:translateX(-6px)}
+[dir=ltr] .proj:hover .more i{transform:translateX(6px)}
 
-/* ===== Configurator ===== */
+/* configurator */
 .config{padding:36px}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,42%),1fr));gap:12px;margin:26px 0}
 .mod{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--stroke);
-  transition:.25s;text-align:right;user-select:none;animation:msgIn .4s both}
+  transition:.25s;text-align:start;user-select:none;animation:msgIn .4s both}
 .mod:hover{background:var(--glass2);transform:translateY(-2px)}
 .mod .chk{width:22px;height:22px;border-radius:7px;border:2px solid var(--stroke2);display:grid;place-items:center;flex:none;transition:.25s;font-size:.75rem}
 .mod.on{background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(139,92,246,.2));border-color:rgba(139,92,246,.6);box-shadow:0 0 24px rgba(139,92,246,.25)}
@@ -209,29 +238,29 @@ nav.open .burger span::after{top:0;transform:rotate(-45deg)}
 .sector-tabs button{padding:8px 16px;border-radius:12px;background:var(--glass);border:1px solid var(--stroke);font-size:.9rem;transition:.25s}
 .sector-tabs button.on,.sector-tabs button:hover{background:var(--glass2);border-color:var(--c)}
 
-/* ===== Tech grid ===== */
-.tech{display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
-.t{padding:22px 10px;text-align:center;direction:ltr}
+/* tech */
+.tech{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.t{padding:22px 10px;text-align:center}
 .t .lg{width:66px;height:66px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;font-size:1.9rem;
   background:rgba(255,255,255,.92);box-shadow:0 10px 25px rgba(0,0,0,.3);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
 .t:hover .lg{transform:translateY(-6px) rotate(360deg)}
 .t .lg img{width:40px;height:40px}
 .t b{display:block;font-weight:600;font-size:.98rem}
-.t small{display:block;color:var(--muted);font-size:.78rem;direction:rtl}
+.t small{display:block;color:var(--muted);font-size:.78rem}
 
-/* ===== Clients ===== */
-.clients{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+/* clients */
+.clients{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
 .client{padding:24px 14px;text-align:center}
-.client .mk{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;font-weight:700;direction:ltr;font-size:1.15rem;
+.client .mk{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;font-weight:700;direction:ltr;font-size:1.1rem;
   box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .4s}
 .client:hover .mk{transform:scale(1.12) rotate(-6deg)}
 .client h4{font-weight:600;font-size:1rem}
 .client p{color:var(--muted);font-size:.8rem;line-height:1.6}
 
-/* ===== Timeline ===== */
+/* timeline */
 .timeline{position:relative;max-width:820px;margin:auto}
-.line{position:absolute;right:31px;top:0;bottom:0;width:2px;background:var(--stroke)}
-.line i{position:absolute;top:0;right:0;width:100%;height:0;background:linear-gradient(var(--c),var(--v),var(--p));box-shadow:0 0 14px var(--v)}
+.line{position:absolute;inset-inline-start:31px;top:0;bottom:0;width:2px;background:var(--stroke)}
+.line i{position:absolute;top:0;left:0;width:100%;height:0;background:linear-gradient(var(--c),var(--v),var(--p));box-shadow:0 0 14px var(--v)}
 .tstep{position:relative;display:flex;gap:26px;margin-bottom:26px}
 .tstep .n{width:64px;height:64px;flex:none;border-radius:20px;display:grid;place-items:center;font-weight:700;font-size:1.3rem;z-index:1;
   background:#121831;border:1px solid var(--stroke2);transition:.5s}
@@ -240,11 +269,12 @@ nav.open .burger span::after{top:0;transform:rotate(-45deg)}
 .tstep h3{font-weight:600;font-size:1.15rem;margin-bottom:4px}
 .tstep p{color:var(--muted);font-size:.95rem}
 
-/* ===== Contact ===== */
+/* contact */
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
 .contact-info{padding:36px;display:flex;flex-direction:column;gap:14px}
 .cl{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--stroke);transition:.25s}
 .cl:hover{background:var(--glass2);transform:translateX(-6px);border-color:var(--c)}
+[dir=ltr] .cl:hover{transform:translateX(6px)}
 .cl .ci{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.25rem;background:var(--grad);flex:none}
 .cl small{display:block;color:var(--muted);font-size:.8rem}
 .cl span{direction:ltr;display:inline-block;font-weight:500;word-break:break-all}
@@ -254,34 +284,34 @@ form{padding:36px;display:grid;gap:16px}
   color:#fff;font:inherit;outline:none;transition:.25s;resize:vertical}
 .field select{padding:14px 18px;appearance:none}
 .field select option{background:#121831}
-.field label{position:absolute;right:18px;top:14px;color:var(--muted);pointer-events:none;transition:.2s;font-size:.95rem}
+.field label{position:absolute;inset-inline-start:18px;top:14px;color:var(--muted);pointer-events:none;transition:.2s;font-size:.95rem}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--v);box-shadow:0 0 0 4px rgba(139,92,246,.18);background:rgba(255,255,255,.08)}
 .field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:2px;font-size:.72rem;color:var(--c)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--stroke)}
 
-/* ===== Reveal ===== */
+/* reveal */
 .rv{opacity:0;transform:translateY(40px) scale(.97);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1),filter .8s}
 .rv.in{opacity:1;transform:none;filter:none}
 .rv.in.tilt{transition:transform .25s ease,border-color .3s,box-shadow .3s}
 
-/* ===== Toasts ===== */
+/* toasts */
 .toasts{position:fixed;bottom:24px;left:24px;z-index:70;display:flex;flex-direction:column;gap:12px;width:min(360px,calc(100vw - 110px))}
-.toast{padding:16px 18px;border-radius:20px;display:flex;gap:12px;align-items:flex-start;background:rgba(18,24,49,.78);
+.toast{padding:16px 18px;border-radius:20px;display:flex;gap:12px;align-items:flex-start;background:rgba(18,24,49,.8);
   animation:toastIn .6s cubic-bezier(.2,1.4,.4,1) both;position:relative;overflow:hidden}
 .toast.out{animation:toastOut .4s ease forwards}
 @keyframes toastIn{from{opacity:0;transform:translateX(-120%) scale(.9)}}
 @keyframes toastOut{to{opacity:0;transform:translateX(-120%)}}
 .toast .av{width:42px;height:42px;border-radius:14px;overflow:hidden;flex:none;border:2px solid var(--v)}
 .toast .av img{width:100%;height:100%;object-fit:cover}
-.toast b{display:block;font-size:.95rem;margin-bottom:2px}
+.toast b{display:block;font-size:.95rem;margin-bottom:2px;padding-inline-end:14px}
 .toast p{color:var(--muted);font-size:.88rem;line-height:1.6}
 .toast .act{display:inline-block;margin-top:8px;font-size:.85rem;font-weight:600;color:var(--c)}
-.toast .x{position:absolute;top:8px;left:10px;color:var(--muted);font-size:1.1rem;line-height:1}
-.toast .bar{position:absolute;bottom:0;right:0;height:3px;background:var(--grad);animation:bar 9s linear forwards}
+.toast .x{position:absolute;top:8px;inset-inline-end:10px;color:var(--muted);font-size:1.1rem;line-height:1}
+.toast .bar{position:absolute;bottom:0;inset-inline-start:0;height:3px;background:var(--grad);animation:bar 9s linear forwards}
 @keyframes bar{from{width:100%}to{width:0}}
 
-/* ===== Chat widget ===== */
+/* chat */
 .chat-btn{position:fixed;bottom:24px;right:24px;z-index:80;width:64px;height:64px;border-radius:22px;background:var(--grad);display:grid;place-items:center;
   font-size:1.7rem;box-shadow:0 14px 40px rgba(139,92,246,.5);transition:transform .3s}
 .chat-btn:hover{transform:scale(1.08) rotate(-6deg)}
@@ -289,7 +319,7 @@ footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:.9rem
 .chat-btn::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--v);animation:ring 2s infinite}
 @keyframes ring{to{transform:scale(1.5);opacity:0}}
 @keyframes pop{from{transform:scale(0)}}
-.chat{position:fixed;bottom:100px;right:24px;z-index:80;width:min(370px,calc(100vw - 32px));background:rgba(14,19,40,.82);
+.chat{position:fixed;bottom:100px;right:24px;z-index:80;width:min(370px,calc(100vw - 32px));background:rgba(14,19,40,.85);
   transform-origin:bottom right;transform:scale(.6) translateY(30px);opacity:0;visibility:hidden;transition:.35s cubic-bezier(.2,1.3,.4,1);overflow:hidden}
 .chat.open{transform:none;opacity:1;visibility:visible}
 .chat-head{display:flex;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(139,92,246,.25));border-bottom:1px solid var(--stroke)}
@@ -299,8 +329,8 @@ footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:.9rem
 .chat-head small::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e}
 .chat-head .x{margin-inline-start:auto;font-size:1.4rem;color:var(--muted)}
 .chat-body{padding:18px;display:flex;flex-direction:column;gap:10px;max-height:380px;overflow-y:auto}
-.msg{max-width:85%;padding:10px 14px;border-radius:16px 16px 4px 16px;background:var(--glass2);border:1px solid var(--stroke);font-size:.93rem;animation:msgIn .4s cubic-bezier(.2,1.3,.4,1)}
-.msg.me{align-self:flex-end;border-radius:16px 16px 16px 4px;background:linear-gradient(135deg,rgba(34,211,238,.3),rgba(139,92,246,.35))}
+.msg{max-width:85%;align-self:flex-start;padding:10px 14px;border-radius:16px;border-start-start-radius:4px;background:var(--glass2);border:1px solid var(--stroke);font-size:.93rem;animation:msgIn .4s cubic-bezier(.2,1.3,.4,1)}
+.msg.me{align-self:flex-end;border-radius:16px;border-end-end-radius:4px;background:linear-gradient(135deg,rgba(34,211,238,.3),rgba(139,92,246,.35))}
 @keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(.9)}}
 .typing{display:flex;gap:4px;padding:14px}
 .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1.2s infinite}
@@ -310,13 +340,12 @@ footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:.9rem
 .quick button{padding:8px 14px;border-radius:12px;background:var(--glass);border:1px solid var(--c);font-size:.86rem;transition:.2s}
 .quick button:hover{background:rgba(34,211,238,.18)}
 
-/* ===== Modal ===== */
-.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(3,6,15,.6);backdrop-filter:blur(8px);
-  opacity:0;visibility:hidden;transition:.3s}
+/* modal */
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(3,6,15,.6);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.3s}
 .modal.open{opacity:1;visibility:visible}
-.modal .box{width:min(560px,100%);padding:34px;background:rgba(18,24,49,.88);transform:scale(.85) translateY(30px);transition:.4s cubic-bezier(.2,1.3,.4,1);position:relative;max-height:90vh;overflow:auto}
+.modal .box{width:min(560px,100%);padding:34px;background:rgba(18,24,49,.9);transform:scale(.85) translateY(30px);transition:.4s cubic-bezier(.2,1.3,.4,1);position:relative;max-height:90vh;overflow:auto}
 .modal.open .box{transform:none}
-.modal .x{position:absolute;top:14px;left:16px;font-size:1.5rem;color:var(--muted)}
+.modal .x{position:absolute;top:14px;inset-inline-end:16px;font-size:1.5rem;color:var(--muted)}
 .modal h3{font-size:1.5rem;font-weight:700;margin:14px 0 8px}
 .modal p{color:var(--muted)}
 .modal ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
@@ -326,39 +355,45 @@ footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:.9rem
 .totop.show{opacity:1;transform:none;pointer-events:auto}
 .chat.open~.totop{opacity:0;pointer-events:none}
 
-/* ===== Responsive ===== */
+/* responsive */
+@media(max-width:1100px){.links a{padding:8px 9px;font-size:.86rem}}
+@media(max-width:1280px){.nav-end .btn.sm{display:none}}
 @media(max-width:1000px){
   .tech{grid-template-columns:repeat(4,1fr)}
-  .projects{grid-template-columns:repeat(2,1fr)}
-  .bento{grid-template-columns:repeat(2,1fr)}
+  .projects,.bento{grid-template-columns:repeat(2,1fr)}
+  .plats{grid-template-columns:1fr 1fr}.plats .plat:first-child{grid-column:span 2}
 }
-@media(max-width:860px){
+@media(max-width:960px){
   .links{position:absolute;top:calc(100% + 10px);right:0;left:0;flex-direction:column;padding:12px;border-radius:20px;
-    background:rgba(14,19,40,.94);backdrop-filter:var(--blur);border:1px solid var(--stroke);
-    opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s}
+    background:rgba(14,19,40,.94);backdrop-filter:var(--blur);border:1px solid var(--stroke);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s}
+  .links a{font-size:.95rem;padding:10px 14px}
   nav.open .links{opacity:1;visibility:visible;transform:none}
   .burger{display:grid}
-  nav .btn.sm{display:none}
+  .nav-end .btn.sm{display:none}
+}
+@media(max-width:860px){
   .hero{padding-top:130px}
   .hero-grid{grid-template-columns:1fr;gap:90px}
   .visual{--size:min(250px,58vw);order:-1;margin-top:40px}
   .orbit{inset:-44px}
   .orbit .o{width:42px;height:42px;margin:-21px;transform:rotate(var(--a)) translate(calc(var(--size) / 2 + 44px)) rotate(calc(-1 * var(--a)))}
-  .orbit .o div{border-radius:13px}
-  .orbit .o img{width:22px;height:22px}
+  .orbit .o div{border-radius:13px}.orbit .o img{width:22px;height:22px}
   .bf1{left:-10%}.bf2{right:-10%}
-  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats,.exp{grid-template-columns:repeat(2,1fr)}
+  .exp{grid-template-columns:1fr}
   .contact-grid,.row2{grid-template-columns:1fr}
   .mouse{display:none}
 }
 @media(max-width:600px){
   section{padding:80px 0}
-  .projects,.bento{grid-template-columns:1fr}
-  .bento .wide{grid-column:auto}
+  .projects,.bento,.plats{grid-template-columns:1fr}
+  .bento .wide,.plats .plat:first-child{grid-column:auto}
   .tech{grid-template-columns:repeat(3,1fr)}
   .toasts{bottom:100px;left:12px;right:12px;width:auto}
-  .tstep{gap:14px}.tstep .n{width:50px;height:50px}.line{right:24px}
-  .config,form,.contact-info{padding:24px}
+  .tstep{gap:14px}.tstep .n{width:50px;height:50px}.line{inset-inline-start:24px}
+  .config,form,.contact-info,.plat{padding:24px}
+  .job{flex-direction:column;gap:14px}
+  .badge-f{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -369,16 +404,15 @@ footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:.9rem
 <body>
 
 <!-- =========================================================
-     بياناتك — عدّل هنا بس
+     بياناتك — عدّل هنا بس  |  Your details — edit here only
      ========================================================= -->
 <script>
 const CONFIG = {
   nameAr: "محمد يونس",
   nameEn: "Mohamed Younis",
-  title: "مطوّر أنظمة ERP وبرامج مخصصة",
   email: "mohamedyounis.job@gmail.com",
-  whatsapp: "201146479052",          // 01146479052
-  phone: "01146479052",
+  whatsapp: "201146479052",
+  phone: "+20 114 647 9052",
   github: "https://github.com/MOYOUNIS-ux",
   linkedin: "",                      // حط لينك LinkedIn هنا ويظهر لوحده
   photo: "assets/mohamed-younis.jpg",
@@ -394,421 +428,637 @@ const CONFIG = {
 <nav class="glass" id="nav">
   <a href="#home" class="logo"><b>MY</b><span>Mohamed Younis</span></a>
   <div class="links" id="links">
-    <a href="#services">الخدمات</a>
-    <a href="#projects">مشاريعي</a>
-    <a href="#build">صمّم نظامك</a>
-    <a href="#tech">التقنيات</a>
-    <a href="#clients">العملاء</a>
-    <a href="#contact">تواصل</a>
+    <a href="#services" data-i18n="nServices"></a>
+    <a href="#platforms" data-i18n="nPlatforms"></a>
+    <a href="#experience" data-i18n="nExp"></a>
+    <a href="#projects" data-i18n="nProjects"></a>
+    <a href="#build" data-i18n="nBuild"></a>
+    <a href="#clients" data-i18n="nClients"></a>
+    <a href="#contact" data-i18n="nContact"></a>
   </div>
-  <a href="#contact" class="btn sm magnetic">اطلب نظامك ✨</a>
-  <button class="burger" id="burger" aria-label="القائمة"><span></span></button>
+  <div class="nav-end">
+    <button class="lang" id="langBtn" aria-label="Language"><span>🌐</span><b id="langLabel">EN</b></button>
+    <a href="#contact" class="btn sm magnetic" data-i18n="navCta"></a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span></button>
+  </div>
 </nav>
 
-<!-- ================= HERO ================= -->
+<!-- HERO -->
 <header class="hero" id="home">
   <div class="wrap hero-grid">
     <div>
-      <span class="status glass"><span class="pulse"></span> متاح الآن لمشاريع جديدة</span>
-      <div class="hello">أهلاً، أنا <b>محمد يونس</b> · <span>Mohamed Younis</span></div>
-      <h1>
-        <span class="split">بحوّل شغل شركتك لـ</span>
-        <span class="type gt" id="type"></span>
-      </h1>
-      <p class="lead">مطوّر متخصص في قسم برمجة أنظمة <b>ERP</b> والبرامج المخصصة — أوفلاين على أجهزة الشركة أو أونلاين من أي مكان — للمصانع والشركات الخدمية.</p>
+      <span class="status glass"><span class="pulse"></span><span data-i18n="status"></span></span>
+      <div class="hello" data-i18n="hello"></div>
+      <h1><span class="split" id="h1a"></span><span class="type gt" id="type"></span></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <div class="hero-tags">
+        <span><img src="assets/tech/odoo.svg" alt="">Odoo 13 → Latest</span>
+        <span><img src="assets/tech/sap.svg" alt="">SAP</span>
+        <span><img src="assets/tech/quickbooks.svg" alt="">QuickBooks</span>
+        <span data-i18n="tagCountries"></span>
+      </div>
       <div class="cta">
-        <a href="#build" class="btn magnetic">صمّم نظامك دلوقتي ⚡</a>
-        <a href="#projects" class="btn ghost magnetic">شوف مشاريعي</a>
+        <a href="#build" class="btn magnetic" data-i18n="cta1"></a>
+        <a href="#projects" class="btn ghost magnetic" data-i18n="cta2"></a>
       </div>
     </div>
     <div class="visual">
       <div class="orbit" id="orbit"></div>
-      <div class="frame"><img src="assets/mohamed-younis.jpg" alt="Mohamed Younis — محمد يونس" width="600" height="600"></div>
-      <div class="badge-f glass bf1">⚙️ ERP Developer<small>Offline &amp; Online</small></div>
-      <div class="badge-f glass bf2">🚀 +20 مشروع<small>تصنيع وخدمات</small></div>
+      <div class="frame"><img src="assets/mohamed-younis.jpg" alt="Mohamed Younis" width="600" height="600"></div>
+      <div class="badge-f glass bf1">⚙️ ERP &amp; Odoo Developer<small>Offline &amp; Online</small></div>
+      <div class="badge-f glass bf2" data-i18n="bf2"></div>
     </div>
   </div>
   <div class="mouse"></div>
 </header>
 
-<!-- ================= STATS ================= -->
+<main>
 <div class="wrap">
   <div class="stats">
-    <div class="stat glass spot tilt rv"><b class="gt"><span data-count="6">0</span>+</b><span>سنوات خبرة في السوق</span></div>
-    <div class="stat glass spot tilt rv"><b class="gt"><span data-count="20">0</span>+</b><span>مشروع منفّذ</span></div>
-    <div class="stat glass spot tilt rv"><b class="gt"><span data-count="7">0</span>+</b><span>عملاء في مصر وتونس</span></div>
-    <div class="stat glass spot tilt rv"><b class="gt">24/7</b><span>دعم بعد التسليم</span></div>
+    <div class="stat glass spot tilt rv"><b class="gt"><span data-count="6">0</span>+</b><span data-i18n="s1"></span></div>
+    <div class="stat glass spot tilt rv"><b class="gt"><span data-count="20">0</span>+</b><span data-i18n="s2"></span></div>
+    <div class="stat glass spot tilt rv"><b class="gt"><span data-count="4">0</span></b><span data-i18n="s3"></span></div>
+    <div class="stat glass spot tilt rv"><b class="gt">13→</b><span data-i18n="s4"></span></div>
   </div>
 </div>
 
 <div class="marquee" style="margin-top:50px"><div class="track" id="mq1"></div></div>
 
-<!-- ================= SERVICES ================= -->
+<!-- SERVICES -->
 <section id="services">
   <div class="wrap">
     <div class="center rv">
-      <span class="eyebrow"><i></i> إيه اللي أقدر أعمله لك</span>
-      <h2>حلول مبنية على <span class="gt">طريقة شغلك</span></h2>
-      <p class="sub">مش برنامج جاهز تغيّر شغلك عشانه — نظام بيتفصّل على مقاس شركتك ويكبر معاها.</p>
+      <span class="eyebrow"><i></i><span data-i18n="eServices"></span></span>
+      <h2 data-i18n="hServices"></h2>
+      <p class="sub" data-i18n="pServices"></p>
     </div>
-    <div class="bento">
-      <div class="card glass spot tilt wide rv"><div class="ic">🏭</div><h3>أنظمة ERP للمصانع</h3>
-        <p>متابعة الإنتاج من الخامة لحد المنتج النهائي: أوامر التشغيل، التركيبات، المخازن، وحساب تكلفة كل منتج بدقة.</p>
-        <div class="mini"><span>ملابس جاهزة</span><span>كيماويات ومنظفات</span><span>تكييف مركزي</span></div></div>
-      <div class="card glass spot tilt rv"><div class="ic">🧾</div><h3>ERP للشركات الخدمية</h3><p>العملاء، العقود، الاشتراكات، التحصيل والمتابعة في مكان واحد.</p></div>
-      <div class="card glass spot tilt rv"><div class="ic">💻</div><h3>برامج أوفلاين</h3><p>تشتغل على أجهزة وشبكة الشركة بدون إنترنت — سرعة وأمان.</p></div>
-      <div class="card glass spot tilt rv"><div class="ic">🌐</div><h3>أنظمة أونلاين</h3><p>تابع شغلك من الموبايل ومن أي مكان، بصلاحيات لكل مستخدم.</p></div>
-      <div class="card glass spot tilt rv"><div class="ic">📒</div><h3>برامج محاسبية</h3><p>حسابات مفصّلة على طبيعة كل مجال بدل برنامج عام.</p></div>
-      <div class="card glass spot tilt wide rv"><div class="ic">🔗</div><h3>ربط وتكامل الأنظمة</h3>
-        <p>ربط الفروع، المزامنة بين الأوفلاين والأونلاين، ربط تكاليف المشاريع بالاستيراد والشحن، والتكامل مع أي نظام خارجي عبر API.</p>
-        <div class="mini"><span>REST API</span><span>تعدد الفروع</span><span>Dashboards</span></div></div>
-      <div class="card glass spot tilt rv"><div class="ic">🍽️</div><h3>أنظمة المطاعم</h3><p>كاشير ومخزون وريسبي يخصم المكونات تلقائياً مع كل طلب.</p></div>
-    </div>
+    <div class="bento" id="serviceList"></div>
   </div>
 </section>
 
-<!-- ================= PROJECTS ================= -->
+<!-- PLATFORMS -->
+<section id="platforms">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow"><i></i><span data-i18n="ePlat"></span></span>
+      <h2 data-i18n="hPlat"></h2>
+      <p class="sub" data-i18n="pPlat"></p>
+    </div>
+    <div class="plats" id="platList"></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow"><i></i><span data-i18n="eExp"></span></span>
+      <h2 data-i18n="hExp"></h2>
+      <p class="sub" data-i18n="pExp"></p>
+    </div>
+    <div class="exp" id="expList"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
 <section id="projects">
   <div class="wrap">
     <div class="center rv">
-      <span class="eyebrow"><i></i> شغل حقيقي في السوق</span>
-      <h2>مشاريع <span class="gt">نفّذتها</span></h2>
-      <p class="sub">نماذج من أكثر من 20 مشروع — دوس على أي مشروع وشوف التفاصيل.</p>
+      <span class="eyebrow"><i></i><span data-i18n="eProj"></span></span>
+      <h2 data-i18n="hProj"></h2>
+      <p class="sub" data-i18n="pProj"></p>
     </div>
     <div class="projects" id="projectList"></div>
   </div>
 </section>
 
-<!-- ================= CONFIGURATOR ================= -->
+<!-- CONFIGURATOR -->
 <section id="build">
   <div class="wrap">
     <div class="center rv">
-      <span class="eyebrow"><i></i> تفاعلي</span>
-      <h2>صمّم <span class="gt">نظامك</span> بنفسك</h2>
-      <p class="sub">اختار مجالك والموديولات اللي محتاجها، وابعتلي الطلب على الواتساب بضغطة واحدة.</p>
+      <span class="eyebrow"><i></i><span data-i18n="eBuild"></span></span>
+      <h2 data-i18n="hBuild"></h2>
+      <p class="sub" data-i18n="pBuild"></p>
     </div>
     <div class="config glass rv">
       <div class="sector-tabs" id="sectorTabs"></div>
       <div class="mods" id="mods"></div>
       <div class="config-foot">
-        <div class="count">اخترت <b class="gt" id="modCount">0</b> موديول</div>
-        <button class="btn magnetic" id="sendConfig">ابعت طلب النظام 🚀</button>
+        <div class="count"><span data-i18n="picked1"></span> <b class="gt" id="modCount">0</b> <span data-i18n="picked2"></span></div>
+        <button class="btn magnetic" id="sendConfig" data-i18n="sendCfg"></button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= TECH ================= -->
+<!-- TECH -->
 <section id="tech">
   <div class="wrap">
     <div class="center rv">
-      <span class="eyebrow"><i></i> أدوات الشغل</span>
-      <h2>التقنيات اللي <span class="gt">بشتغل بيها</span></h2>
-      <p class="sub">مطوّر Full Stack بتقنيات MERN: من الواجهة لحد قاعدة البيانات والنشر.</p>
+      <span class="eyebrow"><i></i><span data-i18n="eTech"></span></span>
+      <h2 data-i18n="hTech"></h2>
+      <p class="sub" data-i18n="pTech"></p>
     </div>
     <div class="tech" id="techList"></div>
   </div>
 </section>
 
-<!-- ================= CLIENTS ================= -->
+<!-- CLIENTS -->
 <section id="clients">
   <div class="wrap">
     <div class="center rv">
-      <span class="eyebrow"><i></i> ثقة نعتز بيها</span>
-      <h2>من <span class="gt">عملائي</span></h2>
-      <p class="sub">مصانع وشركات في مصر وتونس: ملابس، كيماويات، تكييف مركزي، تكنولوجيا وتعليم.</p>
+      <span class="eyebrow"><i></i><span data-i18n="eClients"></span></span>
+      <h2 data-i18n="hClients"></h2>
+      <p class="sub" data-i18n="pClients"></p>
     </div>
     <div class="clients" id="clientList"></div>
   </div>
 </section>
 
-<!-- ================= PROCESS ================= -->
+<!-- PROCESS -->
 <section id="process">
   <div class="wrap">
     <div class="center rv">
-      <span class="eyebrow"><i></i> إزاي بنشتغل</span>
-      <h2>من الفكرة <span class="gt">للتشغيل</span></h2>
-      <p class="sub">خطوات واضحة من أول مكالمة لحد ما النظام يشتغل عندك فعلياً.</p>
+      <span class="eyebrow"><i></i><span data-i18n="eProc"></span></span>
+      <h2 data-i18n="hProc"></h2>
+      <p class="sub" data-i18n="pProc"></p>
     </div>
-    <div class="timeline" id="timeline">
-      <div class="line"><i id="lineFill"></i></div>
-      <div class="tstep rv"><div class="n">1</div><div class="glass spot"><h3>تحليل الاحتياج</h3><p>بفهم دورة العمل عندك بالتفصيل وبحدد المطلوب بالظبط.</p></div></div>
-      <div class="tstep rv"><div class="n">2</div><div class="glass spot"><h3>التصميم</h3><p>تصميم قاعدة البيانات والشاشات وموافقتك عليها قبل التنفيذ.</p></div></div>
-      <div class="tstep rv"><div class="n">3</div><div class="glass spot"><h3>التطوير والتجربة</h3><p>تسليم على مراحل عشان تجرّب وتعدّل أول بأول.</p></div></div>
-      <div class="tstep rv"><div class="n">4</div><div class="glass spot"><h3>التشغيل والتدريب</h3><p>تركيب النظام، نقل البيانات القديمة، وتدريب الموظفين.</p></div></div>
-      <div class="tstep rv"><div class="n">5</div><div class="glass spot"><h3>الدعم والتطوير</h3><p>متابعة بعد التسليم وإضافة أي موديول جديد تحتاجه.</p></div></div>
-    </div>
+    <div class="timeline" id="timeline"><div class="line"><i id="lineFill"></i></div><div id="steps"></div></div>
   </div>
 </section>
 
-<!-- ================= CONTACT ================= -->
+<!-- CONTACT -->
 <section id="contact">
   <div class="wrap">
     <div class="center rv">
-      <span class="eyebrow"><i></i> خلّينا نتكلم</span>
-      <h2>جاهز تنقل شركتك <span class="gt">للمستوى الجاي؟</span></h2>
-      <p class="sub">ابعتلي تفاصيل شغلك وهرد عليك بتصوّر مبدئي للحل.</p>
+      <span class="eyebrow"><i></i><span data-i18n="eContact"></span></span>
+      <h2 data-i18n="hContact"></h2>
+      <p class="sub" data-i18n="pContact"></p>
     </div>
     <div class="contact-grid">
       <div class="contact-info glass rv" id="contactInfo"></div>
       <form class="glass rv" id="form" autocomplete="on">
         <div class="row2">
-          <div class="field"><input id="fName" placeholder=" " required><label for="fName">اسمك</label></div>
-          <div class="field"><input id="fCompany" placeholder=" "><label for="fCompany">اسم الشركة / النشاط</label></div>
+          <div class="field"><input id="fName" placeholder=" " required><label for="fName" data-i18n="fName"></label></div>
+          <div class="field"><input id="fCompany" placeholder=" "><label for="fCompany" data-i18n="fCompany"></label></div>
         </div>
-        <div class="field"><select id="fType" aria-label="نوع النظام">
-          <option>نظام ERP لمصنع</option><option>نظام ERP لشركة خدمية</option><option>برنامج محاسبة</option>
-          <option>برنامج مطعم / كافيه</option><option>نظام لمركز تعليمي</option><option>تطوير برنامج موجود</option><option>حاجة تانية</option>
-        </select></div>
-        <div class="field"><textarea id="fMsg" rows="4" placeholder=" "></textarea><label for="fMsg">احكيلي عن شغلك واحتياجك</label></div>
+        <div class="field"><select id="fType" aria-label="type"></select></div>
+        <div class="field"><textarea id="fMsg" rows="4" placeholder=" "></textarea><label for="fMsg" data-i18n="fMsg"></label></div>
         <div class="cta">
-          <button type="submit" class="btn magnetic">ابعت على واتساب 💬</button>
-          <button type="button" class="btn ghost magnetic" id="mailBtn">ابعت إيميل ✉️</button>
+          <button type="submit" class="btn magnetic" data-i18n="fWa"></button>
+          <button type="button" class="btn ghost magnetic" id="mailBtn" data-i18n="fMail"></button>
         </div>
       </form>
     </div>
   </div>
 </section>
+</main>
 
 <footer><div class="wrap" id="footer"></div></footer>
 
-<!-- floating UI -->
 <div class="toasts" id="toasts"></div>
 <div class="chat glass" id="chat">
   <div class="chat-head">
     <img src="assets/mohamed-younis.jpg" alt="">
-    <div><b>محمد يونس</b><small>متاح دلوقتي</small></div>
-    <button class="x" id="chatClose" aria-label="إغلاق">×</button>
+    <div><b id="chatName"></b><small data-i18n="online"></small></div>
+    <button class="x" id="chatClose" aria-label="close">×</button>
   </div>
   <div class="chat-body" id="chatBody"></div>
 </div>
-<button class="totop glass" id="totop" aria-label="لأعلى">↑</button>
-<button class="chat-btn" id="chatBtn" aria-label="محادثة">💬</button>
+<button class="totop glass" id="totop" aria-label="top">↑</button>
+<button class="chat-btn" id="chatBtn" aria-label="chat">💬</button>
 <div class="modal" id="modal"><div class="box glass" id="modalBox"></div></div>
 
 <script>
-/* ======================= DATA ======================= */
+/* =================================================================
+   TEXTS — النصوص بالعربي والإنجليزي
+   ================================================================= */
+const I18N = {
+ar:{
+  nServices:"الخدمات", nPlatforms:"Odoo و SAP", nExp:"الخبرات", nProjects:"المشاريع", nBuild:"صمّم نظامك", nClients:"العملاء", nContact:"تواصل",
+  navCta:"اطلب نظامك ✨", status:"متاح الآن لمشاريع جديدة",
+  hello:'أهلاً، أنا <b>محمد يونس</b> · <span class="en">Mohamed Younis</span>',
+  h1a:"بحوّل شغل شركتك لـ",
+  lead:"مطوّر أنظمة <b>ERP</b> و <b>Odoo</b> وبرامج مخصصة — أوفلاين وأونلاين — للمصانع والشركات الخدمية في مصر والسعودية والإمارات.",
+  tagCountries:"🇪🇬 🇸🇦 🇦🇪 🇹🇳 4 دول",
+  cta1:"صمّم نظامك دلوقتي ⚡", cta2:"شوف مشاريعي",
+  bf2:"🚀 +20 مشروع<small>تصنيع وخدمات</small>",
+  s1:"سنوات خبرة في السوق", s2:"مشروع منفّذ", s3:"دول: مصر، السعودية، الإمارات، تونس", s4:"Odoo من إصدار 13 حتى الأحدث",
+  eServices:"إيه اللي أقدر أعمله لك", hServices:'حلول مبنية على <span class="gt">طريقة شغلك</span>',
+  pServices:"مش برنامج جاهز تغيّر شغلك عشانه — نظام بيتفصّل على مقاس شركتك ويكبر معاها.",
+  ePlat:"أنظمة عالمية", hPlat:'خبرة في <span class="gt" dir="ltr" style="display:inline-block">Odoo · SAP · QuickBooks</span>',
+  pPlat:"مش بس برامج مخصصة — كمان بنفّذ وبطوّر على أشهر أنظمة الـ ERP والمحاسبة في العالم.",
+  eExp:"مسيرتي", hExp:'خبرات <span class="gt">في السوق</span>',
+  pExp:"أكثر من 6 سنين شغل مع شركات في مصر والسعودية والإمارات وتونس.",
+  eProj:"شغل حقيقي في السوق", hProj:'مشاريع <span class="gt">نفّذتها</span>',
+  pProj:"نماذج من أكثر من 20 مشروع — دوس على أي مشروع وشوف التفاصيل.",
+  eBuild:"تفاعلي", hBuild:'صمّم <span class="gt">نظامك</span> بنفسك',
+  pBuild:"اختار مجالك والموديولات اللي محتاجها، وابعتلي الطلب على الواتساب بضغطة واحدة.",
+  picked1:"اخترت", picked2:"موديول", sendCfg:"ابعت طلب النظام 🚀",
+  eTech:"أدوات الشغل", hTech:'التقنيات اللي <span class="gt">بشتغل بيها</span>',
+  pTech:"Full Stack بتقنيات MERN، وتطوير Odoo بـ Python و PostgreSQL، وتنفيذ على SAP و QuickBooks.",
+  eClients:"ثقة نعتز بيها", hClients:'من <span class="gt">عملائي</span>',
+  pClients:"شركات في مصر والسعودية والإمارات وتونس: توصيل، تصنيع، تكييف مركزي، تكنولوجيا وتعليم.",
+  eProc:"إزاي بنشتغل", hProc:'من الفكرة <span class="gt">للتشغيل</span>', pProc:"خطوات واضحة من أول مكالمة لحد ما النظام يشتغل عندك فعلياً.",
+  eContact:"خلّينا نتكلم", hContact:'جاهز تنقل شركتك <span class="gt">للمستوى الجاي؟</span>', pContact:"ابعتلي تفاصيل شغلك وهرد عليك بتصوّر مبدئي للحل.",
+  fName:"اسمك", fCompany:"اسم الشركة / النشاط", fMsg:"احكيلي عن شغلك واحتياجك", fWa:"ابعت على واتساب 💬", fMail:"ابعت إيميل ✉️",
+  contactH:"تواصل معايا مباشرة", contactP:"اختار الطريقة اللي تريحك.", wa:"واتساب", call:"اتصال", mail:"إيميل",
+  details:"التفاصيل", more:"←", wantLike:"عايز نظام زي ده 🚀", online:"متاح دلوقتي", pickOne:"اختار موديول واحد على الأقل 👆", pickOneP:"دوس على الموديولات اللي محتاجها.",
+  footer:"مطوّر أنظمة ERP و Odoo وبرامج مخصصة",
+  title:"محمد يونس | مطوّر أنظمة ERP و Odoo",
+},
+en:{
+  nServices:"Services", nPlatforms:"Odoo & SAP", nExp:"Experience", nProjects:"Projects", nBuild:"Build yours", nClients:"Clients", nContact:"Contact",
+  navCta:"Get your system ✨", status:"Available for new projects",
+  hello:'Hi, I\'m <b>Mohamed Younis</b> · <span class="en">محمد يونس</span>',
+  h1a:"I turn your business into",
+  lead:"<b>ERP</b> &amp; <b>Odoo</b> developer building custom business software — offline and online — for factories and service companies across Egypt, Saudi Arabia and the UAE.",
+  tagCountries:"🇪🇬 🇸🇦 🇦🇪 🇹🇳 4 countries",
+  cta1:"Build your system ⚡", cta2:"See my projects",
+  bf2:"🚀 20+ projects<small>Manufacturing &amp; services</small>",
+  s1:"Years of market experience", s2:"Projects delivered", s3:"Countries: Egypt, KSA, UAE, Tunisia", s4:"Odoo from v13 to the latest",
+  eServices:"What I can do for you", hServices:'Solutions built around <span class="gt">how you work</span>',
+  pServices:"Not off-the-shelf software you have to bend your business around — a system tailored to your company that grows with it.",
+  ePlat:"Global platforms", hPlat:'Hands-on with <span class="gt" style="display:inline-block">Odoo · SAP · QuickBooks</span>',
+  pPlat:"Beyond custom software — I implement and develop on the world's leading ERP and accounting platforms.",
+  eExp:"My journey", hExp:'Real-world <span class="gt">experience</span>',
+  pExp:"6+ years working with companies in Egypt, Saudi Arabia, the UAE and Tunisia.",
+  eProj:"Real work, real clients", hProj:'Projects <span class="gt">I\'ve delivered</span>',
+  pProj:"A selection from 20+ projects — tap any project to see the details.",
+  eBuild:"Interactive", hBuild:'Design <span class="gt">your system</span>',
+  pBuild:"Pick your industry and the modules you need, then send me the request on WhatsApp in one tap.",
+  picked1:"You picked", picked2:"modules", sendCfg:"Send my request 🚀",
+  eTech:"My toolbox", hTech:'Technologies <span class="gt">I work with</span>',
+  pTech:"Full-stack MERN, Odoo development with Python & PostgreSQL, and implementations on SAP & QuickBooks.",
+  eClients:"Trusted by", hClients:'Some of <span class="gt">my clients</span>',
+  pClients:"Companies in Egypt, Saudi Arabia, the UAE and Tunisia: delivery, manufacturing, HVAC, technology and education.",
+  eProc:"How we work", hProc:'From idea <span class="gt">to go-live</span>', pProc:"Clear steps from our first call until the system is running in your company.",
+  eContact:"Let's talk", hContact:'Ready to take your business <span class="gt">to the next level?</span>', pContact:"Tell me about your business and I'll get back to you with an initial solution outline.",
+  fName:"Your name", fCompany:"Company / business", fMsg:"Tell me about your business and needs", fWa:"Send on WhatsApp 💬", fMail:"Send an email ✉️",
+  contactH:"Reach me directly", contactP:"Pick whatever suits you.", wa:"WhatsApp", call:"Call", mail:"Email",
+  details:"Details", more:"→", wantLike:"I want a system like this 🚀", online:"Online now", pickOne:"Pick at least one module 👆", pickOneP:"Tap the modules your system needs.",
+  footer:"ERP, Odoo & custom software developer",
+  title:"Mohamed Younis | ERP & Odoo Developer",
+}};
+
+const PHRASES = {
+  ar:["نظام ERP متكامل","موديولات Odoo مخصصة","برنامج يشتغل أوفلاين","سيستم أونلاين من أي مكان","برنامج محاسبة على مقاسك"],
+  en:["a complete ERP system","custom Odoo modules","software that works offline","a cloud system, anywhere","accounting built for you"],
+};
+
+/* ================================================================= DATA */
 const T = "assets/tech/";
 const TECH = [
-  {name:"HTML5",desc:"هيكل الصفحات",img:T+"html5-original.svg"},
-  {name:"CSS3",desc:"تصميم الواجهات",img:T+"css3-original.svg"},
-  {name:"JavaScript",desc:"البرمجة التفاعلية",img:T+"javascript-original.svg"},
-  {name:"React",desc:"واجهات المستخدم",img:T+"react-original.svg"},
-  {name:"Node.js",desc:"الباك إند",img:T+"nodejs-original.svg"},
-  {name:"Express.js",desc:"بناء الـ API",img:T+"express-original.svg"},
-  {name:"MongoDB",desc:"قواعد البيانات",img:T+"mongodb-original.svg"},
-  {name:"REST API",desc:"ربط الأنظمة",icon:"🔗"},
-  {name:"JWT Auth",desc:"الدخول والصلاحيات",icon:"🔐"},
-  {name:"CRUD",desc:"إدارة البيانات",icon:"🗄️"},
-  {name:"Git",desc:"إدارة الإصدارات",img:T+"git-original.svg"},
-  {name:"GitHub",desc:"استضافة الكود",img:T+"github-original.svg"},
-  {name:"Docker",desc:"النشر والتشغيل",img:T+"docker-original.svg"},
-  {name:"AI Tools",desc:"أتمتة وذكاء اصطناعي",icon:"🤖"},
+  {name:"Odoo",img:T+"odoo.svg",d:{ar:"من 13 للأحدث",en:"v13 → latest"}},
+  {name:"SAP",img:T+"sap.svg",d:{ar:"مشاريع ERP",en:"ERP projects"}},
+  {name:"QuickBooks",img:T+"quickbooks.svg",d:{ar:"محاسبة",en:"Accounting"}},
+  {name:"Python",img:T+"python-original.svg",d:{ar:"تطوير Odoo",en:"Odoo development"}},
+  {name:"PostgreSQL",img:T+"postgresql-original.svg",d:{ar:"قواعد البيانات",en:"Databases"}},
+  {name:"JavaScript",img:T+"javascript-original.svg",d:{ar:"البرمجة التفاعلية",en:"Interactive apps"}},
+  {name:"React",img:T+"react-original.svg",d:{ar:"واجهات المستخدم",en:"User interfaces"}},
+  {name:"Node.js",img:T+"nodejs-original.svg",d:{ar:"الباك إند",en:"Back end"}},
+  {name:"Express.js",img:T+"express-original.svg",d:{ar:"بناء الـ API",en:"Building APIs"}},
+  {name:"MongoDB",img:T+"mongodb-original.svg",d:{ar:"قواعد NoSQL",en:"NoSQL databases"}},
+  {name:"HTML5",img:T+"html5-original.svg",d:{ar:"هيكل الصفحات",en:"Page structure"}},
+  {name:"CSS3",img:T+"css3-original.svg",d:{ar:"تصميم الواجهات",en:"Styling"}},
+  {name:"REST API",icon:"🔗",d:{ar:"ربط الأنظمة",en:"System integration"}},
+  {name:"JWT Auth",icon:"🔐",d:{ar:"الدخول والصلاحيات",en:"Auth & permissions"}},
+  {name:"Git",img:T+"git-original.svg",d:{ar:"إدارة الإصدارات",en:"Version control"}},
+  {name:"GitHub",img:T+"github-original.svg",d:{ar:"استضافة الكود",en:"Code hosting"}},
+  {name:"Docker",img:T+"docker-original.svg",d:{ar:"النشر والتشغيل",en:"Deployment"}},
+  {name:"AI Tools",icon:"🤖",d:{ar:"أتمتة وذكاء اصطناعي",en:"Automation & AI"}},
+];
+
+const SERVICES = [
+  {ic:"🏭",wide:1,h:{ar:"أنظمة ERP للمصانع",en:"ERP for factories"},
+   p:{ar:"متابعة الإنتاج من الخامة لحد المنتج النهائي: أوامر التشغيل، التركيبات، المخازن، وحساب تكلفة كل منتج بدقة.",en:"Track production from raw material to finished goods: work orders, formulas, warehouses and accurate per-product costing."},
+   mini:{ar:["ملابس جاهزة","كيماويات ومنظفات","تكييف مركزي"],en:["Garments","Chemicals & detergents","Central HVAC"]}},
+  {ic:"🟣",h:{ar:"تطوير Odoo",en:"Odoo development"},p:{ar:"موديولات مخصصة وتعديلات وتقارير على Odoo من إصدار 13 حتى الأحدث.",en:"Custom modules, customizations and reports on Odoo, from v13 to the latest."}},
+  {ic:"🧾",h:{ar:"ERP للشركات الخدمية",en:"ERP for service companies"},p:{ar:"العملاء، العقود، الاشتراكات، التحصيل والمتابعة في مكان واحد.",en:"Clients, contracts, subscriptions, collections and follow-ups in one place."}},
+  {ic:"💻",h:{ar:"برامج أوفلاين",en:"Offline software"},p:{ar:"تشتغل على أجهزة وشبكة الشركة بدون إنترنت — سرعة وأمان.",en:"Runs on your own machines and network without internet — fast and secure."}},
+  {ic:"🌐",h:{ar:"أنظمة أونلاين",en:"Online systems"},p:{ar:"تابع شغلك من الموبايل ومن أي مكان، بصلاحيات لكل مستخدم.",en:"Manage your business from your phone, anywhere, with per-user permissions."}},
+  {ic:"🔗",wide:1,h:{ar:"ربط وتكامل الأنظمة",en:"Integration"},
+   p:{ar:"ربط الفروع، المزامنة بين الأوفلاين والأونلاين، والربط مع Odoo و SAP و QuickBooks وأي نظام خارجي عبر API.",en:"Connect branches, sync offline and online, and integrate with Odoo, SAP, QuickBooks or any external system via API."},
+   mini:{ar:["REST API","تعدد الفروع","Dashboards"],en:["REST API","Multi-branch","Dashboards"]}},
+  {ic:"📒",h:{ar:"برامج محاسبية",en:"Accounting software"},p:{ar:"حسابات مفصّلة على طبيعة كل مجال، أو تنفيذ على QuickBooks.",en:"Accounting tailored to each industry, or implemented on QuickBooks."}},
+  {ic:"🍽️",h:{ar:"أنظمة المطاعم",en:"Restaurant systems"},p:{ar:"كاشير ومخزون وريسبي يخصم المكونات تلقائياً مع كل طلب.",en:"POS, inventory and recipes that deduct ingredients automatically with every order."}},
+  {ic:"🛵",h:{ar:"أنظمة التوصيل",en:"Delivery operations"},p:{ar:"دعم تشغيل خدمات التوصيل وحساب مستحقات وباقات الموظفين مع كل مشوار.",en:"Delivery operations support and per-trip employee package calculation."}},
+];
+
+const PLATFORMS = [
+  {img:T+"odoo.svg",name:"Odoo",p:{ar:"خبرة في تطوير برامج Odoo من أول إصدار 13 حتى الأحدث: موديولات مخصصة، تعديل الموجود، تقارير، وربط مع أنظمة تانية.",en:"Odoo development experience from version 13 up to the latest: custom modules, customizations, reports and integrations."},vers:true},
+  {img:T+"sap.svg",name:"SAP",p:{ar:"تنفيذ مشاريع على SAP للشركات اللي محتاجة نظام عالمي متكامل.",en:"Project delivery on SAP for companies that need an enterprise-grade platform."}},
+  {img:T+"quickbooks.svg",name:"QuickBooks",p:{ar:"مشاريع محاسبة على QuickBooks وربطها بباقي أنظمة الشركة.",en:"Accounting projects on QuickBooks, connected to the rest of your systems."}},
+];
+
+const EXPERIENCE = [
+  {logo:{img:T+"odoo.svg",bg:"#fff"},h:{ar:"مطوّر Odoo",en:"Odoo Developer"},
+   where:{ar:["إصدار 13 ← الأحدث"],en:["v13 → Latest"]},
+   p:{ar:"تطوير وتخصيص برامج Odoo من أول إصدار 13 حتى أحدث إصدار، بالإضافة لمشاريع على SAP و QuickBooks.",en:"Developing and customizing Odoo from version 13 to the latest release, plus projects on SAP and QuickBooks."}},
+  {logo:{t:"HS",bg:"#ffd400",c:"#1b1b1b"},h:{ar:"هنقرستيشن — HungerStation",en:"HungerStation"},
+   where:{ar:["🇸🇦 السعودية"],en:["🇸🇦 Saudi Arabia"]},
+   p:{ar:"دعم خدمة التوصيل، وحساب باقات الموظفين مع كل مشوار.",en:"Supported the delivery service and calculated employee packages for every trip."}},
+  {logo:{t:"MR",bg:"linear-gradient(135deg,#1f2937,#4b5563)"},h:{ar:"مارك رايدن — Mark Rayden",en:"Mark Rayden"},
+   where:{ar:["🇸🇦 السعودية","🇦🇪 الإمارات"],en:["🇸🇦 Saudi Arabia","🇦🇪 UAE"]},
+   p:{ar:"العمل على مشاريع الشركة في السعودية والإمارات.",en:"Worked on the company's projects in Saudi Arabia and the UAE."}},
+  {logo:{t:"ERP",bg:"linear-gradient(135deg,#22d3ee,#8b5cf6)"},h:{ar:"مطوّر أنظمة ERP وبرامج مخصصة",en:"ERP & Custom Software Developer"},
+   where:{ar:["🇪🇬 مصر","🇹🇳 تونس","+6 سنين"],en:["🇪🇬 Egypt","🇹🇳 Tunisia","6+ years"]},
+   p:{ar:"أكثر من 20 مشروع لمصانع وشركات خدمية: ملابس، كيماويات، تكييف مركزي، تعليم ومطاعم.",en:"20+ projects for factories and service companies: garments, chemicals, central HVAC, education and restaurants."}},
 ];
 
 const PROJECTS = [
-  {icon:"👕",title:"مصنع ملابس أبو الفدا",sector:"تصنيع",
-   desc:"نظام ERP لمصنع ملابس يتابع دورة الإنتاج كاملة من الخامات لحد المنتج النهائي.",
-   tags:["أوامر التشغيل","الخامات والأقمشة","المخازن","التكاليف","المبيعات","الحسابات"]},
-  {icon:"🧪",title:"مصنع Ocean Goods لكيماويات السيارات",sector:"تصنيع",
-   desc:"نظام لمصنع منتجات العناية بالسيارات: مواد التنظيف ومنظفات ماكينات البنزين وغيرها.",
-   tags:["التركيبات والخلطات","الإنتاج","المواد الخام","المخزون","التوزيع","الحسابات"]},
-  {icon:"❄️",title:"مشاريع التكييف المركزي لـ Hitachi",sector:"مشاريع",
-   desc:"نظام لإدارة مشاريع التكييف المركزي (عبر الموزع المعتمد Eratec) وربط كل مشروع بتكاليفه الإضافية زي الاستيراد والشحن.",
-   tags:["إدارة المشاريع","تكلفة المشروع","الاستيراد","المخازن","العملاء","التقارير"]},
-  {icon:"🎓",title:"نظام ERP كامل لـ English Zone",sector:"تعليم",
-   desc:"نظام ERP متكامل لإدارة مركز كورسات إنجليزي: الكورسات والمجموعات والطلاب والمدفوعات.",
-   tags:["الطلاب","الكورسات والمجموعات","الحضور","الاشتراكات والتحصيل","المدرسين","الحسابات"]},
-  {icon:"🍽️",title:"برنامج إدارة المطاعم",sector:"خدمات",
-   desc:"نقطة بيع للمطعم مع متابعة المخزون والريسبي (Recipe): كل صنف يتباع بيخصم مكوناته من المخزن تلقائياً.",
-   tags:["POS","الريسبي","المخزون","تكلفة الصنف","الورديات","التقارير"]},
-  {icon:"📒",title:"برامج محاسبية حسب المجال",sector:"كل الأنشطة",
-   desc:"برامج حسابات مفصّلة على طبيعة كل نشاط، بدل برنامج عام مش مناسب لشغلك.",
-   tags:["دليل الحسابات","القيود","العملاء والموردين","الخزينة والبنوك","الميزانية","الضرائب"]},
+  {icon:"👕",title:{ar:"مصنع ملابس أبو الفدا",en:"Abu El Fida Garment Factory"},sector:{ar:"تصنيع",en:"Manufacturing"},
+   desc:{ar:"نظام ERP لمصنع ملابس يتابع دورة الإنتاج كاملة من الخامات لحد المنتج النهائي.",en:"An ERP system for a garment factory covering the full production cycle from fabrics to finished goods."},
+   tags:{ar:["أوامر التشغيل","الخامات والأقمشة","المخازن","التكاليف","المبيعات","الحسابات"],en:["Work orders","Fabrics & materials","Warehouses","Costing","Sales","Accounting"]}},
+  {icon:"🧪",title:{ar:"مصنع Ocean Goods لكيماويات السيارات",en:"Ocean Goods — Car Care Chemicals"},sector:{ar:"تصنيع",en:"Manufacturing"},
+   desc:{ar:"نظام لمصنع منتجات العناية بالسيارات: مواد التنظيف ومنظفات ماكينات البنزين وغيرها.",en:"A system for a car-care chemicals factory: cleaning products, fuel-system cleaners and more."},
+   tags:{ar:["التركيبات والخلطات","الإنتاج","المواد الخام","المخزون","التوزيع","الحسابات"],en:["Formulas","Production","Raw materials","Inventory","Distribution","Accounting"]}},
+  {icon:"🛵",title:{ar:"هنقرستيشن — باقات التوصيل",en:"HungerStation — Delivery Packages"},sector:{ar:"🇸🇦 توصيل",en:"🇸🇦 Delivery"},
+   desc:{ar:"دعم خدمة التوصيل في السعودية، وحساب باقات الموظفين مع كل مشوار.",en:"Delivery service support in Saudi Arabia, calculating employee packages for every trip."},
+   tags:{ar:["المشاوير","حساب الباقات","مستحقات الموظفين","التقارير","دعم التشغيل"],en:["Trips","Package calculation","Employee dues","Reports","Operations support"]}},
+  {icon:"❄️",title:{ar:"مشاريع التكييف المركزي لـ Hitachi",en:"Hitachi Central HVAC Projects"},sector:{ar:"مشاريع",en:"Projects"},
+   desc:{ar:"نظام لإدارة مشاريع التكييف المركزي (عبر الموزع المعتمد Eratec) وربط كل مشروع بتكاليفه الإضافية زي الاستيراد والشحن.",en:"A system to manage central HVAC projects (via authorized distributor Eratec), linking each project to extra costs like import and shipping."},
+   tags:{ar:["إدارة المشاريع","تكلفة المشروع","الاستيراد","المخازن","العملاء","التقارير"],en:["Project management","Project costing","Imports","Warehouses","Customers","Reports"]}},
+  {icon:"🌍",title:{ar:"مشاريع Mark Rayden",en:"Mark Rayden Projects"},sector:{ar:"🇸🇦 🇦🇪",en:"🇸🇦 🇦🇪"},
+   desc:{ar:"العمل على مشاريع الشركة في السعودية والإمارات.",en:"Worked on the company's projects in Saudi Arabia and the UAE."},
+   tags:{ar:["السعودية","الإمارات","أنظمة أعمال"],en:["Saudi Arabia","UAE","Business systems"]}},
+  {icon:"🟣",title:{ar:"مشاريع Odoo و SAP و QuickBooks",en:"Odoo, SAP & QuickBooks Projects"},sector:{ar:"أنظمة عالمية",en:"Platforms"},
+   desc:{ar:"تنفيذ وتطوير على Odoo من إصدار 13 حتى الأحدث، ومشاريع على SAP و QuickBooks.",en:"Implementation and development on Odoo from v13 to the latest, plus projects on SAP and QuickBooks."},
+   tags:{ar:["موديولات Odoo","تخصيص","تقارير","SAP","QuickBooks","ربط الأنظمة"],en:["Odoo modules","Customization","Reports","SAP","QuickBooks","Integrations"]}},
+  {icon:"🎓",title:{ar:"نظام ERP كامل لـ English Zone",en:"Full ERP for English Zone"},sector:{ar:"تعليم",en:"Education"},
+   desc:{ar:"نظام ERP متكامل لإدارة مركز كورسات إنجليزي: الكورسات والمجموعات والطلاب والمدفوعات.",en:"A complete ERP for an English-language training center: courses, groups, students and payments."},
+   tags:{ar:["الطلاب","الكورسات والمجموعات","الحضور","الاشتراكات والتحصيل","المدرسين","الحسابات"],en:["Students","Courses & groups","Attendance","Subscriptions","Teachers","Accounting"]}},
+  {icon:"🍽️",title:{ar:"برنامج إدارة المطاعم",en:"Restaurant Management"},sector:{ar:"خدمات",en:"Services"},
+   desc:{ar:"نقطة بيع للمطعم مع متابعة المخزون والريسبي: كل صنف يتباع بيخصم مكوناته من المخزن تلقائياً.",en:"Restaurant POS with inventory and recipes: every item sold deducts its ingredients from stock automatically."},
+   tags:{ar:["POS","الريسبي","المخزون","تكلفة الصنف","الورديات","التقارير"],en:["POS","Recipes","Inventory","Item cost","Shifts","Reports"]}},
+  {icon:"📒",title:{ar:"برامج محاسبية حسب المجال",en:"Industry-specific Accounting"},sector:{ar:"كل الأنشطة",en:"All industries"},
+   desc:{ar:"برامج حسابات مفصّلة على طبيعة كل نشاط، بدل برنامج عام مش مناسب لشغلك.",en:"Accounting software tailored to each business instead of a generic package."},
+   tags:{ar:["دليل الحسابات","القيود","العملاء والموردين","الخزينة والبنوك","الميزانية","الضرائب"],en:["Chart of accounts","Journal entries","Customers & vendors","Cash & banks","Balance sheet","Taxes"]}},
 ];
 
 const CLIENTS = [
-  {name:"أبو الفدا",mark:"AF",bg:"linear-gradient(135deg,#6d5bd0,#3b2f7a)",desc:"مصنع ملابس جاهزة"},
-  {name:"Ocean Goods",mark:"OG",bg:"linear-gradient(135deg,#06b6d4,#0e7490)",desc:"كيماويات السيارات"},
-  {name:"Hitachi",mark:"H",bg:"linear-gradient(135deg,#2b2b2b,#000)",desc:"تكييف مركزي — عبر Eratec"},
-  {name:"Eratec",mark:"E",bg:"#000",color:"#b5e61d",desc:"الموزع المعتمد لـ Hitachi"},
-  {name:"Value",mark:"V",bg:"linear-gradient(135deg,#5a8a99,#2f5a68)",desc:"AI وبيانات — تونس"},
-  {name:"English Zone",mark:"EZ",bg:"linear-gradient(135deg,#3b82f6,#1d4ed8)",desc:"نظام ERP كامل"},
-  {name:"SYE",mark:"SYE",bg:"#fff",color:"#a31f24",desc:"SYE English Community"},
+  {name:"HungerStation",mark:"HS",bg:"#ffd400",color:"#1b1b1b",d:{ar:"🇸🇦 توصيل — السعودية",en:"🇸🇦 Delivery — KSA"}},
+  {name:"Mark Rayden",mark:"MR",bg:"linear-gradient(135deg,#1f2937,#4b5563)",d:{ar:"🇸🇦 🇦🇪 السعودية والإمارات",en:"🇸🇦 🇦🇪 KSA & UAE"}},
+  {name:"Hitachi",mark:"H",bg:"linear-gradient(135deg,#2b2b2b,#000)",d:{ar:"تكييف مركزي — عبر Eratec",en:"Central HVAC — via Eratec"}},
+  {name:"Eratec",mark:"E",bg:"#000",color:"#b5e61d",d:{ar:"الموزع المعتمد لـ Hitachi",en:"Hitachi authorized distributor"}},
+  {name:{ar:"أبو الفدا",en:"Abu El Fida"},mark:"AF",bg:"linear-gradient(135deg,#6d5bd0,#3b2f7a)",d:{ar:"مصنع ملابس جاهزة",en:"Garment factory"}},
+  {name:"Ocean Goods",mark:"OG",bg:"linear-gradient(135deg,#06b6d4,#0e7490)",d:{ar:"كيماويات السيارات",en:"Car-care chemicals"}},
+  {name:"Value",mark:"V",bg:"linear-gradient(135deg,#5a8a99,#2f5a68)",d:{ar:"🇹🇳 AI وبيانات — تونس",en:"🇹🇳 AI & data — Tunisia"}},
+  {name:"English Zone",mark:"EZ",bg:"linear-gradient(135deg,#3b82f6,#1d4ed8)",d:{ar:"نظام ERP كامل",en:"Full ERP system"}},
+  {name:"SYE",mark:"SYE",bg:"#fff",color:"#a31f24",d:{ar:"SYE English Community",en:"SYE English Community"}},
 ];
 
-const SECTORS = {
-  "🏭 مصنع":["المخازن والمخزون","المشتريات","الإنتاج وأوامر التشغيل","التركيبات / الخامات","حساب التكاليف","المبيعات والتوزيع","الحسابات العامة","الموارد البشرية والمرتبات"],
-  "🧾 شركة خدمية":["العملاء CRM","العقود والاشتراكات","الفواتير والتحصيل","إدارة المشاريع","تكاليف المشاريع والاستيراد","الحسابات العامة","الموارد البشرية والمرتبات"],
-  "🍽️ مطعم":["كاشير POS","الريسبي","المخزون","تكلفة الصنف","الورديات","الدليفري"],
-  "🎓 مركز تعليمي":["الطلاب","الكورسات والمجموعات","الحضور والغياب","الاشتراكات والتحصيل","المدرسين","الحسابات"],
-};
-const COMMON = ["الفاتورة الإلكترونية","تعدد الفروع","الصلاحيات والمستخدمين","تقارير و Dashboards","نسخة أوفلاين","نسخة أونلاين"];
+const STEPS = [
+  {h:{ar:"تحليل الاحتياج",en:"Discovery"},p:{ar:"بفهم دورة العمل عندك بالتفصيل وبحدد المطلوب بالظبط.",en:"I learn your workflow in detail and define exactly what's needed."}},
+  {h:{ar:"التصميم",en:"Design"},p:{ar:"تصميم قاعدة البيانات والشاشات وموافقتك عليها قبل التنفيذ.",en:"Database and screen design, approved by you before development."}},
+  {h:{ar:"التطوير والتجربة",en:"Build & test"},p:{ar:"تسليم على مراحل عشان تجرّب وتعدّل أول بأول.",en:"Delivered in stages so you can test and adjust as we go."}},
+  {h:{ar:"التشغيل والتدريب",en:"Go-live & training"},p:{ar:"تركيب النظام، نقل البيانات القديمة، وتدريب الموظفين.",en:"Installation, data migration and staff training."}},
+  {h:{ar:"الدعم والتطوير",en:"Support & growth"},p:{ar:"متابعة بعد التسليم وإضافة أي موديول جديد تحتاجه.",en:"Ongoing support and new modules whenever you need them."}},
+];
 
-/* ======================= HELPERS ======================= */
+const SECTORS = [
+  {ic:"🏭",n:{ar:"مصنع",en:"Factory"},m:[["المخازن والمخزون","Warehouses & inventory"],["المشتريات","Purchasing"],["الإنتاج وأوامر التشغيل","Production & work orders"],["التركيبات / الخامات","Formulas / materials"],["حساب التكاليف","Costing"],["المبيعات والتوزيع","Sales & distribution"],["الحسابات العامة","General accounting"],["الموارد البشرية والمرتبات","HR & payroll"]]},
+  {ic:"🧾",n:{ar:"شركة خدمية",en:"Services"},m:[["العملاء CRM","Customers CRM"],["العقود والاشتراكات","Contracts & subscriptions"],["الفواتير والتحصيل","Invoicing & collections"],["إدارة المشاريع","Project management"],["تكاليف المشاريع والاستيراد","Project & import costs"],["الحسابات العامة","General accounting"],["الموارد البشرية والمرتبات","HR & payroll"]]},
+  {ic:"🛵",n:{ar:"توصيل",en:"Delivery"},m:[["المشاوير والطلبات","Trips & orders"],["حساب باقات الموظفين","Employee packages"],["مستحقات المناديب","Courier payouts"],["تتبع الأداء","Performance tracking"],["التقارير","Reports"]]},
+  {ic:"🍽️",n:{ar:"مطعم",en:"Restaurant"},m:[["كاشير POS","POS"],["الريسبي","Recipes"],["المخزون","Inventory"],["تكلفة الصنف","Item cost"],["الورديات","Shifts"],["الدليفري","Delivery"]]},
+  {ic:"🎓",n:{ar:"مركز تعليمي",en:"Training center"},m:[["الطلاب","Students"],["الكورسات والمجموعات","Courses & groups"],["الحضور والغياب","Attendance"],["الاشتراكات والتحصيل","Subscriptions & payments"],["المدرسين","Teachers"],["الحسابات","Accounting"]]},
+];
+const COMMON = [["على Odoo","Built on Odoo"],["ربط مع SAP / QuickBooks","SAP / QuickBooks integration"],["الفاتورة الإلكترونية","E-invoicing"],["تعدد الفروع","Multi-branch"],["الصلاحيات والمستخدمين","Users & permissions"],["تقارير و Dashboards","Reports & dashboards"],["نسخة أوفلاين","Offline version"],["نسخة أونلاين","Online version"]];
+
+const FORM_TYPES = [["نظام ERP لمصنع","ERP for a factory"],["نظام ERP لشركة خدمية","ERP for a service company"],["تطوير / تخصيص Odoo","Odoo development / customization"],["مشروع SAP أو QuickBooks","SAP or QuickBooks project"],["برنامج محاسبة","Accounting software"],["نظام توصيل","Delivery system"],["برنامج مطعم / كافيه","Restaurant / café system"],["نظام لمركز تعليمي","Training center system"],["حاجة تانية","Something else"]];
+
+const MSG = {
+  ar:{
+    hiWa:"أهلاً يا محمد، عايز أستفسر عن نظام لشركتي",
+    welcome:{t:"أهلاً بيك في موقعي 👋",p:"لو عندك فكرة نظام أو محتاج تطوير على Odoo، أنا متاح أسمعك دلوقتي.",act:"ابدأ محادثة"},
+    exit:{t:"استنى ثانية! ✋",p:"قبل ما تمشي — ابعتلي فكرتك في رسالة واحدة وأنا أرد عليك بالحل.",act:"ابعت على واتساب",wa:"أهلاً يا محمد، عندي فكرة نظام وعايز أتكلم معاك"},
+    sec:{
+      services:{t:"لسه بتتابع شغلك على إكسيل؟ 📊",p:"خليني أعملك نظام يجمع المخازن والحسابات والمبيعات في مكان واحد.",act:"عايز أعرف أكتر",wa:"أهلاً يا محمد، لسه بنشتغل على إكسيل وعايز نظام"},
+      platforms:{t:"شغال على Odoo؟ 🟣",p:"محتاج موديول جديد أو تعديل أو ترقية إصدار؟ عندي خبرة من 13 للأحدث.",act:"كلمني عن Odoo",wa:"أهلاً يا محمد، محتاج تطوير على Odoo"},
+      projects:{t:"عجبك مشروع؟ 👀",p:"أقدر أعملك نظام شبهه ومفصّل على طريقة شغلك بالظبط.",act:"اطلب نظام زيه",wa:"أهلاً يا محمد، عجبتني مشاريعك وعايز نظام لشركتي"},
+      build:{t:"جرّب تصمم نظامك 🧩",p:"اختار الموديولات وابعتلي الطلب بضغطة واحدة.",act:""},
+      clients:{t:"انضم لعملائي 🤝",p:"شركات في مصر والسعودية والإمارات بتشتغل على أنظمتي. شركتك تبقى الجاية؟",act:"ابدأ دلوقتي",wa:"أهلاً يا محمد، عايز أبدأ مشروع نظام لشركتي"},
+    },
+    c1:"أهلاً بيك 👋 أنا محمد يونس، مطوّر أنظمة ERP و Odoo.", c2:"تحب أساعدك في إيه؟",
+    o1:["🏭 نظام لمصنع","🧾 نظام لشركة خدمية","🟣 تطوير Odoo","🔷 SAP / QuickBooks","🛵 نظام توصيل","💡 حاجة تانية"],
+    c3:"حلو جداً 👌 النظام يشتغل إزاي؟", o2:["💻 أوفلاين","🌐 أونلاين","🔄 الاتنين","🤷 ساعدني أختار"],
+    c4:"تمام! ابعتلي على الواتساب وهرد عليك بتصوّر مبدئي للحل 🚀", go:"💬 كمّل على واتساب",
+    need:"محتاج", how:"طريقة التشغيل", hi:"أهلاً يا محمد 👋",
+    cfg:(s,m)=>`أهلاً يا محمد 👋\nعايز نظام لـ: ${s}\nالموديولات المطلوبة:\n- ${m.join("\n- ")}`,
+    proj:t=>`أهلاً يا محمد، شفت مشروع "${t}" على موقعك وعايز نظام شبهه لشركتي`,
+    form:(n,c,t,m)=>`أهلاً يا محمد 👋\nالاسم: ${n}\nالشركة: ${c||"-"}\nالمطلوب: ${t}\nالتفاصيل: ${m||"-"}`,
+    subj:"طلب نظام: ",
+  },
+  en:{
+    hiWa:"Hi Mohamed, I'd like to ask about a system for my company",
+    welcome:{t:"Welcome to my site 👋",p:"Have a system idea or need Odoo development? I'm available to chat right now.",act:"Start a chat"},
+    exit:{t:"Wait a second! ✋",p:"Before you go — send me your idea in one message and I'll reply with a solution.",act:"Message on WhatsApp",wa:"Hi Mohamed, I have a system idea and would like to talk"},
+    sec:{
+      services:{t:"Still running things on Excel? 📊",p:"Let me build you one system for inventory, accounting and sales.",act:"Tell me more",wa:"Hi Mohamed, we still work on Excel and need a proper system"},
+      platforms:{t:"Running Odoo? 🟣",p:"Need a new module, a customization or a version upgrade? I've worked with v13 to the latest.",act:"Talk Odoo with me",wa:"Hi Mohamed, I need Odoo development"},
+      projects:{t:"Like a project? 👀",p:"I can build you something similar, tailored exactly to your workflow.",act:"Get one like it",wa:"Hi Mohamed, I liked your projects and need a system for my company"},
+      build:{t:"Design your own system 🧩",p:"Pick the modules and send me the request in one tap.",act:""},
+      clients:{t:"Join my clients 🤝",p:"Companies in Egypt, Saudi Arabia and the UAE run on my systems. Is yours next?",act:"Start now",wa:"Hi Mohamed, I'd like to start a system project for my company"},
+    },
+    c1:"Hi there 👋 I'm Mohamed Younis, an ERP & Odoo developer.", c2:"How can I help you?",
+    o1:["🏭 Factory system","🧾 Service company system","🟣 Odoo development","🔷 SAP / QuickBooks","🛵 Delivery system","💡 Something else"],
+    c3:"Great 👌 How should it run?", o2:["💻 Offline","🌐 Online","🔄 Both","🤷 Help me choose"],
+    c4:"Perfect! Message me on WhatsApp and I'll reply with an initial solution 🚀", go:"💬 Continue on WhatsApp",
+    need:"I need", how:"Deployment", hi:"Hi Mohamed 👋",
+    cfg:(s,m)=>`Hi Mohamed 👋\nI need a system for: ${s}\nModules:\n- ${m.join("\n- ")}`,
+    proj:t=>`Hi Mohamed, I saw "${t}" on your website and I'd like a similar system for my company`,
+    form:(n,c,t,m)=>`Hi Mohamed 👋\nName: ${n}\nCompany: ${c||"-"}\nNeed: ${t}\nDetails: ${m||"-"}`,
+    subj:"System request: ",
+  }
+};
+
+/* ================================================================= CORE */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const wa = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(pointer: fine)").matches;
+const wa = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 const stripEmoji = s => s.replace(/^\S+\s/, "");
+let lang = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "ar" || q === "en") return q;
+  const s = localStorage.getItem("lang"); if (s) return s;
+  return (navigator.language || "ar").toLowerCase().startsWith("ar") ? "ar" : "en";
+})();
+const tr = o => (o && typeof o === "object" && !Array.isArray(o)) ? o[lang] : o;
+const L = () => I18N[lang], M = () => MSG[lang];
+const pair = a => a[lang === "ar" ? 0 : 1];
 
-/* ======================= RENDER ======================= */
-const pillLogo = t => t.img ? `<img src="${t.img}" alt="">` : `<span class="em">${t.icon}</span>`;
-const pills = TECH.map(t => `<div class="pill glass">${pillLogo(t)}${t.name}</div>`).join("");
-$("#mq1").innerHTML = pills + pills;
+/* ================================================================= RENDER */
+function renderAll(){
+  const d = document.documentElement;
+  d.lang = lang; d.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = L().title;
+  $("#langLabel").textContent = lang === "ar" ? "EN" : "عربي";
+  $$("[data-i18n]").forEach(el => el.innerHTML = L()[el.dataset.i18n]);
+  $("#chatName").textContent = lang === "ar" ? CONFIG.nameAr : CONFIG.nameEn;
 
-$("#techList").innerHTML = TECH.map(t =>
-  `<div class="t glass spot tilt rv"><div class="lg">${t.img ? `<img src="${t.img}" alt="${t.name}" loading="lazy">` : t.icon}</div><b>${t.name}</b><small>${t.desc}</small></div>`).join("");
+  $("#h1a").innerHTML = L().h1a.split(" ").map((w, i) => `<span class="w" style="animation-delay:${.3 + i * .12}s">${w}</span>`).join(" ");
 
-const orbitIcons = TECH.filter(t => t.img).slice(0, 8);
-$("#orbit").innerHTML = orbitIcons.map((t, i) =>
-  `<div class="o" style="--a:${i * 360 / orbitIcons.length}deg"><div><img src="${t.img}" alt="${t.name}"></div></div>`).join("");
+  const pill = t => `<div class="pill glass">${t.img ? `<img src="${t.img}" alt="">` : `<span class="em">${t.icon}</span>`}${t.name}</div>`;
+  const pills = TECH.map(pill).join(""); $("#mq1").innerHTML = pills + pills;
 
-$("#projectList").innerHTML = PROJECTS.map((p, i) => `
-  <div class="proj glass spot tilt rv" data-i="${i}" tabindex="0" role="button">
-    <div class="top"><div class="emo">${p.icon}</div><span class="sector">${p.sector}</span></div>
-    <h3>${p.title}</h3><p>${p.desc}</p>
-    <div class="more">التفاصيل <i>←</i></div>
-  </div>`).join("");
+  const orb = TECH.filter(t => t.img).filter(t => ["Odoo","SAP","Python","PostgreSQL","React","Node.js","MongoDB","JavaScript"].includes(t.name));
+  $("#orbit").innerHTML = orb.map((t, i) => `<div class="o" style="--a:${i * 360 / orb.length}deg"><div><img src="${t.img}" alt="${t.name}"></div></div>`).join("");
 
-$("#clientList").innerHTML = CLIENTS.map(c => `
-  <div class="client glass spot tilt rv">
-    <div class="mk" style="background:${c.bg};color:${c.color || '#fff'}">${c.mark}</div>
-    <h4>${c.name}</h4><p>${c.desc}</p>
-  </div>`).join("");
+  $("#serviceList").innerHTML = SERVICES.map(s => `
+    <div class="card glass spot tilt rv ${s.wide ? 'wide' : ''}"><div class="ic">${s.ic}</div><h3>${tr(s.h)}</h3><p>${tr(s.p)}</p>
+    ${s.mini ? `<div class="mini">${tr(s.mini).map(m => `<span>${m}</span>`).join("")}</div>` : ""}</div>`).join("");
 
-const contacts = [
-  {ic:"💬", l:"واتساب", v:CONFIG.phone, href:wa("أهلاً يا محمد، عايز أستفسر عن نظام لشركتي")},
-  {ic:"📞", l:"اتصال", v:CONFIG.phone, href:`tel:+${CONFIG.whatsapp}`},
-  {ic:"✉️", l:"إيميل", v:CONFIG.email, href:`mailto:${CONFIG.email}`},
-  {ic:"🐙", l:"GitHub", v:CONFIG.github.replace("https://",""), href:CONFIG.github},
-];
-if (CONFIG.linkedin) contacts.push({ic:"in", l:"LinkedIn", v:"LinkedIn", href:CONFIG.linkedin});
-$("#contactInfo").innerHTML = `<h3 style="font-weight:600;font-size:1.3rem">تواصل معايا مباشرة</h3>
-  <p style="color:var(--muted);margin-bottom:6px">اختار الطريقة اللي تريحك.</p>` +
-  contacts.map(c => `<a class="cl" href="${c.href}" target="_blank" rel="noopener"><span class="ci">${c.ic}</span><div><small>${c.l}</small><span>${c.v}</span></div></a>`).join("");
+  const versions = ["13","14","15","16","17","18","19"];
+  $("#platList").innerHTML = PLATFORMS.map(p => `
+    <div class="plat glass spot tilt rv"><div class="pl"><img src="${p.img}" alt="${p.name}"></div><h3>${p.name}</h3><p>${tr(p.p)}</p>
+    ${p.vers ? `<div class="vers">${versions.map((v, i) => `<span style="transition-delay:${.3 + i * .08}s">v${v}</span>`).join("")}<span class="arrow" style="transition-delay:.9s">→</span><span class="latest" style="transition-delay:1s">Latest</span></div>` : ""}</div>`).join("");
 
-$("#footer").innerHTML = `© ${new Date().getFullYear()} <b style="color:#fff">${CONFIG.nameEn}</b> — ${CONFIG.title}`;
+  $("#expList").innerHTML = EXPERIENCE.map(e => `
+    <div class="job glass spot tilt rv">
+      <div class="jl" style="background:${e.logo.bg};color:${e.logo.c || '#fff'}">${e.logo.img ? `<img src="${e.logo.img}" alt="">` : e.logo.t}</div>
+      <div><h3>${tr(e.h)}</h3><div class="where">${tr(e.where).map(w => `<span>${w}</span>`).join("")}</div><p>${tr(e.p)}</p></div>
+    </div>`).join("");
 
-/* ======================= CONFIGURATOR ======================= */
-let sector = Object.keys(SECTORS)[0];
-const picked = new Set();
+  $("#projectList").innerHTML = PROJECTS.map((p, i) => `
+    <div class="proj glass spot tilt rv" data-i="${i}" tabindex="0" role="button">
+      <div class="top"><div class="emo">${p.icon}</div><span class="sector">${tr(p.sector)}</span></div>
+      <h3>${tr(p.title)}</h3><p>${tr(p.desc)}</p>
+      <div class="more">${L().details} <i>${L().more}</i></div>
+    </div>`).join("");
+
+  $("#techList").innerHTML = TECH.map(t => `
+    <div class="t glass spot tilt rv"><div class="lg">${t.img ? `<img src="${t.img}" alt="${t.name}" loading="lazy">` : t.icon}</div><b>${t.name}</b><small>${tr(t.d)}</small></div>`).join("");
+
+  $("#clientList").innerHTML = CLIENTS.map(c => `
+    <div class="client glass spot tilt rv"><div class="mk" style="background:${c.bg};color:${c.color || '#fff'}">${c.mark}</div>
+    <h4>${tr(c.name)}</h4><p>${tr(c.d)}</p></div>`).join("");
+
+  $("#steps").innerHTML = STEPS.map((s, i) => `
+    <div class="tstep rv"><div class="n">${i + 1}</div><div class="glass spot"><h3>${tr(s.h)}</h3><p>${tr(s.p)}</p></div></div>`).join("");
+
+  const contacts = [
+    {ic:"💬", l:L().wa, v:CONFIG.phone, href:wa(M().hiWa)},
+    {ic:"📞", l:L().call, v:CONFIG.phone, href:`tel:+${CONFIG.whatsapp}`},
+    {ic:"✉️", l:L().mail, v:CONFIG.email, href:`mailto:${CONFIG.email}`},
+    {ic:"🐙", l:"GitHub", v:CONFIG.github.replace("https://",""), href:CONFIG.github},
+  ];
+  if (CONFIG.linkedin) contacts.push({ic:"in", l:"LinkedIn", v:"LinkedIn", href:CONFIG.linkedin});
+  $("#contactInfo").innerHTML = `<h3 style="font-weight:600;font-size:1.3rem">${L().contactH}</h3><p style="color:var(--muted);margin-bottom:6px">${L().contactP}</p>` +
+    contacts.map(c => `<a class="cl" href="${c.href}" target="_blank" rel="noopener"><span class="ci">${c.ic}</span><div><small>${c.l}</small><span>${c.v}</span></div></a>`).join("");
+
+  $("#fType").innerHTML = FORM_TYPES.map(f => `<option>${pair(f)}</option>`).join("");
+  $("#footer").innerHTML = `© ${new Date().getFullYear()} <b style="color:#fff">${lang === "ar" ? CONFIG.nameAr : CONFIG.nameEn}</b> — ${L().footer}`;
+
+  renderSectors();
+  observeNew();
+}
+
+/* configurator */
+let sector = 0; const picked = new Set();
 function renderSectors(){
-  $("#sectorTabs").innerHTML = Object.keys(SECTORS).map(s => `<button class="${s === sector ? 'on' : ''}" data-s="${s}">${s}</button>`).join("");
-  $("#mods").innerHTML = [...SECTORS[sector], ...COMMON].map((m, i) =>
-    `<button class="mod ${picked.has(m) ? 'on' : ''}" data-m="${m}" style="animation-delay:${i * 35}ms"><span class="chk"></span>${m}</button>`).join("");
+  $("#sectorTabs").innerHTML = SECTORS.map((s, i) => `<button class="${i === sector ? 'on' : ''}" data-s="${i}">${s.ic} ${tr(s.n)}</button>`).join("");
+  const mods = [...SECTORS[sector].m, ...COMMON];
+  $("#mods").innerHTML = mods.map((m, i) => `<button class="mod ${picked.has(i) ? 'on' : ''}" data-m="${i}" style="animation-delay:${i * 30}ms"><span class="chk"></span>${pair(m)}</button>`).join("");
   $("#modCount").textContent = picked.size;
 }
-renderSectors();
-$("#sectorTabs").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  sector = b.dataset.s; picked.clear(); renderSectors();
-});
+$("#sectorTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; sector = +b.dataset.s; picked.clear(); renderSectors(); });
 $("#mods").addEventListener("click", e => {
   const b = e.target.closest(".mod"); if (!b) return;
-  const m = b.dataset.m;
-  picked.has(m) ? picked.delete(m) : picked.add(m);
+  const i = +b.dataset.m; picked.has(i) ? picked.delete(i) : picked.add(i);
   b.classList.toggle("on");
   const c = $("#modCount"); c.textContent = picked.size;
   c.animate([{transform:"scale(1.7)"},{transform:"scale(1)"}], {duration:400, easing:"cubic-bezier(.3,1.6,.5,1)"});
 });
 $("#sendConfig").addEventListener("click", () => {
-  if (!picked.size) { toast({t:"اختار موديول واحد على الأقل 👆", p:"دوس على الموديولات اللي محتاجها في نظامك.", act:""}); return; }
-  window.open(wa(`أهلاً يا محمد 👋\nعايز نظام لـ: ${stripEmoji(sector)}\nالموديولات المطلوبة:\n- ${[...picked].join("\n- ")}`), "_blank");
+  if (!picked.size) { toast({t:L().pickOne, p:L().pickOneP, act:""}); return; }
+  const mods = [...SECTORS[sector].m, ...COMMON];
+  window.open(wa(M().cfg(tr(SECTORS[sector].n), [...picked].sort((a, b) => a - b).map(i => pair(mods[i])))), "_blank");
 });
 
-/* ======================= TYPEWRITER ======================= */
-const phrases = ["نظام ERP متكامل","برنامج يشتغل أوفلاين","سيستم أونلاين من أي مكان","برنامج محاسبة على مقاسك","سيستم مطعم بالريسبي"];
-(function(){
-  const el = $("#type"); let pi = 0, ci = 0, del = false;
-  (function tick(){
-    const w = phrases[pi];
-    ci += del ? -1 : 1;
-    el.innerHTML = w.slice(0, ci) + '<span class="caret"></span>';
-    let d = del ? 40 : 90;
-    if (!del && ci === w.length) { d = 1800; del = true; }
-    else if (del && ci === 0) { del = false; pi = (pi + 1) % phrases.length; d = 300; }
-    setTimeout(tick, d);
-  })();
-})();
-$$(".split").forEach(el => {
-  el.innerHTML = el.textContent.trim().split(" ").map((w, i) => `<span class="w" style="animation-delay:${.8 + i * .12}s">${w}</span>`).join(" ");
-});
+/* typewriter */
+let pi = 0, ci = 0, del = false, typeTimer;
+function typeTick(){
+  const list = PHRASES[lang], w = list[pi % list.length];
+  ci += del ? -1 : 1;
+  $("#type").innerHTML = w.slice(0, ci) + '<span class="caret"></span>';
+  let d = del ? 40 : 90;
+  if (!del && ci >= w.length) { d = 1800; del = true; }
+  else if (del && ci <= 0) { del = false; pi++; d = 300; }
+  typeTimer = setTimeout(typeTick, d);
+}
 
-/* ======================= REVEAL + COUNTERS ======================= */
+/* reveal */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const el = e.target, sib = [...el.parentElement.children].filter(c => c.classList.contains("rv"));
-  const delay = Math.min(sib.indexOf(el), 8) * 80;
-  setTimeout(() => el.classList.add("in"), delay);
+  setTimeout(() => el.classList.add("in"), Math.min(sib.indexOf(el), 8) * 80);
   io.unobserve(el);
   el.querySelectorAll("[data-count]").forEach(countUp);
 }), {threshold:.12});
-$$(".rv").forEach(el => io.observe(el));
+function observeNew(){ $$(".rv:not(.in)").forEach(el => io.observe(el)); }
 function countUp(el){
   const end = +el.dataset.count, start = performance.now(), dur = 1600;
-  (function f(now){
-    const k = Math.min((now - start) / dur, 1);
-    el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
-    if (k < 1) requestAnimationFrame(f);
-  })(start);
+  (function f(now){ const k = Math.min((now - start) / dur, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(start);
 }
 
-/* ======================= POINTER FX ======================= */
+/* language switch */
+function setLang(l){
+  lang = l; localStorage.setItem("lang", l);
+  document.body.classList.remove("switching"); void document.body.offsetWidth; document.body.classList.add("switching");
+  renderAll(); $$(".rv").forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add("in"); });
+  clearTimeout(typeTimer); ci = 0; del = false; typeTick();
+  resetChat(); onScroll();
+}
+$("#langBtn").onclick = () => setLang(lang === "ar" ? "en" : "ar");
+
+/* pointer fx (delegated) */
 if (fine && !reduce) {
-  const glow = $("#glow");
-  addEventListener("mousemove", e => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; });
+  const glow = $("#glow"); let tiltEl = null, magEl = null;
   document.addEventListener("mousemove", e => {
-    const card = e.target.closest(".spot"); if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    card.style.setProperty("--my", `${e.clientY - r.top}px`);
-  });
-  $$(".tilt").forEach(el => {
-    el.addEventListener("mousemove", e => {
-      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
-    });
-    el.addEventListener("mouseleave", () => el.style.transform = "");
-  });
-  $$(".magnetic").forEach(b => {
-    b.addEventListener("mousemove", e => {
-      const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`;
-    });
-    b.addEventListener("mouseleave", () => b.style.transform = "");
+    glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px";
+    const card = e.target.closest(".spot");
+    if (card) { const r = card.getBoundingClientRect(); card.style.setProperty("--mx", `${e.clientX - r.left}px`); card.style.setProperty("--my", `${e.clientY - r.top}px`); }
+    const t = e.target.closest(".tilt");
+    if (tiltEl && tiltEl !== t) tiltEl.style.transform = "";
+    tiltEl = t;
+    if (t) { const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      t.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`; }
+    const m = e.target.closest(".magnetic");
+    if (magEl && magEl !== m) magEl.style.transform = "";
+    magEl = m;
+    if (m) { const r = m.getBoundingClientRect(); m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; }
   });
 }
 
-/* ======================= SCROLL ======================= */
-const nav = $("#nav"), sections = $$("section[id], header[id]");
+/* scroll */
+const nav = $("#nav");
 function onScroll(){
   const h = document.documentElement, p = h.scrollTop / (h.scrollHeight - h.clientHeight);
   $("#progress").style.width = p * 100 + "%";
   nav.classList.toggle("scrolled", h.scrollTop > 40);
   $("#totop").classList.toggle("show", h.scrollTop > 700);
   let cur = "";
-  sections.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s.id; });
+  $$("section[id], header[id]").forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s.id; });
   $$(".links a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
   const tl = $("#timeline").getBoundingClientRect();
-  const k = Math.max(0, Math.min(1, (innerHeight * .6 - tl.top) / tl.height));
-  $("#lineFill").style.height = k * 100 + "%";
+  $("#lineFill").style.height = Math.max(0, Math.min(1, (innerHeight * .6 - tl.top) / tl.height)) * 100 + "%";
   $$(".tstep").forEach(s => s.classList.toggle("lit", s.getBoundingClientRect().top + 32 < innerHeight * .6));
 }
-addEventListener("scroll", onScroll, {passive:true}); onScroll();
+addEventListener("scroll", onScroll, {passive:true});
 $("#totop").onclick = () => scrollTo({top:0});
 $("#burger").onclick = () => nav.classList.toggle("open");
-$$(".links a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+$("#links").addEventListener("click", e => { if (e.target.closest("a")) nav.classList.remove("open"); });
 
-/* ======================= MODAL ======================= */
+/* modal */
 const modal = $("#modal");
 function openProject(i){
   const p = PROJECTS[i];
-  $("#modalBox").innerHTML = `<button class="x" aria-label="إغلاق">×</button>
-    <div style="display:flex;align-items:center;gap:14px"><div class="emo">${p.icon}</div><span class="sector">${p.sector}</span></div>
-    <h3>${p.title}</h3><p>${p.desc}</p>
-    <ul>${p.tags.map(t => `<li>${t}</li>`).join("")}</ul>
-    <a class="btn" target="_blank" rel="noopener" href="${wa(`أهلاً يا محمد، شفت مشروع "${p.title}" على موقعك وعايز نظام شبهه لشركتي`)}">عايز نظام زي ده 🚀</a>`;
+  $("#modalBox").innerHTML = `<button class="x" aria-label="close">×</button>
+    <div style="display:flex;align-items:center;gap:14px"><div class="emo">${p.icon}</div><span class="sector">${tr(p.sector)}</span></div>
+    <h3>${tr(p.title)}</h3><p>${tr(p.desc)}</p>
+    <ul>${tr(p.tags).map(t => `<li>${t}</li>`).join("")}</ul>
+    <a class="btn" target="_blank" rel="noopener" href="${wa(M().proj(tr(p.title)))}">${L().wantLike}</a>`;
   modal.classList.add("open");
 }
 $("#projectList").addEventListener("click", e => { const c = e.target.closest(".proj"); if (c) openProject(c.dataset.i); });
@@ -816,115 +1066,95 @@ $("#projectList").addEventListener("keydown", e => { if (e.key === "Enter") { co
 modal.addEventListener("click", e => { if (e.target === modal || e.target.closest(".x")) modal.classList.remove("open"); });
 addEventListener("keydown", e => { if (e.key === "Escape") { modal.classList.remove("open"); chatToggle(false); } });
 
-/* ======================= FORM ======================= */
-function formText(){
-  return `أهلاً يا محمد 👋\nالاسم: ${$("#fName").value}\nالشركة: ${$("#fCompany").value || "-"}\nالمطلوب: ${$("#fType").value}\nالتفاصيل: ${$("#fMsg").value || "-"}`;
-}
+/* form */
+const formText = () => M().form($("#fName").value, $("#fCompany").value, $("#fType").value, $("#fMsg").value);
 $("#form").addEventListener("submit", e => { e.preventDefault(); window.open(wa(formText()), "_blank"); });
 $("#mailBtn").onclick = () => {
   if (!$("#fName").value) { $("#fName").focus(); return; }
-  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("طلب نظام: " + $("#fType").value)}&body=${encodeURIComponent(formText())}`;
+  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(M().subj + $("#fType").value)}&body=${encodeURIComponent(formText())}`;
 };
 
-/* ======================= TOASTS (رسائل مفاجئة) ======================= */
-let toastCount = 0, lastToast = 0;
-const shown = new Set();
-function toast({t, p, act = "كلمني دلوقتي", href, onAct}){
-  const el = document.createElement("div");
-  el.className = "toast glass";
+/* toasts */
+let toastCount = 0, lastToast = 0; const shown = new Set();
+function toast({t, p, act, wa: waText, onAct}){
+  const el = document.createElement("div"); el.className = "toast glass";
   el.innerHTML = `<div class="av"><img src="${CONFIG.photo}" alt=""></div>
-    <div><b>${t}</b><p>${p}</p>${act ? `<a class="act" href="${href || '#'}" ${href ? 'target="_blank" rel="noopener"' : ''}>${act} ←</a>` : ""}</div>
-    <button class="x" aria-label="إغلاق">×</button><span class="bar"></span>`;
+    <div><b>${t}</b><p>${p}</p>${act ? `<a class="act" href="${waText ? wa(waText) : '#'}" ${waText ? 'target="_blank" rel="noopener"' : ''}>${act} ${L().more}</a>` : ""}</div>
+    <button class="x" aria-label="close">×</button><span class="bar"></span>`;
   $("#toasts").appendChild(el);
   const close = () => { el.classList.add("out"); setTimeout(() => el.remove(), 400); };
   el.querySelector(".x").onclick = close;
   if (onAct) el.querySelector(".act").onclick = e => { e.preventDefault(); onAct(); close(); };
   setTimeout(close, 9000);
 }
-// رسائل بتظهر حسب القسم اللي العميل بيتفرج عليه
-const SECTION_MSGS = {
-  services:{t:"لسه بتتابع شغلك على إكسيل؟ 📊", p:"خليني أعملك نظام يجمع المخازن والحسابات والمبيعات في مكان واحد.", act:"عايز أعرف أكتر", href:wa("أهلاً يا محمد، لسه بنشتغل على إكسيل وعايز نظام")},
-  projects:{t:"عجبك مشروع؟ 👀", p:"أقدر أعملك نظام شبهه ومفصّل على طريقة شغلك بالظبط.", act:"اطلب نظام زيه", href:wa("أهلاً يا محمد، عجبتني مشاريعك وعايز نظام لشركتي")},
-  build:{t:"جرّب تصمم نظامك 🧩", p:"اختار الموديولات وابعتلي الطلب بضغطة واحدة.", act:""},
-  tech:{t:"أوفلاين ولا أونلاين؟ 🤔", p:"مش مشكلة — بعمل الاتنين، وكمان بربطهم ببعض.", act:"استشيرني", onAct:() => chatToggle(true)},
-  clients:{t:"انضم لعملائي 🤝", p:"مصانع وشركات في مصر وتونس بتشتغل على أنظمتي. شركتك تبقى الجاية؟", act:"ابدأ دلوقتي", href:wa("أهلاً يا محمد، عايز أبدأ مشروع نظام لشركتي")},
-};
 function tryToast(key){
   const now = Date.now();
   if (shown.has(key) || toastCount >= 4 || now - lastToast < 15000 || chat.classList.contains("open")) return;
-  shown.add(key); toastCount++; lastToast = now; toast(SECTION_MSGS[key]);
+  shown.add(key); toastCount++; lastToast = now; toast(M().sec[key]);
 }
 const sio = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting && SECTION_MSGS[e.target.id]) setTimeout(() => {
-    const r = e.target.getBoundingClientRect();
-    if (r.top < innerHeight && r.bottom > 0) tryToast(e.target.id);
-  }, 2500);
-}), {threshold:.35});
-Object.keys(SECTION_MSGS).forEach(id => sio.observe(document.getElementById(id)));
+  if (e.isIntersecting) setTimeout(() => { const r = e.target.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) tryToast(e.target.id); }, 2500);
+}), {threshold:.3});
+Object.keys(MSG.ar.sec).forEach(id => sio.observe(document.getElementById(id)));
 
-/* ======================= CHAT WIDGET ======================= */
+/* chat */
 const chat = $("#chat"), body = $("#chatBody");
-let chatStarted = false;
+let chatStarted = false, chatRun = 0;
 function chatToggle(open){
   chat.classList.toggle("open", open);
   $("#chatBtn .dotn")?.remove();
   if (open && !chatStarted) { chatStarted = true; runChat(); }
 }
+function resetChat(){ chatRun++; body.innerHTML = ""; chatStarted = false; if (chat.classList.contains("open")) { chatStarted = true; runChat(); } }
 $("#chatBtn").onclick = () => chatToggle(!chat.classList.contains("open"));
 $("#chatClose").onclick = () => chatToggle(false);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const scrollChat = () => body.scrollTop = body.scrollHeight;
-async function botSay(text, wait = 900){
-  const ty = document.createElement("div"); ty.className = "msg typing"; ty.innerHTML = "<i></i><i></i><i></i>";
-  body.appendChild(ty); scrollChat();
-  await sleep(wait); ty.remove();
-  const m = document.createElement("div"); m.className = "msg"; m.innerHTML = text;
-  body.appendChild(m); scrollChat();
-}
-function userSay(text){ const m = document.createElement("div"); m.className = "msg me"; m.textContent = text; body.appendChild(m); scrollChat(); }
-function quick(opts){
-  const q = document.createElement("div"); q.className = "quick";
-  q.innerHTML = opts.map(o => `<button>${o}</button>`).join("");
-  body.appendChild(q); scrollChat();
-  return new Promise(res => q.onclick = e => { const b = e.target.closest("button"); if (!b) return; q.remove(); userSay(b.textContent); res(b.textContent); });
-}
 async function runChat(){
-  await botSay("أهلاً بيك 👋 أنا محمد يونس، مطوّر أنظمة ERP.", 700);
-  await botSay("تحب أساعدك في إيه؟");
-  const a = await quick(["🏭 نظام لمصنع", "🧾 نظام لشركة خدمية", "📒 برنامج محاسبة", "🍽️ برنامج مطعم", "🎓 مركز تعليمي", "💡 حاجة تانية"]);
-  await botSay("حلو جداً 👌 النظام يشتغل إزاي؟");
-  const b = await quick(["💻 أوفلاين", "🌐 أونلاين", "🔄 الاتنين", "🤷 ساعدني أختار"]);
-  await botSay("تمام! ابعتلي على الواتساب وهرد عليك بتصوّر مبدئي للحل 🚀", 1100);
-  const link = wa(`أهلاً يا محمد 👋\nمحتاج: ${stripEmoji(a)}\nطريقة التشغيل: ${stripEmoji(b)}`);
-  const m = document.createElement("div"); m.className = "quick";
-  m.innerHTML = `<a class="btn sm" href="${link}" target="_blank" rel="noopener" style="width:100%;justify-content:center">💬 كمّل على واتساب</a>`;
-  body.appendChild(m); scrollChat();
+  const run = chatRun, m = M();
+  const alive = () => run === chatRun;
+  async function bot(text, wait = 900){
+    const ty = document.createElement("div"); ty.className = "msg typing"; ty.innerHTML = "<i></i><i></i><i></i>";
+    body.appendChild(ty); scrollChat(); await sleep(wait); ty.remove();
+    if (!alive()) throw 0;
+    const el = document.createElement("div"); el.className = "msg"; el.innerHTML = text; body.appendChild(el); scrollChat();
+  }
+  function quick(opts){
+    const q = document.createElement("div"); q.className = "quick";
+    q.innerHTML = opts.map(o => `<button>${o}</button>`).join(""); body.appendChild(q); scrollChat();
+    return new Promise(res => q.onclick = e => { const b = e.target.closest("button"); if (!b) return; q.remove();
+      const me = document.createElement("div"); me.className = "msg me"; me.textContent = b.textContent; body.appendChild(me); scrollChat(); res(b.textContent); });
+  }
+  try {
+    await bot(m.c1, 700); await bot(m.c2);
+    const a = await quick(m.o1); if (!alive()) return;
+    await bot(m.c3);
+    const b = await quick(m.o2); if (!alive()) return;
+    await bot(m.c4, 1100);
+    const link = wa(`${m.hi}\n${m.need}: ${stripEmoji(a)}\n${m.how}: ${stripEmoji(b)}`);
+    const q = document.createElement("div"); q.className = "quick";
+    q.innerHTML = `<a class="btn sm" href="${link}" target="_blank" rel="noopener" style="width:100%;justify-content:center">${m.go}</a>`;
+    body.appendChild(q); scrollChat();
+  } catch (_) {}
 }
 
-/* ======================= INTRO & SURPRISES ======================= */
+/* init */
+renderAll(); typeTick(); onScroll();
 addEventListener("load", () => {
   setTimeout(() => $("#loader").classList.add("done"), 500);
-  // رسالة ترحيب مفاجئة
   setTimeout(() => {
     if (toastCount === 0 && !chat.classList.contains("open")) { toastCount++; lastToast = Date.now();
-      toast({t:"أهلاً بيك في موقعي 👋", p:"لو عندك فكرة نظام أو برنامج لشركتك، أنا متاح أسمعك دلوقتي.", act:"ابدأ محادثة", onAct:() => chatToggle(true)}); }
+      const w = M().welcome; toast({t:w.t, p:w.p, act:w.act, onAct:() => chatToggle(true)}); }
   }, 6000);
-  // إشعار على زرار الشات
   setTimeout(() => {
-    if (!chat.classList.contains("open") && !$("#chatBtn .dotn")) {
-      const d = document.createElement("span"); d.className = "dotn"; d.textContent = "1"; $("#chatBtn").appendChild(d);
-    }
+    if (!chat.classList.contains("open") && !$("#chatBtn .dotn")) { const d = document.createElement("span"); d.className = "dotn"; d.textContent = "1"; $("#chatBtn").appendChild(d); }
   }, 12000);
-  // فتح الشات تلقائياً مرة واحدة في الزيارة
-  setTimeout(() => {
-    if (!chatStarted && !sessionStorage.getItem("chatAuto")) { sessionStorage.setItem("chatAuto", 1); chatToggle(true); }
-  }, 40000);
+  setTimeout(() => { if (!chatStarted && !sessionStorage.getItem("chatAuto")) { sessionStorage.setItem("chatAuto", 1); chatToggle(true); } }, 40000);
 });
-// لما العميل يقرّب يقفل الصفحة (كمبيوتر)
 document.addEventListener("mouseout", e => {
   if (e.clientY > 5 || e.relatedTarget || sessionStorage.getItem("exitShown")) return;
   sessionStorage.setItem("exitShown", 1);
-  toast({t:"استنى ثانية! ✋", p:"قبل ما تمشي — ابعتلي فكرتك في رسالة واحدة وأنا أرد عليك بالحل.", act:"ابعت على واتساب", href:wa("أهلاً يا محمد، عندي فكرة نظام وعايز أتكلم معاك")});
+  const x = M().exit; toast({t:x.t, p:x.p, act:x.act, wa:x.wa});
 });
 </script>
 </body>
