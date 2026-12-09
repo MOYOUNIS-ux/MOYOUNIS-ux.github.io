@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mohamed Younis | ERP & Odoo Developer</title>
-<meta name="description" content="Mohamed Younis — Accounting-minded ERP & Odoo developer (v13 → latest). Custom offline & online business software. 6+ years, 20+ projects in Egypt, Saudi Arabia, UAE, Italy and Tunisia. | محمد يونس — مطوّر أنظمة ERP و Odoo.">
+<meta name="description" content="Mohamed Younis — CPA, Odoo & SAP certified ERP developer (Odoo v13 → latest). Custom offline & online business software. 6+ years, 20+ projects in Egypt, Saudi Arabia, UAE, Italy and Tunisia. | محمد يونس — مطوّر أنظمة ERP و Odoo.">
 <meta property="og:title" content="Mohamed Younis | ERP & Odoo Developer">
 <meta property="og:description" content="ERP, Odoo, SAP & QuickBooks projects — 6+ years, 20+ projects. أنظمة ERP وبرامج مخصصة للمصانع والشركات.">
 <meta property="og:image" content="https://moyounis-ux.github.io/assets/mohamed-younis.jpg">
@@ -138,21 +138,22 @@ nav.open .burger span::after{top:0;transform:rotate(-45deg)}
 .split .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);filter:blur(8px);animation:wordIn .8s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes wordIn{to{opacity:1;transform:none;filter:none}}
 
-.visual{--size:min(380px,74vw);position:relative;justify-self:center;width:var(--size);aspect-ratio:1}
+.visual{--size:min(410px,76vw);--orb:84px;position:relative;justify-self:center;width:var(--size);aspect-ratio:1}
 .frame{position:absolute;inset:0;border-radius:36px;padding:3px;overflow:hidden;animation:bob 6s ease-in-out infinite}
 .frame::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from var(--ang),var(--c),var(--v),var(--p),var(--o),var(--c));animation:rot 6s linear infinite}
-.frame img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:33px;display:block}
+.frame img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center 30%;border-radius:33px;display:block;image-rendering:auto}
+.frame{box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 60px rgba(139,92,246,.35)}
 @keyframes bob{50%{transform:translateY(-14px)}}
-.orbit{position:absolute;inset:-58px;border-radius:50%;border:1px dashed rgba(255,255,255,.14);animation:spin 40s linear infinite;pointer-events:none}
+.orbit{position:absolute;inset:calc(-1 * var(--orb));border-radius:50%;border:1px dashed rgba(255,255,255,.14);animation:spin 40s linear infinite;pointer-events:none}
 .orbit .o{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px;
-  transform:rotate(var(--a)) translate(calc(var(--size) / 2 + 58px)) rotate(calc(-1 * var(--a)))}
+  transform:rotate(var(--a)) translate(calc(var(--size) / 2 + var(--orb))) rotate(calc(-1 * var(--a)))}
 .orbit .o div{width:100%;height:100%;border-radius:18px;display:grid;place-items:center;animation:spin 40s linear infinite reverse;background:rgba(255,255,255,.9);box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .orbit .o img{width:30px;height:30px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .badge-f{position:absolute;padding:10px 16px;border-radius:16px;font-weight:600;font-size:.9rem;white-space:nowrap;z-index:2;animation:bob 5s ease-in-out infinite;background:rgba(14,19,40,.8)!important}
 .badge-f small{display:block;color:var(--muted);font-weight:400;font-size:.75rem}
-.bf1{top:10%;left:-16%;animation-delay:-1s;direction:ltr;text-align:left}
-.bf2{bottom:8%;right:-12%;animation-delay:-3s}
+.bf1{bottom:-26px;left:-8%;animation-delay:-1s;direction:ltr;text-align:left}
+.bf2{top:-24px;right:-8%;animation-delay:-3s}
 .mouse{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid var(--stroke2);border-radius:14px}
 .mouse::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.6s infinite}
 @keyframes wheel{to{transform:translateY(12px);opacity:0}}
@@ -161,7 +162,7 @@ nav.open .burger span::after{top:0;transform:rotate(-45deg)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .stat{padding:26px;text-align:center}
 .stat b{display:block;font-size:2.6rem;font-weight:700;line-height:1.2;direction:ltr}
-.stat span{color:var(--muted);font-size:.95rem}
+.stat > span{color:var(--muted);font-size:.95rem}
 
 /* marquee */
 .marquee{overflow:hidden;padding:26px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);direction:ltr}
@@ -183,6 +184,30 @@ nav.open .burger span::after{top:0;transform:rotate(-45deg)}
 .card p{color:var(--muted);font-size:.97rem}
 .mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .mini span{font-size:.8rem;padding:4px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--stroke)}
+
+/* certifications */
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.cert{display:flex;align-items:center;gap:16px;padding:20px 22px;position:relative;overflow:hidden}
+.cert .cl2{width:62px;height:62px;flex:none;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.35);font-weight:800;color:#0b3d91;font-size:1.05rem}
+.cert .cl2 img{width:40px;height:40px}
+.cert b{display:block;font-size:1.05rem}
+.cert small{color:var(--muted);font-size:.85rem}
+.cert .ok{margin-inline-start:auto;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);display:grid;place-items:center;font-size:.9rem;flex:none;box-shadow:0 0 18px rgba(34,197,94,.5)}
+.cert::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-20deg);animation:sweep 5s ease-in-out infinite}
+.cert:nth-child(2)::before{animation-delay:1.2s}.cert:nth-child(3)::before{animation-delay:2.4s}
+@keyframes sweep{0%,60%{left:-60%}100%{left:140%}}
+/* slogan */
+.slogan{display:inline-flex;align-items:center;gap:10px;margin-top:6px;font-weight:600;font-size:1.05rem}
+.slogan i{font-style:normal;display:inline-block;animation:spin 6s linear infinite}
+.foot-slogan{font-size:clamp(1.4rem,3vw,2rem);font-weight:700;margin-bottom:10px}
+/* costing banner */
+.costing{margin-top:22px;padding:34px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;
+  background:linear-gradient(135deg,rgba(251,146,60,.16),rgba(139,92,246,.16))}
+.costing .big{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font-size:2.6rem;background:linear-gradient(135deg,var(--o),var(--p));box-shadow:0 14px 40px rgba(251,146,60,.4);animation:bob 4s ease-in-out infinite}
+.costing h3{font-size:clamp(1.2rem,2.4vw,1.6rem);font-weight:700;line-height:1.5}
+.costing p{color:var(--muted);margin-top:6px}
+.costing .flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.costing .flow span{font-size:.8rem;padding:4px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--stroke)}
 
 /* why me */
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -388,12 +413,14 @@ footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:.9rem
 @media(max-width:860px){
   .hero{padding-top:130px}
   .hero-grid{grid-template-columns:1fr;gap:90px}
-  .visual{--size:min(250px,58vw);order:-1;margin-top:40px}
-  .orbit{inset:-44px}
-  .orbit .o{width:42px;height:42px;margin:-21px;transform:rotate(var(--a)) translate(calc(var(--size) / 2 + 44px)) rotate(calc(-1 * var(--a)))}
+  .visual{--size:min(300px,70vw);--orb:58px;order:-1;margin-top:50px;margin-bottom:10px}
+  .orbit .o{width:42px;height:42px;margin:-21px;transform:rotate(var(--a)) translate(calc(var(--size) / 2 + var(--orb))) rotate(calc(-1 * var(--a)))}
   .orbit .o div{border-radius:13px}.orbit .o img{width:22px;height:22px}
-  .bf1{left:-10%}.bf2{right:-10%}
+  .bf1{left:-4%}.bf2{right:-4%}
+  .badge-f{font-size:.8rem;padding:8px 12px}
   .stats,.exp{grid-template-columns:repeat(2,1fr)}
+  .certs{grid-template-columns:1fr}
+  .costing{grid-template-columns:1fr;text-align:center}.costing .big{margin:auto}.costing .flow{justify-content:center}
   .exp{grid-template-columns:1fr}
   .contact-grid,.row2{grid-template-columns:1fr}
   .mouse{display:none}
@@ -408,7 +435,6 @@ footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:.9rem
   .tstep{gap:14px}.tstep .n{width:50px;height:50px}.line{inset-inline-start:24px}
   .config,form,.contact-info,.plat{padding:24px}
   .job{flex-direction:column;gap:14px}
-  .badge-f{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -465,11 +491,12 @@ const CONFIG = {
     <div>
       <span class="status glass"><span class="pulse"></span><span data-i18n="status"></span></span>
       <div class="hello" data-i18n="hello"></div>
+      <div class="slogan gt" data-i18n="slogan"></div>
       <h1><span class="split" id="h1a"></span><span class="type gt" id="type"></span></h1>
       <p class="lead" data-i18n="lead"></p>
       <div class="hero-tags">
-        <span><img src="assets/tech/odoo.svg" alt="">Odoo 13 → Latest</span>
-        <span><img src="assets/tech/sap.svg" alt="">SAP</span>
+        <span><img src="assets/tech/odoo.svg" alt="">Odoo Certified · 13 → Latest</span>
+        <span><img src="assets/tech/sap.svg" alt="">SAP Certified</span>
         <span><img src="assets/tech/quickbooks.svg" alt="">QuickBooks</span>
         <span data-i18n="tagAcc"></span>
         <span data-i18n="tagCountries"></span>
@@ -482,7 +509,7 @@ const CONFIG = {
     <div class="visual">
       <div class="orbit" id="orbit"></div>
       <div class="frame"><img src="assets/mohamed-younis.jpg" alt="Mohamed Younis" width="600" height="600"></div>
-      <div class="badge-f glass bf1">⚙️ ERP &amp; Odoo Developer<small>Offline &amp; Online</small></div>
+      <div class="badge-f glass bf1">⚙️ ERP &amp; Odoo Developer<small>CPA · Odoo &amp; SAP Certified</small></div>
       <div class="badge-f glass bf2" data-i18n="bf2"></div>
     </div>
   </div>
@@ -497,6 +524,11 @@ const CONFIG = {
     <div class="stat glass spot tilt rv"><b class="gt"><span data-count="5">0</span></b><span data-i18n="s3"></span></div>
     <div class="stat glass spot tilt rv"><b class="gt">13→</b><span data-i18n="s4"></span></div>
   </div>
+  <div class="certs" id="certs">
+    <div class="cert glass spot tilt rv"><div class="cl2"><img src="assets/tech/odoo.svg" alt="Odoo"></div><div><b data-i18n="c1t"></b><small data-i18n="c1s"></small></div><span class="ok">✓</span></div>
+    <div class="cert glass spot tilt rv"><div class="cl2"><img src="assets/tech/sap.svg" alt="SAP"></div><div><b data-i18n="c2t"></b><small data-i18n="c2s"></small></div><span class="ok">✓</span></div>
+    <div class="cert glass spot tilt rv"><div class="cl2">CPA</div><div><b data-i18n="c3t"></b><small data-i18n="c3s"></small></div><span class="ok">✓</span></div>
+  </div>
 </div>
 
 <div class="marquee" style="margin-top:50px"><div class="track" id="mq1"></div></div>
@@ -510,6 +542,11 @@ const CONFIG = {
       <p class="sub" data-i18n="pWhy"></p>
     </div>
     <div class="why" id="whyList"></div>
+    <div class="costing glass spot rv">
+      <div class="big">💰</div>
+      <div><h3 data-i18n="costH"></h3><p data-i18n="costP"></p><div class="flow" id="costFlow"></div></div>
+      <a class="btn magnetic" id="costBtn" target="_blank" rel="noopener" data-i18n="costBtn"></a>
+    </div>
     <div class="quote glass spot rv">
       <q data-i18n="quote"></q>
       <div class="by"><img src="assets/mohamed-younis.jpg" alt=""><div><b id="quoteName"></b><span data-i18n="quoteRole"></span></div></div>
@@ -647,7 +684,7 @@ const CONFIG = {
 </section>
 </main>
 
-<footer><div class="wrap" id="footer"></div></footer>
+<footer><div class="wrap"><div class="foot-slogan gt" data-i18n="slogan2"></div><div id="footer"></div></div></footer>
 
 <div class="toasts" id="toasts"></div>
 <div class="chat glass" id="chat">
@@ -673,13 +710,18 @@ ar:{
   hello:'أهلاً، أنا <b>محمد يونس</b> · <span class="en">Mohamed Younis</span>',
   h1a:"بحوّل شغل شركتك لـ",
   lead:"مطوّر أنظمة <b>ERP</b> و <b>Odoo</b> بخلفية محاسبية — بفهم حساباتك قبل ما أكتب سطر كود، وببني لك نظام أوفلاين أو أونلاين على مقاس شركتك.",
-  tagCountries:"🇪🇬 🇸🇦 🇦🇪 🇮🇹 🇹🇳 5 دول", tagAcc:"📊 كورسات محاسبة معتمدة",
+  tagCountries:"🇪🇬 🇸🇦 🇦🇪 🇮🇹 🇹🇳 5 دول", tagAcc:"🎓 CPA",
+  slogan:"<i>✦</i> التطوّر دايماً بيبدأ من عندي", slogan2:"التطوّر دايماً بيبدأ من عندي ✦",
+  c1t:"شهادة معتمدة من Odoo", c1s:"Odoo Certified", c2t:"شهادة معتمدة من SAP", c2s:"SAP Certified", c3t:"شهادة CPA", c3s:"Certified Public Accountant",
+  costH:"اعرف تكلفة منتجك هتوصل لكام، وهتبيعه بكام… قبل ما تفكر هتحسبها إزاي.",
+  costP:"بحسب لك التكلفة الحقيقية لكل منتج بعين المحاسب، عشان تسعّر صح وتعرف مكسبك الحقيقي من أول يوم.",
+  costBtn:"احسب تكلفة منتجك معايا 🧮",
   cta1:"صمّم نظامك دلوقتي ⚡", cta2:"شوف مشاريعي",
   bf2:"🚀 +20 مشروع<small>تصنيع وخدمات</small>",
   s1:"سنوات خبرة في السوق", s2:"مشروع منفّذ", s3:"دول: مصر، السعودية، الإمارات، إيطاليا، تونس", s4:"Odoo من إصدار 13 حتى الأحدث",
   eWhy:"ليه اتخصصت في أنظمة ERP", hWhy:'مش مجرد مبرمج… <span class="gt">شريك مالي وتقني</span>',
   pWhy:"اتخصصت في أنظمة ERP لأني فاهم الحسابات ومحب للقسم المالي — فببني لك نظام بعقلية المحاسب وأدوات المبرمج.",
-  quote:"أنا مش بسلّمك برنامج وخلاص… أنا بسلّمك أصل من أصول شركتك، يقعد معاك سنين.", quoteRole:"مطوّر ERP بخلفية محاسبية",
+  quote:"أنا مش بسلّمك برنامج وخلاص… أنا بسلّمك أصل من أصول شركتك، يقعد معاك سنين.", quoteRole:"مطوّر أنظمة ERP — حاصل على <bdi>CPA</bdi>",
   eServices:"إيه اللي أقدر أعمله لك", hServices:'حلول مبنية على <span class="gt">طريقة شغلك</span>',
   pServices:"مش برنامج جاهز تغيّر شغلك عشانه — نظام بيتفصّل على مقاس شركتك ويكبر معاها.",
   ePlat:"أنظمة عالمية", hPlat:'خبرة في <span class="gt" dir="ltr" style="display:inline-block">Odoo · SAP · QuickBooks</span>',
@@ -709,13 +751,18 @@ en:{
   hello:'Hi, I\'m <b>Mohamed Younis</b> · <span class="en">محمد يونس</span>',
   h1a:"I turn your business into",
   lead:"An <b>ERP</b> &amp; <b>Odoo</b> developer with an accounting background — I understand your numbers before I write a single line of code, then build an offline or online system tailored to your company.",
-  tagCountries:"🇪🇬 🇸🇦 🇦🇪 🇮🇹 🇹🇳 5 countries", tagAcc:"📊 Certified accounting courses",
+  tagCountries:"🇪🇬 🇸🇦 🇦🇪 🇮🇹 🇹🇳 5 countries", tagAcc:"🎓 CPA",
+  slogan:"<i>✦</i> Growth always starts with me", slogan2:"Growth always starts with me ✦",
+  c1t:"Odoo Certified", c1s:"Official Odoo certification", c2t:"SAP Certified", c2s:"Official SAP certification", c3t:"CPA", c3s:"Certified Public Accountant",
+  costH:"Know what your product really costs — and what you'll sell it for — before you think about how to record it.",
+  costP:"I work out the true cost of every product with an accountant's eye, so you price right and know your real profit from day one.",
+  costBtn:"Cost my product with me 🧮",
   cta1:"Build your system ⚡", cta2:"See my projects",
   bf2:"🚀 20+ projects<small>Manufacturing &amp; services</small>",
   s1:"Years of market experience", s2:"Projects delivered", s3:"Countries: Egypt, KSA, UAE, Italy, Tunisia", s4:"Odoo from v13 to the latest",
   eWhy:"Why ERP is my specialty", hWhy:'Not just a programmer — <span class="gt">a financial &amp; technical partner</span>',
   pWhy:"I specialize in ERP because I understand accounting and love finance — so I build your system with an accountant's mind and a developer's tools.",
-  quote:"I don't just hand you software and leave — I give your company an asset that serves you for years.", quoteRole:"Accounting-minded ERP developer",
+  quote:"I don't just hand you software and leave — I give your company an asset that serves you for years.", quoteRole:"ERP Developer · CPA",
   eServices:"What I can do for you", hServices:'Solutions built around <span class="gt">how you work</span>',
   pServices:"Not off-the-shelf software you have to bend your business around — a system tailored to your company that grows with it.",
   ePlat:"Global platforms", hPlat:'Hands-on with <span class="gt" style="display:inline-block">Odoo · SAP · QuickBooks</span>',
@@ -770,8 +817,8 @@ const TECH = [
 
 const WHY = [
   {ic:"📊",big:1,h:{ar:"فاهم الحسابات قبل البرمجة",en:"Accounting first, code second"},
-   p:{ar:"أنا مش مبرمج وبس: دارس حسابات وحاصل على كورسات محاسبة معتمدة، وشغفي الحقيقي هو القسم المالي. عشان كده بفهم دورتك المستندية وقيودك وتقاريرك بلغة المحاسب، وببدع في الحلول المحاسبية قبل ما أترجمها لكود.",
-      en:"I'm not just a coder: I've studied accounting, completed certified accounting courses, and finance is my real passion. I understand your document cycle, journal entries and reports in an accountant's language — and I design creative accounting solutions before turning them into code."}},
+   p:{ar:"أنا مش مبرمج وبس: دارس حسابات وحاصل على شهادة CPA، وشغفي الحقيقي هو القسم المالي. عشان كده بفهم دورتك المستندية وقيودك وتقاريرك بلغة المحاسب، وببدع في الحلول المحاسبية قبل ما أترجمها لكود.",
+      en:"I'm not just a coder: I've studied accounting, I hold a CPA, and finance is my real passion. I understand your document cycle, journal entries and reports in an accountant's language — and I design creative accounting solutions before turning them into code."}},
   {ic:"👂",h:{ar:"بسمع… وبحلّل",en:"I listen — then analyze"},
    p:{ar:"مش بنفّذ اللي يتقالي وخلاص. بسمع منك، وبحوّل بياناتك لصورة واضحة، وبختار لك الحل الأفضل لشغلك.",
       en:"I don't just build whatever I'm told. I listen, turn your data into a clear picture, and choose the best solution for your business."}},
@@ -803,14 +850,14 @@ const SERVICES = [
 ];
 
 const PLATFORMS = [
-  {img:T+"odoo.svg",name:"Odoo",p:{ar:"خبرة في تطوير برامج Odoo من أول إصدار 13 حتى الأحدث: موديولات مخصصة، تعديل الموجود، تقارير، وربط مع أنظمة تانية.",en:"Odoo development experience from version 13 up to the latest: custom modules, customizations, reports and integrations."},vers:true},
-  {img:T+"sap.svg",name:"SAP",p:{ar:"تنفيذ مشاريع على SAP للشركات اللي محتاجة نظام عالمي متكامل.",en:"Project delivery on SAP for companies that need an enterprise-grade platform."}},
+  {img:T+"odoo.svg",name:"Odoo",p:{ar:"حاصل على شهادة معتمدة من Odoo، وخبرة في تطوير برامج Odoo من أول إصدار 13 حتى الأحدث: موديولات مخصصة، تعديل الموجود، تقارير، وربط مع أنظمة تانية.",en:"Odoo certified, with development experience from version 13 up to the latest: custom modules, customizations, reports and integrations."},vers:true},
+  {img:T+"sap.svg",name:"SAP",p:{ar:"حاصل على شهادة معتمدة من SAP، وبنفّذ مشاريع SAP للشركات اللي محتاجة نظام عالمي متكامل.",en:"SAP certified, delivering SAP projects for companies that need an enterprise-grade platform."}},
   {img:T+"quickbooks.svg",name:"QuickBooks",p:{ar:"مشاريع محاسبة على QuickBooks وربطها بباقي أنظمة الشركة.",en:"Accounting projects on QuickBooks, connected to the rest of your systems."}},
 ];
 
 const EXPERIENCE = [
   {logo:{img:T+"odoo.svg",bg:"#fff"},h:{ar:"مطوّر Odoo",en:"Odoo Developer"},
-   where:{ar:["إصدار 13 ← الأحدث"],en:["v13 → Latest"]},
+   where:{ar:["✅ Odoo Certified","إصدار 13 ← الأحدث"],en:["✅ Odoo Certified","v13 → Latest"]},
    p:{ar:"تطوير وتخصيص برامج Odoo من أول إصدار 13 حتى أحدث إصدار، بالإضافة لمشاريع على SAP و QuickBooks.",en:"Developing and customizing Odoo from version 13 to the latest release, plus projects on SAP and QuickBooks."}},
   {logo:{t:"HS",bg:"#ffd400",c:"#1b1b1b"},h:{ar:"هنقرستيشن — HungerStation",en:"HungerStation"},
    where:{ar:["🇸🇦 السعودية"],en:["🇸🇦 Saudi Arabia"]},
@@ -898,7 +945,7 @@ const MSG = {
       build:{t:"جرّب تصمم نظامك 🧩",p:"اختار الموديولات وابعتلي الطلب بضغطة واحدة.",act:""},
       clients:{t:"انضم لعملائي 🤝",p:"شركات في مصر والسعودية والإمارات بتشتغل على أنظمتي. شركتك تبقى الجاية؟",act:"ابدأ دلوقتي",wa:"أهلاً يا محمد، عايز أبدأ مشروع نظام لشركتي"},
     },
-    c1:"أهلاً بيك 👋 أنا محمد يونس، مطوّر أنظمة ERP و Odoo بخلفية محاسبية.", c2:"تحب أساعدك في إيه؟",
+    c1:"أهلاً بيك 👋 أنا محمد يونس، مطوّر أنظمة ERP، حاصل على CPA وشهادات معتمدة من Odoo و SAP.", c2:"تحب أساعدك في إيه؟",
     o1:["🏭 نظام لمصنع","🧾 نظام لشركة خدمية","🟣 تطوير Odoo","🔷 SAP / QuickBooks","🧮 حلول محاسبية","🍽️ نظام مطعم","🛵 نظام توصيل","💡 حاجة تانية"],
     c3:"حلو جداً 👌 النظام يشتغل إزاي؟", o2:["💻 أوفلاين","🌐 أونلاين","🔄 الاتنين","🤷 ساعدني أختار"],
     c4:"تمام! ابعتلي على الواتساب وهرد عليك بتصوّر مبدئي للحل 🚀", go:"💬 كمّل على واتساب",
@@ -920,7 +967,7 @@ const MSG = {
       build:{t:"Design your own system 🧩",p:"Pick the modules and send me the request in one tap.",act:""},
       clients:{t:"Join my clients 🤝",p:"Companies in Egypt, Saudi Arabia and the UAE run on my systems. Is yours next?",act:"Start now",wa:"Hi Mohamed, I'd like to start a system project for my company"},
     },
-    c1:"Hi there 👋 I'm Mohamed Younis, an accounting-minded ERP & Odoo developer.", c2:"How can I help you?",
+    c1:"Hi there 👋 I'm Mohamed Younis — ERP developer, CPA, and Odoo & SAP certified.", c2:"How can I help you?",
     o1:["🏭 Factory system","🧾 Service company system","🟣 Odoo development","🔷 SAP / QuickBooks","🧮 Accounting solutions","🍽️ Restaurant system","🛵 Delivery system","💡 Something else"],
     c3:"Great 👌 How should it run?", o2:["💻 Offline","🌐 Online","🔄 Both","🤷 Help me choose"],
     c4:"Perfect! Message me on WhatsApp and I'll reply with an initial solution 🚀", go:"💬 Continue on WhatsApp",
@@ -967,6 +1014,8 @@ function renderAll(){
 
   $("#whyList").innerHTML = WHY.map((w, i) => `
     <div class="card glass spot tilt rv ${w.big ? 'hero-card' : ''}"><span class="num">0${i + 1}</span><div class="ic">${w.ic}</div><h3>${tr(w.h)}</h3><p>${tr(w.p)}</p></div>`).join("");
+  $("#costFlow").innerHTML = (lang === "ar" ? ["خامات","عمالة","مصاريف غير مباشرة","شحن واستيراد","= التكلفة","← سعر البيع","← هامش الربح"] : ["Materials","Labor","Overheads","Shipping & import","= Cost","→ Selling price","→ Profit margin"]).map(x => `<span>${x}</span>`).join("");
+  $("#costBtn").href = wa(lang === "ar" ? "أهلاً يا محمد، عايز أعرف تكلفة منتجي الحقيقية وأسعّره صح" : "Hi Mohamed, I'd like to work out my product's true cost and price it right");
   $("#quoteName").textContent = lang === "ar" ? CONFIG.nameAr : CONFIG.nameEn;
 
   $("#serviceList").innerHTML = SERVICES.map(s => `
