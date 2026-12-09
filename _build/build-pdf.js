@@ -16,15 +16,15 @@ const A = p => 'file://' + path.join(ROOT, p);
     const strip = h => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
     const ar = lang === 'ar';
     const T = ar ? {
-      title: 'مطوّر أنظمة ERP و Odoo', sub: 'برامج مخصصة أوفلاين وأونلاين للمصانع والشركات الخدمية',
+      title: 'مهندس برمجيات · أنظمة ERP و Odoo', sub: 'خريج 2018 · كمّلت دراسة المحاسبة ودمجت البرمجة مع الحسابات · برامج مخصصة أوفلاين وأونلاين للمصانع والشركات الخدمية',
       years: 'سنوات خبرة', projects: 'مشروع منفّذ', countries: 'دول', odoo: 'Odoo من 13 للأحدث',
       why: 'ليه أنا؟', services: 'الخدمات', plat: 'الأنظمة والشهادات', exp: 'الخبرات', proj: 'مشاريع نفّذتها', clients: 'من عملائي',
-      contact: 'تواصل معايا', steps: 'إزاي بنشتغل', cpa: 'محاسب قانوني معتمد', book: 'احجز استشارة مجانية (30 دقيقة) من الموقع', scan: 'امسح الكود وافتح الموقع', page: 'صفحة',
+      contact: 'تواصل معايا', steps: 'إزاي بنشتغل', cpa: 'دراسة محاسبة معتمدة (CPA)', book: 'احجز استشارة مجانية (30 دقيقة) من الموقع', scan: 'امسح الكود وافتح الموقع', page: 'صفحة',
     } : {
-      title: 'ERP & Odoo Developer', sub: 'Custom offline & online software for factories and service companies',
+      title: 'Software Engineer · ERP & Odoo', sub: 'Class of 2018 · then studied accounting and merged it with programming',
       years: 'Years of experience', projects: 'Projects delivered', countries: 'Countries', odoo: 'Odoo v13 → latest',
       why: 'Why work with me', services: 'Services', plat: 'Platforms & certifications', exp: 'Experience', proj: 'Selected projects', clients: 'Clients',
-      contact: 'Get in touch', steps: 'How we work', cpa: 'Certified Public Accountant', book: 'Book a free 30-minute consultation on the website', scan: 'Scan to open the website', page: 'Page',
+      contact: 'Get in touch', steps: 'How we work', cpa: 'Accredited accounting studies (CPA)', book: 'Book a free 30-minute consultation on the website', scan: 'Scan to open the website', page: 'Page',
     };
     const certs = [['odoo.svg', L.c1t], ['sap.svg', L.c2t], [null, T.cpa]];
     const foot = n => `<div class="foot"><span>Mohamed Younis · moyounis-ux.github.io</span><span>${T.page} ${n} / 4</span></div>`;
@@ -90,7 +90,7 @@ h2::before{content:"";width:3mm;height:7mm;border-radius:2mm;background:linear-g
     <img class="ph" src="${A('assets/mohamed-younis.jpg')}">
     <div>
       <div class="name">Mohamed Younis</div><div class="name2">محمد يونس</div>
-      <div class="role">${T.title} · CPA</div><div class="subt">${T.sub}</div>
+      <div class="role">${T.title}</div><div class="subt">${T.sub}</div>
       <div class="slog">✦ ${strip(L.slogan).replace("✦","").trim()}</div>
       <div class="certs">${certs.map(c => `<span class="cert">${c[0] ? `<img src="${A('assets/tech/' + c[0])}">` : '<span class="cpa">CPA</span>'}${c[1]}</span>`).join('')}</div>
     </div></div></div>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mohamed Younis | ERP & Odoo Developer</title>
-<meta name="description" content="Mohamed Younis — CPA, Odoo & SAP certified ERP developer (Odoo v13 → latest). Custom offline & online business software. 6+ years, 20+ projects in Egypt, Saudi Arabia, UAE, Italy and Tunisia. | محمد يونس — مطوّر أنظمة ERP و Odoo.">
-<meta property="og:title" content="Mohamed Younis | ERP & Odoo Developer">
+<title>Mohamed Younis | Software Engineer · ERP & Odoo</title>
+<meta name="description" content="Mohamed Younis — Software engineer (2018) specialized in ERP & accounting systems, Odoo & SAP certified (Odoo v13 → latest). Custom offline & online business software. 6+ years, 20+ projects in Egypt, Saudi Arabia, UAE, Italy and Tunisia. | محمد يونس — مهندس برمجيات متخصص في أنظمة ERP و Odoo.">
+<meta property="og:title" content="Mohamed Younis | Software Engineer · ERP & Odoo">
 <meta property="og:description" content="ERP, Odoo, SAP & QuickBooks projects — 6+ years, 20+ projects. أنظمة ERP وبرامج مخصصة للمصانع والشركات.">
 <meta property="og:image" content="https://moyounis-ux.github.io/assets/mohamed-younis.jpg">
 <meta name="theme-color" content="#070b18">
@@ -401,6 +401,8 @@ footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:.9rem
 .slots,.methods{display:flex;flex-wrap:wrap;gap:8px}
 .slot,.meth{padding:8px 14px;border-radius:12px;background:var(--glass);border:1px solid var(--stroke);font-size:.88rem;transition:.25s;direction:ltr}
 .meth{direction:inherit}
+.day.off{opacity:.38;cursor:not-allowed;filter:grayscale(1)}.day.off:hover{transform:none;border-color:var(--stroke)}
+.hrs{font-size:.82rem;color:var(--muted);margin:-4px 0 12px}.hrs2{margin:12px 0 0;font-size:.76rem;opacity:.85}
 .day:hover,.slot:hover,.meth:hover{border-color:var(--c);transform:translateY(-2px)}
 .day.on,.slot.on,.meth.on{background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(139,92,246,.3));border-color:rgba(139,92,246,.8);box-shadow:0 0 22px rgba(139,92,246,.3)}
 .bform{display:grid;gap:12px}
@@ -562,7 +564,7 @@ const CONFIG = {
     <div class="visual">
       <div class="orbit" id="orbit"></div>
       <div class="frame"><img src="assets/mohamed-younis.jpg" alt="Mohamed Younis" width="600" height="600"></div>
-      <div class="badge-f glass bf1">⚙️ ERP &amp; Odoo Developer<small>CPA · Odoo &amp; SAP Certified</small></div>
+      <div class="badge-f glass bf1">⚙️ Software Engineer<small>ERP · Odoo &amp; SAP Certified</small></div>
       <div class="badge-f glass bf2" data-i18n="bf2"></div>
     </div>
   </div>
@@ -721,7 +723,7 @@ const CONFIG = {
     <div class="book glass rv">
       <div>
         <div class="bstep"><h4><i>1</i><span data-i18n="bDay"></span></h4><div class="days" id="days"></div></div>
-        <div class="bstep"><h4><i>2</i><span data-i18n="bTime"></span></h4><div class="slots" id="slots"></div></div>
+        <div class="bstep"><h4><i>2</i><span data-i18n="bTime"></span></h4><p class="hrs" id="slotNote"></p><div class="slots" id="slots"></div><p class="hrs hrs2" data-i18n="hoursAll"></p></div>
         <div class="bstep"><h4><i>3</i><span data-i18n="bMethod"></span></h4><div class="methods" id="methods"></div></div>
         <div class="bstep" style="margin-bottom:0"><h4><i>4</i><span data-i18n="bInfo"></span></h4>
           <div class="bform">
@@ -791,10 +793,10 @@ ar:{
   navCta:"اطلب نظامك ✨", status:"متاح الآن لمشاريع جديدة",
   hello:'أهلاً، أنا <b>محمد يونس</b> · <span class="en">Mohamed Younis</span>',
   h1a:"بحوّل شغل شركتك لـ",
-  lead:"مطوّر أنظمة <b>ERP</b> و <b>Odoo</b> بخلفية محاسبية — بفهم حساباتك قبل ما أكتب سطر كود، وببني لك نظام أوفلاين أو أونلاين على مقاس شركتك.",
-  tagCountries:"🇪🇬 🇸🇦 🇦🇪 🇮🇹 🇹🇳 5 دول", tagAcc:"🎓 CPA",
+  lead:"مهندس برمجيات، اتخرجت سنة 2018 وكمّلت دراسة المحاسبة، ودمجت البرمجة مع الحسابات — عشان كده بفهم حساباتك قبل ما أكتب سطر كود، وببني لك نظام <b>ERP</b> أو <b>Odoo</b> أوفلاين أو أونلاين على مقاس شركتك.",
+  tagCountries:"🇪🇬 🇸🇦 🇦🇪 🇮🇹 🇹🇳 5 دول", tagAcc:"🎓 مهندس برمجيات · 2018",
   slogan:"<i>✦</i> التطوّر دايماً بيبدأ من عندي", slogan2:"التطوّر دايماً بيبدأ من عندي ✦",
-  c1t:"شهادة معتمدة من Odoo", c1s:"Odoo Certified", c2t:"شهادة معتمدة من SAP", c2s:"SAP Certified", c3t:"شهادة CPA", c3s:"Certified Public Accountant",
+  c1t:"شهادة معتمدة من Odoo", c1s:"Odoo Certified", c2t:"شهادة معتمدة من SAP", c2s:"SAP Certified", c3t:"دراسة محاسبة معتمدة", c3s:"CPA — بعد هندسة البرمجيات",
   costH:"اعرف تكلفة منتجك هتوصل لكام، وهتبيعه بكام… قبل ما تفكر هتحسبها إزاي.",
   costP:"بحسب لك التكلفة الحقيقية لكل منتج بعين المحاسب، عشان تسعّر صح وتعرف مكسبك الحقيقي من أول يوم.",
   costBtn:"احسب تكلفة منتجك معايا 🧮",
@@ -802,8 +804,8 @@ ar:{
   bf2:"🚀 +20 مشروع<small>تصنيع وخدمات</small>",
   s1:"سنوات خبرة في السوق", s2:"مشروع منفّذ", s3:"دول: مصر، السعودية، الإمارات، إيطاليا، تونس", s4:"Odoo من إصدار 13 حتى الأحدث",
   eWhy:"ليه اتخصصت في أنظمة ERP", hWhy:'مش مجرد مبرمج… <span class="gt">شريك مالي وتقني</span>',
-  pWhy:"اتخصصت في أنظمة ERP لأني فاهم الحسابات ومحب للقسم المالي — فببني لك نظام بعقلية المحاسب وأدوات المبرمج.",
-  quote:"أنا مش بسلّمك برنامج وخلاص… أنا بسلّمك أصل من أصول شركتك، يقعد معاك سنين.", quoteRole:"مطوّر أنظمة ERP — حاصل على <bdi>CPA</bdi>",
+  pWhy:"أنا مهندس برمجيات كمّلت دراسة المحاسبة ودمجت الاتنين مع بعض — عشان كده اتخصصت في أنظمة ERP، وببني لك نظام بفهم مالي حقيقي وأدوات مهندس برمجيات.",
+  quote:"أنا مش بسلّمك برنامج وخلاص… أنا بسلّمك أصل من أصول شركتك، يقعد معاك سنين.", quoteRole:"مهندس برمجيات — أنظمة ERP و Odoo",
   eServices:"إيه اللي أقدر أعمله لك", hServices:'حلول مبنية على <span class="gt">طريقة شغلك</span>',
   pServices:"مش برنامج جاهز تغيّر شغلك عشانه — نظام بيتفصّل على مقاس شركتك ويكبر معاها.",
   ePlat:"أنظمة عالمية", hPlat:'خبرة في <span class="gt" dir="ltr" style="display:inline-block">Odoo · SAP · QuickBooks</span>',
@@ -824,28 +826,30 @@ ar:{
   fName:"اسمك", fCompany:"اسم الشركة / النشاط", fMsg:"احكيلي عن شغلك واحتياجك", fWa:"ابعت على واتساب 💬", fMail:"ابعت إيميل ✉️",
   contactH:"تواصل معايا مباشرة", contactP:"اختار الطريقة اللي تريحك.", wa:"واتساب", call:"اتصال", mail:"إيميل",
   details:"التفاصيل", more:"←", wantLike:"عايز نظام زي ده 🚀", online:"متاح دلوقتي", pickOne:"اختار موديول واحد على الأقل 👆", pickOneP:"دوس على الموديولات اللي محتاجها.",
-  footer:"مطوّر أنظمة ERP و Odoo وبرامج مخصصة",
+  footer:"مهندس برمجيات — أنظمة ERP و Odoo وبرامج مخصصة",
   nBook:"احجز استشارة", dBook:"احجز استشارة مجانية", dSave:"احفظ رقمي", dPdf:"حمّل البورتفوليو", dShare:"شارك الموقع",
   eBook:"مجاناً — بدون أي مبلغ", hBook:'احجز <span class="gt">استشارة مجانية</span>', pBook:"نتكلم 30 دقيقة عن شغلك واحتياجك وأقولك رأيي بصراحة — مجاناً وبدون أي التزام. اختار اليوم والساعة اللي تناسبك.",
   bDay:"اختار اليوم", bTime:"اختار الساعة", bMethod:"طريقة الاستشارة", bInfo:"بياناتك", bPhoneL:"رقم الموبايل / واتساب", bNoteL:"عايز نتكلم في إيه؟ (اختياري)",
   sumH:"ملخص الحجز", sumFree:"✓ استشارة مجانية — 30 دقيقة", sumDay:"اليوم", sumTime:"الساعة", sumMethod:"الطريقة", sumNone:"لم يتحدد",
+  dayOff:"إجازة", afterMid:" (بعد نص الليل 🌙)", hoursNormal:"🕕 المواعيد المتاحة من 6 مساءً لحد 1 بعد نص الليل.", hoursFriday:"🕌 الجمعة شغالين طول اليوم — ماعدا وقت صلاة الجمعة.", hoursRamadan:"🌙 مواعيد رمضان: من 8:30 مساءً لحد 2 الفجر.",
+  hoursAll:"السبت إجازة · الجمعة طول اليوم ماعدا وقت الصلاة · باقي الأيام من 6 مساءً لـ 1 بعد نص الليل · وفي رمضان من 8:30 مساءً لـ 2 الفجر (بتوقيت القاهرة).",
   tz:"المواعيد بتوقيت القاهرة", tzYou:"يعني عندك", bookWa:"احجز على واتساب 💬", bookMail:"احجز بالإيميل ✉️",
   needDay:"اختار اليوم والساعة الأول 📅", needDayP:"حدد الميعاد اللي يناسبك عشان أأكدهولك.", needName:"محتاج اسمك ورقمك 🙏", needNameP:"عشان أقدر أتواصل معاك وأأكد الميعاد.",
   bookedH:"تم تجهيز طلب الحجز ✅", bookedP:"ابعت الرسالة اللي اتفتحت، وهأكدلك الميعاد في أقرب وقت.", addCal:"📅 أضف للتقويم", bookAgain:"حجز ميعاد تاني",
   shareH:"شارك الموقع", shareP:"ابعت الموقع لأي حد محتاج نظام أو استشارة.", qrP:"امسح الكود بكاميرا الموبايل وافتح الموقع على طول.", copy:"نسخ", copied:"اتنسخ ✓", moreApps:"تطبيقات تانية",
-  shareText:"محمد يونس — مطوّر أنظمة ERP و Odoo · CPA · شهادات معتمدة من Odoo و SAP. شوف شغله:",
+  shareText:"محمد يونس — مهندس برمجيات متخصص في أنظمة ERP و Odoo · شهادات معتمدة من Odoo و SAP. شوف شغله:",
   savedT:"بيانات الاتصال جاهزة 👤", savedP:"افتح الملف واختار «إضافة جهة اتصال» أو «Create new contact».",
-  title:"محمد يونس | مطوّر أنظمة ERP و Odoo",
+  title:"محمد يونس | مهندس برمجيات · ERP و Odoo",
 },
 en:{
   nWhy:"Why me", nServices:"Services", nPlatforms:"Odoo & SAP", nExp:"Experience", nProjects:"Projects", nBuild:"Build yours", nClients:"Clients", nContact:"Contact",
   navCta:"Get your system ✨", status:"Available for new projects",
   hello:'Hi, I\'m <b>Mohamed Younis</b> · <span class="en">محمد يونس</span>',
   h1a:"I turn your business into",
-  lead:"An <b>ERP</b> &amp; <b>Odoo</b> developer with an accounting background — I understand your numbers before I write a single line of code, then build an offline or online system tailored to your company.",
-  tagCountries:"🇪🇬 🇸🇦 🇦🇪 🇮🇹 🇹🇳 5 countries", tagAcc:"🎓 CPA",
+  lead:"A software engineer (class of 2018) who went on to study accounting and merged programming with finance — so I understand your numbers before I write a single line of code, then build an <b>ERP</b> or <b>Odoo</b> system, offline or online, tailored to your company.",
+  tagCountries:"🇪🇬 🇸🇦 🇦🇪 🇮🇹 🇹🇳 5 countries", tagAcc:"🎓 Software Engineer · 2018",
   slogan:"<i>✦</i> Growth always starts with me", slogan2:"Growth always starts with me ✦",
-  c1t:"Odoo Certified", c1s:"Official Odoo certification", c2t:"SAP Certified", c2s:"Official SAP certification", c3t:"CPA", c3s:"Certified Public Accountant",
+  c1t:"Odoo Certified", c1s:"Official Odoo certification", c2t:"SAP Certified", c2s:"Official SAP certification", c3t:"Accredited accounting studies", c3s:"CPA — on top of engineering",
   costH:"Know what your product really costs — and what you'll sell it for — before you think about how to record it.",
   costP:"I work out the true cost of every product with an accountant's eye, so you price right and know your real profit from day one.",
   costBtn:"Cost my product with me 🧮",
@@ -853,8 +857,8 @@ en:{
   bf2:"🚀 20+ projects<small>Manufacturing &amp; services</small>",
   s1:"Years of market experience", s2:"Projects delivered", s3:"Countries: Egypt, KSA, UAE, Italy, Tunisia", s4:"Odoo from v13 to the latest",
   eWhy:"Why ERP is my specialty", hWhy:'Not just a programmer — <span class="gt">a financial &amp; technical partner</span>',
-  pWhy:"I specialize in ERP because I understand accounting and love finance — so I build your system with an accountant's mind and a developer's tools.",
-  quote:"I don't just hand you software and leave — I give your company an asset that serves you for years.", quoteRole:"ERP Developer · CPA",
+  pWhy:"I'm a software engineer who studied accounting and merged the two — that's why I specialize in ERP, building your system with real financial understanding and an engineer's tools.",
+  quote:"I don't just hand you software and leave — I give your company an asset that serves you for years.", quoteRole:"Software Engineer · ERP & Odoo",
   eServices:"What I can do for you", hServices:'Solutions built around <span class="gt">how you work</span>',
   pServices:"Not off-the-shelf software you have to bend your business around — a system tailored to your company that grows with it.",
   ePlat:"Global platforms", hPlat:'Hands-on with <span class="gt" style="display:inline-block">Odoo · SAP · QuickBooks</span>',
@@ -875,18 +879,20 @@ en:{
   fName:"Your name", fCompany:"Company / business", fMsg:"Tell me about your business and needs", fWa:"Send on WhatsApp 💬", fMail:"Send an email ✉️",
   contactH:"Reach me directly", contactP:"Pick whatever suits you.", wa:"WhatsApp", call:"Call", mail:"Email",
   details:"Details", more:"→", wantLike:"I want a system like this 🚀", online:"Online now", pickOne:"Pick at least one module 👆", pickOneP:"Tap the modules your system needs.",
-  footer:"ERP, Odoo & custom software developer",
+  footer:"Software engineer — ERP, Odoo & custom software",
   nBook:"Book a call", dBook:"Book a free consultation", dSave:"Save my contact", dPdf:"Download portfolio", dShare:"Share",
   eBook:"Free — no charge", hBook:'Book a <span class="gt">free consultation</span>', pBook:"A 30-minute call about your business and needs, with my honest advice — free and with no obligation. Pick the day and time that suit you.",
   bDay:"Pick a day", bTime:"Pick a time", bMethod:"How should we meet?", bInfo:"Your details", bPhoneL:"Mobile / WhatsApp", bNoteL:"What would you like to discuss? (optional)",
   sumH:"Booking summary", sumFree:"✓ Free consultation — 30 min", sumDay:"Day", sumTime:"Time", sumMethod:"Method", sumNone:"Not set",
+  dayOff:"Closed", afterMid:" (after midnight 🌙)", hoursNormal:"🕕 Available from 6 PM to 1 AM.", hoursFriday:"🕌 Fridays: open all day — except Friday-prayer time.", hoursRamadan:"🌙 Ramadan hours: 8:30 PM to 2 AM.",
+  hoursAll:"Saturday closed · Friday all day except prayer time · other days 6 PM – 1 AM · Ramadan 8:30 PM – 2 AM (Cairo time).",
   tz:"Times are in Cairo time", tzYou:"That's", bookWa:"Book on WhatsApp 💬", bookMail:"Book by email ✉️",
   needDay:"Pick a day and time first 📅", needDayP:"Choose the slot that suits you so I can confirm it.", needName:"I need your name and number 🙏", needNameP:"So I can reach you and confirm the appointment.",
   bookedH:"Your booking request is ready ✅", bookedP:"Send the message that just opened and I'll confirm your slot as soon as possible.", addCal:"📅 Add to calendar", bookAgain:"Book another slot",
   shareH:"Share this site", shareP:"Send it to anyone who needs a system or a consultation.", qrP:"Scan with your phone camera to open the site instantly.", copy:"Copy", copied:"Copied ✓", moreApps:"More apps",
-  shareText:"Mohamed Younis — ERP & Odoo developer · CPA · Odoo & SAP certified. Check out his work:",
+  shareText:"Mohamed Younis — software engineer specialized in ERP & Odoo · Odoo & SAP certified. Check out his work:",
   savedT:"Contact card ready 👤", savedP:"Open the file and tap “Add to contacts” / “Create new contact”.",
-  title:"Mohamed Younis | ERP & Odoo Developer",
+  title:"Mohamed Younis | Software Engineer · ERP & Odoo",
 }};
 
 const PHRASES = {
@@ -919,8 +925,8 @@ const TECH = [
 
 const WHY = [
   {ic:"📊",big:1,h:{ar:"فاهم الحسابات قبل البرمجة",en:"Accounting first, code second"},
-   p:{ar:"أنا مش مبرمج وبس: دارس حسابات وحاصل على شهادة CPA، وشغفي الحقيقي هو القسم المالي. عشان كده بفهم دورتك المستندية وقيودك وتقاريرك بلغة المحاسب، وببدع في الحلول المحاسبية قبل ما أترجمها لكود.",
-      en:"I'm not just a coder: I've studied accounting, I hold a CPA, and finance is my real passion. I understand your document cycle, journal entries and reports in an accountant's language — and I design creative accounting solutions before turning them into code."}},
+   p:{ar:"أنا مهندس برمجيات اتخرجت 2018، وكمّلت دراسة المحاسبة وخدت شهادة CPA، ودمجت البرمجة مع الحسابات — وشغفي الحقيقي هو القسم المالي. عشان كده بفهم دورتك المستندية وقيودك وتقاريرك بلغة المحاسب، وببدع في الحلول المحاسبية قبل ما أترجمها لكود.",
+      en:"I'm a software engineer (class of 2018) who went on to study accounting, earned a CPA, and merged programming with finance — my real passion. I understand your document cycle, journal entries and reports in an accountant's language — and I design creative accounting solutions before turning them into code."}},
   {ic:"👂",h:{ar:"بسمع… وبحلّل",en:"I listen — then analyze"},
    p:{ar:"مش بنفّذ اللي يتقالي وخلاص. بسمع منك، وبحوّل بياناتك لصورة واضحة، وبختار لك الحل الأفضل لشغلك.",
       en:"I don't just build whatever I'm told. I listen, turn your data into a clear picture, and choose the best solution for your business."}},
@@ -1047,7 +1053,7 @@ const MSG = {
       build:{t:"جرّب تصمم نظامك 🧩",p:"اختار الموديولات وابعتلي الطلب بضغطة واحدة.",act:""},
       clients:{t:"انضم لعملائي 🤝",p:"شركات في مصر والسعودية والإمارات بتشتغل على أنظمتي. شركتك تبقى الجاية؟",act:"ابدأ دلوقتي",wa:"أهلاً يا محمد، عايز أبدأ مشروع نظام لشركتي"},
     },
-    c1:"أهلاً بيك 👋 أنا محمد يونس، مطوّر أنظمة ERP، حاصل على CPA وشهادات معتمدة من Odoo و SAP.", c2:"تحب أساعدك في إيه؟",
+    c1:"أهلاً بيك 👋 أنا محمد يونس، مهندس برمجيات متخصص في أنظمة ERP والحسابات، ومعايا شهادات معتمدة من Odoo و SAP.", c2:"تحب أساعدك في إيه؟",
     o1:["🏭 نظام لمصنع","🧾 نظام لشركة خدمية","🟣 تطوير Odoo","🔷 SAP / QuickBooks","🧮 حلول محاسبية","🍽️ نظام مطعم","🛵 نظام توصيل","💡 حاجة تانية"],
     c3:"حلو جداً 👌 النظام يشتغل إزاي؟", o2:["💻 أوفلاين","🌐 أونلاين","🔄 الاتنين","🤷 ساعدني أختار"],
     c4:"تمام! ابعتلي على الواتساب وهرد عليك بتصوّر مبدئي للحل 🚀", go:"💬 كمّل على واتساب",
@@ -1069,7 +1075,7 @@ const MSG = {
       build:{t:"Design your own system 🧩",p:"Pick the modules and send me the request in one tap.",act:""},
       clients:{t:"Join my clients 🤝",p:"Companies in Egypt, Saudi Arabia and the UAE run on my systems. Is yours next?",act:"Start now",wa:"Hi Mohamed, I'd like to start a system project for my company"},
     },
-    c1:"Hi there 👋 I'm Mohamed Younis — ERP developer, CPA, and Odoo & SAP certified.", c2:"How can I help you?",
+    c1:"Hi there 👋 I'm Mohamed Younis — a software engineer specialized in ERP & accounting systems, Odoo & SAP certified.", c2:"How can I help you?",
     o1:["🏭 Factory system","🧾 Service company system","🟣 Odoo development","🔷 SAP / QuickBooks","🧮 Accounting solutions","🍽️ Restaurant system","🛵 Delivery system","💡 Something else"],
     c3:"Great 👌 How should it run?", o2:["💻 Offline","🌐 Online","🔄 Both","🤷 Help me choose"],
     c4:"Perfect! Message me on WhatsApp and I'll reply with an initial solution 🚀", go:"💬 Continue on WhatsApp",
@@ -1329,15 +1335,36 @@ async function share(){
 /* booking */
 const TZ = "Africa/Cairo";
 const BOOK = {day:null, time:null, method:0};
-const HOURS = [10,11,12,13,14,15,16,17,18,19,20,21];
+/* Working hours (Cairo time), in minutes from the day's midnight; values >= 1440 run past midnight.
+   Saturday: closed · Friday: 10 AM to 1 AM except Friday-prayer time · other days: 6 PM to 1 AM
+   Ramadan (every day except Saturday): 8:30 PM to 2 AM. Each consultation is 30 minutes. */
+const range = (from, to, step = 60) => { const r = []; for (let m = from; m + 30 <= to; m += step) r.push(m); return r; };
+const SCHEDULE = {
+  normal: range(18*60, 25*60),
+  friday: range(10*60, 25*60).filter(m => m < 11*60+30 || m >= 14*60),   // skip Friday prayer (~11:30 to 2 PM)
+  ramadan: range(20*60+30, 26*60)
+};
+const dayInfo = key => {
+  const [y, mo, d] = key.split("-").map(Number), noon = new Date(Date.UTC(y, mo - 1, d, 12));
+  let ramadan = false;
+  try { ramadan = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {month:"numeric", timeZone:"UTC"}).format(noon).replace(/\D/g, "") === "9"; } catch (e) {}
+  return {wd: noon.getUTCDay(), ramadan};
+};
+function slotsFor(key){
+  const {wd, ramadan} = dayInfo(key);
+  if (wd === 6) return [];
+  const list = ramadan ? SCHEDULE.ramadan : wd === 5 ? SCHEDULE.friday : SCHEDULE.normal;
+  const soon = Date.now() + 3 * 36e5;                      // at least 3 hours' notice
+  return list.filter(m => slotDate(key, m).getTime() > soon);
+}
 const METHODS = [["📞 مكالمة تليفون","📞 Phone call"],["🎥 فيديو أونلاين (زووم / ميت)","🎥 Video call (Meet / Zoom)"],["💬 واتساب","💬 WhatsApp"],["🏢 مقابلة","🏢 In person"]];
 function cairoOffsetMin(date){
   const s = new Intl.DateTimeFormat("en-US",{timeZone:TZ,timeZoneName:"shortOffset"}).formatToParts(date).find(p => p.type === "timeZoneName").value;
   const m = s.match(/GMT([+-]\d+)(?::(\d+))?/); return m ? (+m[1]) * 60 + (m[2] ? Math.sign(+m[1]) * +m[2] : 0) : 120;
 }
-function slotDate(day, hour){ // day = "YYYY-MM-DD" (Cairo), returns real Date
+function slotDate(day, mins){ // day = "YYYY-MM-DD" (Cairo), mins from that day's midnight -> real Date
   const [y, mo, d] = day.split("-").map(Number);
-  const guess = Date.UTC(y, mo - 1, d, hour, 0);
+  const guess = Date.UTC(y, mo - 1, d, 0, mins);
   return new Date(guess - cairoOffsetMin(new Date(guess)) * 60000);
 }
 const loc = () => lang === "ar" ? "ar-EG" : "en-GB";
@@ -1345,24 +1372,35 @@ const fmtDay = dt => dt.toLocaleDateString(loc(), {timeZone:TZ, weekday:"long", 
 const fmtTime = (dt, tz = TZ) => dt.toLocaleTimeString(lang === "ar" ? "ar-EG" : "en-US", {timeZone:tz, hour:"numeric", minute:"2-digit"});
 function renderBooking(){
   const days = [];
-  for (let i = 1; i <= 14; i++) {
+  for (let i = 0; days.length < 14 && i < 20; i++) {
     const dt = new Date(Date.now() + i * 864e5);
-    const key = dt.toLocaleDateString("en-CA", {timeZone:TZ});
-    days.push({key, dt});
+    const key = dt.toLocaleDateString("en-CA", {timeZone:TZ}), info = dayInfo(key), open = slotsFor(key).length > 0;
+    if (i === 0 && !open) continue;                          // nothing left today
+    days.push({key, dt, open, info});
   }
-  $("#days").innerHTML = days.map(d => `<button class="day ${BOOK.day === d.key ? 'on' : ''}" data-day="${d.key}">
+  if (!BOOK.day || !days.some(d => d.key === BOOK.day && d.open)) { BOOK.day = (days.find(d => d.open) || {}).key || null; BOOK.time = null; }
+  $("#days").innerHTML = days.map(d => `<button class="day ${BOOK.day === d.key ? 'on' : ''} ${d.open ? '' : 'off'}" data-day="${d.key}" ${d.open ? '' : 'disabled'}>
       <small>${d.dt.toLocaleDateString(loc(), {timeZone:TZ, weekday:"short"})}</small><b>${d.dt.toLocaleDateString(loc(), {timeZone:TZ, day:"numeric"})}</b>
-      <small>${d.dt.toLocaleDateString(loc(), {timeZone:TZ, month:"short"})}</small></button>`).join("");
-  $("#slots").innerHTML = HOURS.map(h => `<button class="slot ${BOOK.time === h ? 'on' : ''}" data-h="${h}">${fmtTime(slotDate(days[0].key, h))}</button>`).join("");
+      <small>${d.open ? (d.info.ramadan ? "🌙 " : "") + d.dt.toLocaleDateString(loc(), {timeZone:TZ, month:"short"}) : L().dayOff}</small></button>`).join("");
+  renderSlots();
   $("#methods").innerHTML = METHODS.map((m, i) => `<button class="meth ${BOOK.method === i ? 'on' : ''}" data-m="${i}">${pair(m)}</button>`).join("");
   $("#bTopic").innerHTML = FORM_TYPES.map(f => `<option>${pair(f)}</option>`).join("");
   renderSummary();
 }
+function renderSlots(){
+  const list = BOOK.day ? slotsFor(BOOK.day) : [];
+  if (!list.includes(BOOK.time)) BOOK.time = null;
+  const info = BOOK.day ? dayInfo(BOOK.day) : {};
+  $("#slotNote").innerHTML = info.ramadan ? L().hoursRamadan : info.wd === 5 ? L().hoursFriday : L().hoursNormal;
+  $("#slots").innerHTML = list.map(m => `<button class="slot ${BOOK.time === m ? 'on' : ''}" data-h="${m}">${m >= 1440 ? '🌙 ' : ''}${fmtTime(slotDate(BOOK.day, m))}</button>`).join("");
+}
+const bDayL = () => fmtDay(slotDate(BOOK.day, 720));
+const bTimeL = sel => fmtTime(sel) + (BOOK.time >= 1440 ? L().afterMid : "");
 function renderSummary(done){
   const sel = BOOK.day && BOOK.time != null ? slotDate(BOOK.day, BOOK.time) : null;
   if (done && sel) {
     $("#summary").innerHTML = `<div class="booked"><div class="big">🎉</div><h4>${L().bookedH}</h4><p>${L().bookedP}</p>
-      <b style="display:block;margin-bottom:14px">${fmtDay(sel)} — ${fmtTime(sel)}</b>
+      <b style="display:block;margin-bottom:14px">${bDayL()} — ${bTimeL(sel)}</b>
       <button class="btn" id="icsBtn">${L().addCal}</button><button class="btn ghost" id="againBtn" style="margin-top:10px">${L().bookAgain}</button></div>`;
     $("#icsBtn").onclick = () => downloadICS(sel);
     $("#againBtn").onclick = () => renderSummary();
@@ -1372,8 +1410,8 @@ function renderSummary(done){
   const other = sel && cairoOffsetMin(sel) !== -sel.getTimezoneOffset();
   const row = (k, v) => `<div class="sumrow"><span>${k}</span><b class="${v ? '' : 'empty'}">${v || L().sumNone}</b></div>`;
   $("#summary").innerHTML = `<h4>${L().sumH}</h4><span class="free">${L().sumFree}</span>
-    ${row(L().sumDay, sel ? fmtDay(sel) : (BOOK.day ? fmtDay(slotDate(BOOK.day, 12)) : ""))}
-    ${row(L().sumTime, sel ? fmtTime(sel) : "")}
+    ${row(L().sumDay, sel ? bDayL() : (BOOK.day ? fmtDay(slotDate(BOOK.day, 720)) : ""))}
+    ${row(L().sumTime, sel ? bTimeL(sel) : "")}
     ${row(L().sumMethod, pair(METHODS[BOOK.method]))}
     <p class="tzn">🕒 ${L().tz}${other ? ` — ${L().tzYou} ${fmtTime(sel, userTz)}` : ""}</p>
     <button class="btn magnetic" id="bookWa">${L().bookWa}</button>
@@ -1383,8 +1421,8 @@ function renderSummary(done){
 }
 function bookingText(sel){
   const t = lang === "ar"
-    ? `أهلاً يا محمد 👋\nعايز أحجز استشارة مجانية:\n📅 اليوم: ${fmtDay(sel)}\n🕒 الساعة: ${fmtTime(sel)} (بتوقيت القاهرة)\n📍 الطريقة: ${stripEmoji(pair(METHODS[BOOK.method]))}\n👤 الاسم: ${$("#bName").value}\n📱 الموبايل: ${$("#bPhone").value}\n💼 الموضوع: ${$("#bTopic").value}\n📝 ملاحظات: ${$("#bNote").value || "-"}`
-    : `Hi Mohamed 👋\nI'd like to book a free consultation:\n📅 Day: ${fmtDay(sel)}\n🕒 Time: ${fmtTime(sel)} (Cairo time)\n📍 Method: ${stripEmoji(pair(METHODS[BOOK.method]))}\n👤 Name: ${$("#bName").value}\n📱 Phone: ${$("#bPhone").value}\n💼 Topic: ${$("#bTopic").value}\n📝 Notes: ${$("#bNote").value || "-"}`;
+    ? `أهلاً يا محمد 👋\nعايز أحجز استشارة مجانية:\n📅 اليوم: ${bDayL()}\n🕒 الساعة: ${bTimeL(sel)} (بتوقيت القاهرة)\n📍 الطريقة: ${stripEmoji(pair(METHODS[BOOK.method]))}\n👤 الاسم: ${$("#bName").value}\n📱 الموبايل: ${$("#bPhone").value}\n💼 الموضوع: ${$("#bTopic").value}\n📝 ملاحظات: ${$("#bNote").value || "-"}`
+    : `Hi Mohamed 👋\nI'd like to book a free consultation:\n📅 Day: ${bDayL()}\n🕒 Time: ${bTimeL(sel)} (Cairo time)\n📍 Method: ${stripEmoji(pair(METHODS[BOOK.method]))}\n👤 Name: ${$("#bName").value}\n📱 Phone: ${$("#bPhone").value}\n💼 Topic: ${$("#bTopic").value}\n📝 Notes: ${$("#bNote").value || "-"}`;
   return t;
 }
 function submitBooking(via){
@@ -1392,7 +1430,7 @@ function submitBooking(via){
   if (!$("#bName").value.trim() || !$("#bPhone").value.trim()) { toast({t:L().needName, p:L().needNameP, act:""}); $(!$("#bName").value.trim() ? "#bName" : "#bPhone").focus(); return; }
   const sel = slotDate(BOOK.day, BOOK.time), text = bookingText(sel);
   if (via === "wa") window.open(wa(text), "_blank");
-  else location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent((lang === "ar" ? "حجز استشارة مجانية — " : "Free consultation — ") + fmtDay(sel))}&body=${encodeURIComponent(text)}`;
+  else location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent((lang === "ar" ? "حجز استشارة مجانية — " : "Free consultation — ") + bDayL())}&body=${encodeURIComponent(text)}`;
   renderSummary(true);
 }
 function downloadICS(sel){
@@ -1407,7 +1445,7 @@ function downloadICS(sel){
   a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar;charset=utf-8"}));
   a.download = "consultation-mohamed-younis.ics"; document.body.appendChild(a); a.click(); a.remove();
 }
-$("#days").addEventListener("click", e => { const b = e.target.closest(".day"); if (!b) return; BOOK.day = b.dataset.day; $$(".day").forEach(x => x.classList.toggle("on", x === b)); renderSummary(); });
+$("#days").addEventListener("click", e => { const b = e.target.closest(".day"); if (!b) return; if (b.disabled) return; BOOK.day = b.dataset.day; $$(".day").forEach(x => x.classList.toggle("on", x === b)); renderSlots(); renderSummary(); });
 $("#slots").addEventListener("click", e => { const b = e.target.closest(".slot"); if (!b) return; BOOK.time = +b.dataset.h; $$(".slot").forEach(x => x.classList.toggle("on", x === b)); renderSummary(); });
 $("#methods").addEventListener("click", e => { const b = e.target.closest(".meth"); if (!b) return; BOOK.method = +b.dataset.m; $$(".meth").forEach(x => x.classList.toggle("on", x === b)); renderSummary(); });
 
