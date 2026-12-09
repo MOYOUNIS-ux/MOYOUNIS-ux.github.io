@@ -512,7 +512,8 @@ const CONFIG = {
   github: "https://github.com/MOYOUNIS-ux",
   linkedin: "",                      // حط لينك LinkedIn هنا ويظهر لوحده
   photo: "assets/mohamed-younis.jpg",
-  tracker: "",                       // لينك الـ Cloudflare Worker اللي بيبعت إشعارات تليجرام (فاضي = مقفول)
+  tracker: "",                       // (اختياري) لينك Cloudflare Worker — لو اتحط بيتبعت عن طريقه والـ Token يفضل مخفي
+  tg: "",                            // إشعارات تليجرام مباشرة: "TOKEN|CHAT_ID" (مشفّر base64) — فاضي = مقفول
 };
 </script>
 
@@ -1541,14 +1542,14 @@ async function runChat(){
 const TR = (() => {
   const q = new URLSearchParams(location.search), ls = localStorage;
   try { if (q.get("me") === "1") ls.setItem("noTrack", "1"); if (q.get("me") === "0") ls.removeItem("noTrack"); } catch (e) {}
-  const off = !CONFIG.tracker || location.protocol === "file:" || navigator.webdriver || (() => { try { return ls.getItem("noTrack") === "1"; } catch (e) { return false; } })();
+  const off = !(CONFIG.tracker || CONFIG.tg) || location.protocol === "file:" || navigator.webdriver || (() => { try { return ls.getItem("noTrack") === "1"; } catch (e) { return false; } })();
   let vid = "", visits = 1, lead = {};
   try {
     vid = ls.getItem("vid") || Math.random().toString(36).slice(2, 8).toUpperCase(); ls.setItem("vid", vid);
     visits = +(ls.getItem("visits") || 0) + (sessionStorage.getItem("seen") ? 0 : 1); ls.setItem("visits", visits); sessionStorage.setItem("seen", "1");
     lead = JSON.parse(ls.getItem("lead") || "{}");
   } catch (e) {}
-  return {off, vid, visits: Math.max(visits, 1), lead, start: Date.now(), secs: new Set(), scroll: 0, dev: "", left: false, once: new Set()};
+  return {off, vid, visits: Math.max(visits, 1), lead, start: Date.now(), secs: new Set(), scroll: 0, dev: "", left: false, once: new Set(), geo: null};
 })();
 function trafficSource(){
   const q = new URLSearchParams(location.search), ua = navigator.userAgent;
@@ -1584,9 +1585,74 @@ async function deviceInfo(){
   br = /EdgA?\//.test(ua) ? "Edge" : /SamsungBrowser/.test(ua) ? "Samsung Internet" : /OPR\/|Opera/.test(ua) ? "Opera" : /FBAN|FBAV|Instagram/.test(ua) ? "متصفح داخل التطبيق" : /CriOS|Chrome\//.test(ua) ? "Chrome" : /FxiOS|Firefox/.test(ua) ? "Firefox" : /Safari/.test(ua) ? "Safari" : "";
   return [[brand, model].filter(Boolean).join(" "), os, br, `شاشة ${screen.width}×${screen.height}`].filter(Boolean).join(" · ");
 }
+/* direct mode: message built here and sent straight to the Telegram Bot API */
+const TG = {
+  label: {visit:"👀 زائر دخل الموقع", pdf:"📥 حمّل البورتفوليو", vcf:"👤 حفظ رقمك على موبايله", share_open:"🔗 فتح نافذة مشاركة الموقع", share:"📤 شارك الموقع",
+    wa:"💬 داس على واتساب عشان يكلمك", mail:"✉️ داس على الإيميل", call:"📞 داس على الاتصال", link:"🔗 فتح لينك", book:"📅🔥 حجز استشارة مجانية!",
+    ics:"🗓️ ضاف ميعاد الاستشارة لتقويمه", form:"📝🔥 بعت رسالة من فورم التواصل!", cfg:"🧩🔥 صمّم نظام وبعته على واتساب!", project:"📂 فتح تفاصيل مشروع",
+    chat:"🤖 فتح الشات", lang:"🌐 غيّر لغة الموقع", leave:"🚪 خرج من الموقع"},
+  key: {name:"👤 الاسم", phone:"📱 الموبايل", day:"📅 اليوم", time:"🕒 الساعة", method:"📍 الطريقة", topic:"💼 الموضوع", note:"📝 ملاحظات", via:"📨 اتبعت على",
+    company:"🏢 الشركة", type:"💼 النوع", msg:"💬 الرسالة", sector:"🏭 المجال", modules:"🧩 الموديولات", title:"📂 المشروع", channel:"📤 عن طريق",
+    file:"📄 الملف", to:"🌐 إلى", url:"🔗 اللينك", dur:"⏱️ قعد", secs:"👁️ شاف", scroll:"📜 نزل لحد"},
+  sec: {why:"ليه أنا", services:"الخدمات", platforms:"Odoo و SAP", experience:"الخبرات", projects:"المشاريع", build:"صمّم نظامك", tech:"الأدوات",
+    clients:"العملاء", process:"طريقة الشغل", book:"الحجز", contact:"التواصل"}
+};
+const tgEsc = v => String(v ?? "").replace(/[<>&]/g, c => ({"<":"&lt;", ">":"&gt;", "&":"&amp;"}[c])).slice(0, 700);
+const tgFlag = cc => /^[A-Z]{2}$/.test(cc || "") ? String.fromCodePoint(...[...cc].map(c => 0x1f1a5 + c.charCodeAt(0))) : "";
+const tgCountry = cc => { try { return new Intl.DisplayNames(["ar"], {type: "region"}).of(cc) || cc; } catch (e) { return cc || ""; } };
+function tgWa(phone){
+  let n = String(phone || "").replace(/\D/g, "");
+  if (n.startsWith("00")) n = n.slice(2); else if (/^01\d{9}$/.test(n)) n = "2" + n; else if (/^05\d{8}$/.test(n)) n = "966" + n.slice(1);
+  return n.length >= 8 ? "https://wa.me/" + n : "";
+}
+function tgText(ev){
+  const g = TR.geo || {}, lead = ev.lead || {}, d = ev.d || {}, out = [];
+  out.push(`<b>${tgEsc(TG.label[ev.t] || ev.t)}</b>`);
+  out.push(`🆔 زائر <code>#${tgEsc(ev.v)}</code>${ev.n > 1 ? ` · الزيارة رقم ${tgEsc(ev.n)} 🔁` : " · أول زيارة"}`);
+  if (lead.name || lead.phone) out.push(`⭐ معروف: <b>${tgEsc(lead.name)}</b> ${tgEsc(lead.phone)}`);
+  const ks = Object.keys(d).filter(k => d[k] !== "" && d[k] != null);
+  if (ks.length) out.push("");
+  for (const k of ks) {
+    let v = d[k];
+    v = k === "secs" && Array.isArray(v) ? tgEsc(v.map(x => TG.sec[x] || x).join("، ")) : Array.isArray(v) ? "\n  • " + v.map(tgEsc).join("\n  • ") : tgEsc(v);
+    out.push(`${TG.key[k] || tgEsc(k)}: ${v}`);
+  }
+  const wl = tgWa(d.phone || lead.phone);
+  if (wl && (ev.t === "book" || ev.t === "form")) out.push(`\n👉 <a href="${wl}">كلّمه على واتساب دلوقتي</a>`);
+  out.push("");
+  const loc = [g.city, g.region && g.region !== g.city ? g.region : "", g.cc ? tgCountry(g.cc) : g.country].filter(Boolean).join("، ");
+  out.push(`📍 ${tgEsc(loc) || "مكان غير معروف"} ${tgFlag(g.cc)}${g.isp ? ` · 🛜 ${tgEsc(g.isp)}` : ""}`);
+  if (ev.dev) out.push(`📱 ${tgEsc(ev.dev)}`);
+  if (ev.t === "visit") {
+    if (ev.src) out.push(`🔗 جاي من: <b>${tgEsc(ev.src)}</b>`);
+    if (ev.tz) out.push(`🕒 توقيته: ${tgEsc(ev.tz)}`);
+    out.push(`🌐 فاتح الموقع ${ev.lang === "en" ? "بالإنجليزي" : "بالعربي"}${ev.page ? ` · ${tgEsc(ev.page)}` : ""}`);
+  }
+  return out.join("\n");
+}
+async function getGeo(){
+  try { const c = sessionStorage.getItem("geo"); if (c) return JSON.parse(c); } catch (e) {}
+  const get = (u, ms = 3000) => Promise.race([fetch(u).then(r => r.json()), new Promise((_, no) => setTimeout(() => no("timeout"), ms))]);
+  let g = {};
+  try { const r = await get("https://get.geojs.io/v1/ip/geo.json"); g = {city: r.city, region: r.region, country: r.country, cc: r.country_code, isp: r.organization_name}; }
+  catch (e) { try { const r = await get("https://ipwho.is/"); if (r.success !== false) g = {city: r.city, region: r.region, country: r.country, cc: r.country_code, isp: r.connection && (r.connection.isp || r.connection.org)}; } catch (e2) {} }
+  try { sessionStorage.setItem("geo", JSON.stringify(g)); } catch (e) {}
+  return g;
+}
+function tgSend(ev){
+  let tok = "", chat = "";
+  try { [tok, chat] = atob(CONFIG.tg.split("").reverse().join("")).split("|"); } catch (e) { return; }
+  if (!tok || !chat) return;
+  const url = `https://api.telegram.org/bot${tok}/sendMessage`;
+  const body = new URLSearchParams({chat_id: chat, text: tgText(ev), parse_mode: "HTML", disable_web_page_preview: "true"});
+  try { if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return; } catch (e) {}
+  fetch(url, {method: "POST", body, mode: "no-cors", keepalive: true}).catch(() => {});
+}
 function track(t, d = {}, extra = {}){
   if (TR.off) return;
-  const body = JSON.stringify({t, v: TR.vid, n: TR.visits, lang, dev: TR.dev, lead: TR.lead, d, ...extra});
+  const ev = {t, v: TR.vid, n: TR.visits, lang, dev: TR.dev, lead: TR.lead, d, ...extra};
+  if (!CONFIG.tracker) return tgSend(ev);
+  const body = JSON.stringify(ev);
   try { if (navigator.sendBeacon && navigator.sendBeacon(CONFIG.tracker, body)) return; } catch (e) {}
   fetch(CONFIG.tracker, {method: "POST", body, keepalive: true, mode: "no-cors"}).catch(() => {});
 }
@@ -1600,6 +1666,7 @@ function saveLead(name, phone){
 (async () => {
   if (TR.off) return;
   TR.dev = await deviceInfo();
+  if (!CONFIG.tracker) TR.geo = await getGeo();
   track("visit", {}, {src: trafficSource(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone, page: location.hash || ""});
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && TR.secs.add(e.target.id)), {threshold: .35});
   $$("main section[id]").forEach(s => io.observe(s));
