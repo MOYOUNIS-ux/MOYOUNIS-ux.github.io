@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mohamed Younis | ERP & Odoo Developer</title>
-<meta name="description" content="Mohamed Younis — ERP & Odoo developer (v13 → latest). Custom offline & online business software. 6+ years, 20+ projects in Egypt, Saudi Arabia, UAE and Tunisia. | محمد يونس — مطوّر أنظمة ERP و Odoo.">
+<meta name="description" content="Mohamed Younis — Accounting-minded ERP & Odoo developer (v13 → latest). Custom offline & online business software. 6+ years, 20+ projects in Egypt, Saudi Arabia, UAE, Italy and Tunisia. | محمد يونس — مطوّر أنظمة ERP و Odoo.">
 <meta property="og:title" content="Mohamed Younis | ERP & Odoo Developer">
 <meta property="og:description" content="ERP, Odoo, SAP & QuickBooks projects — 6+ years, 20+ projects. أنظمة ERP وبرامج مخصصة للمصانع والشركات.">
 <meta property="og:image" content="https://moyounis-ux.github.io/assets/mohamed-younis.jpg">
@@ -184,6 +184,20 @@ nav.open .burger span::after{top:0;transform:rotate(-45deg)}
 .mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .mini span{font-size:.8rem;padding:4px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--stroke)}
 
+/* why me */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why .card.hero-card{grid-column:span 2;position:relative;background:linear-gradient(135deg,rgba(34,211,238,.14),rgba(139,92,246,.18),rgba(244,114,182,.12))}
+.why .card.hero-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--grad);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.why .card.hero-card h3{font-size:1.45rem}
+.why .num{font-size:.8rem;font-weight:700;color:var(--c);letter-spacing:.08em;margin-bottom:6px;display:block}
+.quote{margin-top:26px;padding:40px 34px;text-align:center;position:relative}
+.quote q{display:block;font-size:clamp(1.25rem,2.6vw,1.8rem);font-weight:600;line-height:1.7;quotes:none}
+.quote q::before,.quote q::after{content:'"';font-size:3rem;line-height:0;vertical-align:-.45em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 6px}
+.quote .by{display:inline-flex;align-items:center;gap:12px;margin-top:20px;color:var(--muted)}
+.quote .by img{width:44px;height:44px;border-radius:14px;object-fit:cover;border:2px solid var(--v)}
+.quote .by b{color:#fff;display:block;line-height:1.3}
+
 /* platforms */
 .plats{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px}
 .plat{padding:32px;display:flex;flex-direction:column}
@@ -360,7 +374,7 @@ footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:.9rem
 @media(max-width:1280px){.nav-end .btn.sm{display:none}}
 @media(max-width:1000px){
   .tech{grid-template-columns:repeat(4,1fr)}
-  .projects,.bento{grid-template-columns:repeat(2,1fr)}
+  .projects,.bento,.why{grid-template-columns:repeat(2,1fr)}
   .plats{grid-template-columns:1fr 1fr}.plats .plat:first-child{grid-column:span 2}
 }
 @media(max-width:960px){
@@ -386,8 +400,9 @@ footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:.9rem
 }
 @media(max-width:600px){
   section{padding:80px 0}
-  .projects,.bento,.plats{grid-template-columns:1fr}
-  .bento .wide,.plats .plat:first-child{grid-column:auto}
+  .projects,.bento,.plats,.why{grid-template-columns:1fr}
+  .bento .wide,.plats .plat:first-child,.why .card.hero-card{grid-column:auto}
+  .quote{padding:30px 20px}
   .tech{grid-template-columns:repeat(3,1fr)}
   .toasts{bottom:100px;left:12px;right:12px;width:auto}
   .tstep{gap:14px}.tstep .n{width:50px;height:50px}.line{inset-inline-start:24px}
@@ -428,6 +443,7 @@ const CONFIG = {
 <nav class="glass" id="nav">
   <a href="#home" class="logo"><b>MY</b><span>Mohamed Younis</span></a>
   <div class="links" id="links">
+    <a href="#why" data-i18n="nWhy"></a>
     <a href="#services" data-i18n="nServices"></a>
     <a href="#platforms" data-i18n="nPlatforms"></a>
     <a href="#experience" data-i18n="nExp"></a>
@@ -455,6 +471,7 @@ const CONFIG = {
         <span><img src="assets/tech/odoo.svg" alt="">Odoo 13 → Latest</span>
         <span><img src="assets/tech/sap.svg" alt="">SAP</span>
         <span><img src="assets/tech/quickbooks.svg" alt="">QuickBooks</span>
+        <span data-i18n="tagAcc"></span>
         <span data-i18n="tagCountries"></span>
       </div>
       <div class="cta">
@@ -477,12 +494,28 @@ const CONFIG = {
   <div class="stats">
     <div class="stat glass spot tilt rv"><b class="gt"><span data-count="6">0</span>+</b><span data-i18n="s1"></span></div>
     <div class="stat glass spot tilt rv"><b class="gt"><span data-count="20">0</span>+</b><span data-i18n="s2"></span></div>
-    <div class="stat glass spot tilt rv"><b class="gt"><span data-count="4">0</span></b><span data-i18n="s3"></span></div>
+    <div class="stat glass spot tilt rv"><b class="gt"><span data-count="5">0</span></b><span data-i18n="s3"></span></div>
     <div class="stat glass spot tilt rv"><b class="gt">13→</b><span data-i18n="s4"></span></div>
   </div>
 </div>
 
 <div class="marquee" style="margin-top:50px"><div class="track" id="mq1"></div></div>
+
+<!-- WHY ME -->
+<section id="why">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow"><i></i><span data-i18n="eWhy"></span></span>
+      <h2 data-i18n="hWhy"></h2>
+      <p class="sub" data-i18n="pWhy"></p>
+    </div>
+    <div class="why" id="whyList"></div>
+    <div class="quote glass spot rv">
+      <q data-i18n="quote"></q>
+      <div class="by"><img src="assets/mohamed-younis.jpg" alt=""><div><b id="quoteName"></b><span data-i18n="quoteRole"></span></div></div>
+    </div>
+  </div>
+</section>
 
 <!-- SERVICES -->
 <section id="services">
@@ -635,21 +668,24 @@ const CONFIG = {
    ================================================================= */
 const I18N = {
 ar:{
-  nServices:"الخدمات", nPlatforms:"Odoo و SAP", nExp:"الخبرات", nProjects:"المشاريع", nBuild:"صمّم نظامك", nClients:"العملاء", nContact:"تواصل",
+  nWhy:"ليه أنا", nServices:"الخدمات", nPlatforms:"Odoo و SAP", nExp:"الخبرات", nProjects:"المشاريع", nBuild:"صمّم نظامك", nClients:"العملاء", nContact:"تواصل",
   navCta:"اطلب نظامك ✨", status:"متاح الآن لمشاريع جديدة",
   hello:'أهلاً، أنا <b>محمد يونس</b> · <span class="en">Mohamed Younis</span>',
   h1a:"بحوّل شغل شركتك لـ",
-  lead:"مطوّر أنظمة <b>ERP</b> و <b>Odoo</b> وبرامج مخصصة — أوفلاين وأونلاين — للمصانع والشركات الخدمية في مصر والسعودية والإمارات.",
-  tagCountries:"🇪🇬 🇸🇦 🇦🇪 🇹🇳 4 دول",
+  lead:"مطوّر أنظمة <b>ERP</b> و <b>Odoo</b> بخلفية محاسبية — بفهم حساباتك قبل ما أكتب سطر كود، وببني لك نظام أوفلاين أو أونلاين على مقاس شركتك.",
+  tagCountries:"🇪🇬 🇸🇦 🇦🇪 🇮🇹 🇹🇳 5 دول", tagAcc:"📊 كورسات محاسبة معتمدة",
   cta1:"صمّم نظامك دلوقتي ⚡", cta2:"شوف مشاريعي",
   bf2:"🚀 +20 مشروع<small>تصنيع وخدمات</small>",
-  s1:"سنوات خبرة في السوق", s2:"مشروع منفّذ", s3:"دول: مصر، السعودية، الإمارات، تونس", s4:"Odoo من إصدار 13 حتى الأحدث",
+  s1:"سنوات خبرة في السوق", s2:"مشروع منفّذ", s3:"دول: مصر، السعودية، الإمارات، إيطاليا، تونس", s4:"Odoo من إصدار 13 حتى الأحدث",
+  eWhy:"ليه اتخصصت في أنظمة ERP", hWhy:'مش مجرد مبرمج… <span class="gt">شريك مالي وتقني</span>',
+  pWhy:"اتخصصت في أنظمة ERP لأني فاهم الحسابات ومحب للقسم المالي — فببني لك نظام بعقلية المحاسب وأدوات المبرمج.",
+  quote:"أنا مش بسلّمك برنامج وخلاص… أنا بسلّمك أصل من أصول شركتك، يقعد معاك سنين.", quoteRole:"مطوّر ERP بخلفية محاسبية",
   eServices:"إيه اللي أقدر أعمله لك", hServices:'حلول مبنية على <span class="gt">طريقة شغلك</span>',
   pServices:"مش برنامج جاهز تغيّر شغلك عشانه — نظام بيتفصّل على مقاس شركتك ويكبر معاها.",
   ePlat:"أنظمة عالمية", hPlat:'خبرة في <span class="gt" dir="ltr" style="display:inline-block">Odoo · SAP · QuickBooks</span>',
   pPlat:"مش بس برامج مخصصة — كمان بنفّذ وبطوّر على أشهر أنظمة الـ ERP والمحاسبة في العالم.",
   eExp:"مسيرتي", hExp:'خبرات <span class="gt">في السوق</span>',
-  pExp:"أكثر من 6 سنين شغل مع شركات في مصر والسعودية والإمارات وتونس.",
+  pExp:"أكثر من 6 سنين شغل مع شركات في مصر والسعودية والإمارات وإيطاليا وتونس.",
   eProj:"شغل حقيقي في السوق", hProj:'مشاريع <span class="gt">نفّذتها</span>',
   pProj:"نماذج من أكثر من 20 مشروع — دوس على أي مشروع وشوف التفاصيل.",
   eBuild:"تفاعلي", hBuild:'صمّم <span class="gt">نظامك</span> بنفسك',
@@ -658,7 +694,7 @@ ar:{
   eTech:"أدوات الشغل", hTech:'التقنيات اللي <span class="gt">بشتغل بيها</span>',
   pTech:"Full Stack بتقنيات MERN، وتطوير Odoo بـ Python و PostgreSQL، وتنفيذ على SAP و QuickBooks.",
   eClients:"ثقة نعتز بيها", hClients:'من <span class="gt">عملائي</span>',
-  pClients:"شركات في مصر والسعودية والإمارات وتونس: توصيل، تصنيع، تكييف مركزي، تكنولوجيا وتعليم.",
+  pClients:"شركات في مصر والسعودية والإمارات وإيطاليا وتونس: توصيل، تصنيع، مطاعم، تكييف مركزي، تكنولوجيا وتعليم.",
   eProc:"إزاي بنشتغل", hProc:'من الفكرة <span class="gt">للتشغيل</span>', pProc:"خطوات واضحة من أول مكالمة لحد ما النظام يشتغل عندك فعلياً.",
   eContact:"خلّينا نتكلم", hContact:'جاهز تنقل شركتك <span class="gt">للمستوى الجاي؟</span>', pContact:"ابعتلي تفاصيل شغلك وهرد عليك بتصوّر مبدئي للحل.",
   fName:"اسمك", fCompany:"اسم الشركة / النشاط", fMsg:"احكيلي عن شغلك واحتياجك", fWa:"ابعت على واتساب 💬", fMail:"ابعت إيميل ✉️",
@@ -668,21 +704,24 @@ ar:{
   title:"محمد يونس | مطوّر أنظمة ERP و Odoo",
 },
 en:{
-  nServices:"Services", nPlatforms:"Odoo & SAP", nExp:"Experience", nProjects:"Projects", nBuild:"Build yours", nClients:"Clients", nContact:"Contact",
+  nWhy:"Why me", nServices:"Services", nPlatforms:"Odoo & SAP", nExp:"Experience", nProjects:"Projects", nBuild:"Build yours", nClients:"Clients", nContact:"Contact",
   navCta:"Get your system ✨", status:"Available for new projects",
   hello:'Hi, I\'m <b>Mohamed Younis</b> · <span class="en">محمد يونس</span>',
   h1a:"I turn your business into",
-  lead:"<b>ERP</b> &amp; <b>Odoo</b> developer building custom business software — offline and online — for factories and service companies across Egypt, Saudi Arabia and the UAE.",
-  tagCountries:"🇪🇬 🇸🇦 🇦🇪 🇹🇳 4 countries",
+  lead:"An <b>ERP</b> &amp; <b>Odoo</b> developer with an accounting background — I understand your numbers before I write a single line of code, then build an offline or online system tailored to your company.",
+  tagCountries:"🇪🇬 🇸🇦 🇦🇪 🇮🇹 🇹🇳 5 countries", tagAcc:"📊 Certified accounting courses",
   cta1:"Build your system ⚡", cta2:"See my projects",
   bf2:"🚀 20+ projects<small>Manufacturing &amp; services</small>",
-  s1:"Years of market experience", s2:"Projects delivered", s3:"Countries: Egypt, KSA, UAE, Tunisia", s4:"Odoo from v13 to the latest",
+  s1:"Years of market experience", s2:"Projects delivered", s3:"Countries: Egypt, KSA, UAE, Italy, Tunisia", s4:"Odoo from v13 to the latest",
+  eWhy:"Why ERP is my specialty", hWhy:'Not just a programmer — <span class="gt">a financial &amp; technical partner</span>',
+  pWhy:"I specialize in ERP because I understand accounting and love finance — so I build your system with an accountant's mind and a developer's tools.",
+  quote:"I don't just hand you software and leave — I give your company an asset that serves you for years.", quoteRole:"Accounting-minded ERP developer",
   eServices:"What I can do for you", hServices:'Solutions built around <span class="gt">how you work</span>',
   pServices:"Not off-the-shelf software you have to bend your business around — a system tailored to your company that grows with it.",
   ePlat:"Global platforms", hPlat:'Hands-on with <span class="gt" style="display:inline-block">Odoo · SAP · QuickBooks</span>',
   pPlat:"Beyond custom software — I implement and develop on the world's leading ERP and accounting platforms.",
   eExp:"My journey", hExp:'Real-world <span class="gt">experience</span>',
-  pExp:"6+ years working with companies in Egypt, Saudi Arabia, the UAE and Tunisia.",
+  pExp:"6+ years working with companies in Egypt, Saudi Arabia, the UAE, Italy and Tunisia.",
   eProj:"Real work, real clients", hProj:'Projects <span class="gt">I\'ve delivered</span>',
   pProj:"A selection from 20+ projects — tap any project to see the details.",
   eBuild:"Interactive", hBuild:'Design <span class="gt">your system</span>',
@@ -691,7 +730,7 @@ en:{
   eTech:"My toolbox", hTech:'Technologies <span class="gt">I work with</span>',
   pTech:"Full-stack MERN, Odoo development with Python & PostgreSQL, and implementations on SAP & QuickBooks.",
   eClients:"Trusted by", hClients:'Some of <span class="gt">my clients</span>',
-  pClients:"Companies in Egypt, Saudi Arabia, the UAE and Tunisia: delivery, manufacturing, HVAC, technology and education.",
+  pClients:"Companies in Egypt, Saudi Arabia, the UAE, Italy and Tunisia: delivery, manufacturing, restaurants, HVAC, technology and education.",
   eProc:"How we work", hProc:'From idea <span class="gt">to go-live</span>', pProc:"Clear steps from our first call until the system is running in your company.",
   eContact:"Let's talk", hContact:'Ready to take your business <span class="gt">to the next level?</span>', pContact:"Tell me about your business and I'll get back to you with an initial solution outline.",
   fName:"Your name", fCompany:"Company / business", fMsg:"Tell me about your business and needs", fWa:"Send on WhatsApp 💬", fMail:"Send an email ✉️",
@@ -729,6 +768,24 @@ const TECH = [
   {name:"AI Tools",icon:"🤖",d:{ar:"أتمتة وذكاء اصطناعي",en:"Automation & AI"}},
 ];
 
+const WHY = [
+  {ic:"📊",big:1,h:{ar:"فاهم الحسابات قبل البرمجة",en:"Accounting first, code second"},
+   p:{ar:"أنا مش مبرمج وبس: دارس حسابات وحاصل على كورسات محاسبة معتمدة، وشغفي الحقيقي هو القسم المالي. عشان كده بفهم دورتك المستندية وقيودك وتقاريرك بلغة المحاسب، وببدع في الحلول المحاسبية قبل ما أترجمها لكود.",
+      en:"I'm not just a coder: I've studied accounting, completed certified accounting courses, and finance is my real passion. I understand your document cycle, journal entries and reports in an accountant's language — and I design creative accounting solutions before turning them into code."}},
+  {ic:"👂",h:{ar:"بسمع… وبحلّل",en:"I listen — then analyze"},
+   p:{ar:"مش بنفّذ اللي يتقالي وخلاص. بسمع منك، وبحوّل بياناتك لصورة واضحة، وبختار لك الحل الأفضل لشغلك.",
+      en:"I don't just build whatever I'm told. I listen, turn your data into a clear picture, and choose the best solution for your business."}},
+  {ic:"🛡️",h:{ar:"بنبّهك على الأخطاء",en:"I flag the mistakes"},
+   p:{ar:"لو فيه خطأ في الحسابات أو في طريقة الشغل، بنبّهك عليه بصراحة وبوضّح لك الصح بالأرقام.",
+      en:"If something is wrong in your accounting or workflow, I tell you honestly and show you the right way, with numbers."}},
+  {ic:"🤝",h:{ar:"مش بنفّذ غير بعد ما نقتنع",en:"We agree before I build"},
+   p:{ar:"أي قرار في النظام بيتاخد بعد نقاش واقتناع، عشان النظام يخدم شغلك فعلاً، مش يفرض عليك طريقة.",
+      en:"Every decision is made after discussion and real agreement, so the system truly serves your business instead of forcing a process on you."}},
+  {ic:"🏛️",h:{ar:"أصل… مش مجرد برنامج",en:"An asset, not just software"},
+   p:{ar:"النظام اللي بسلّمه مبني صح من الأساس، عشان يكبر مع شركتك ويفضل معاك سنين.",
+      en:"What I deliver is built right from the foundation, so it grows with your company and stays with you for years."}},
+];
+
 const SERVICES = [
   {ic:"🏭",wide:1,h:{ar:"أنظمة ERP للمصانع",en:"ERP for factories"},
    p:{ar:"متابعة الإنتاج من الخامة لحد المنتج النهائي: أوامر التشغيل، التركيبات، المخازن، وحساب تكلفة كل منتج بدقة.",en:"Track production from raw material to finished goods: work orders, formulas, warehouses and accurate per-product costing."},
@@ -741,7 +798,7 @@ const SERVICES = [
    p:{ar:"ربط الفروع، المزامنة بين الأوفلاين والأونلاين، والربط مع Odoo و SAP و QuickBooks وأي نظام خارجي عبر API.",en:"Connect branches, sync offline and online, and integrate with Odoo, SAP, QuickBooks or any external system via API."},
    mini:{ar:["REST API","تعدد الفروع","Dashboards"],en:["REST API","Multi-branch","Dashboards"]}},
   {ic:"📒",h:{ar:"برامج محاسبية",en:"Accounting software"},p:{ar:"حسابات مفصّلة على طبيعة كل مجال، أو تنفيذ على QuickBooks.",en:"Accounting tailored to each industry, or implemented on QuickBooks."}},
-  {ic:"🍽️",h:{ar:"أنظمة المطاعم",en:"Restaurant systems"},p:{ar:"كاشير ومخزون وريسبي يخصم المكونات تلقائياً مع كل طلب.",en:"POS, inventory and recipes that deduct ingredients automatically with every order."}},
+  {ic:"🍽️",h:{ar:"أنظمة المطاعم",en:"Restaurant systems"},p:{ar:"كاشير ومخزون وريسبي، ومنيو إلكتروني متوصل بالسيستم والطلب بيدخل أوتوماتيك.",en:"POS, inventory and recipes, plus a digital menu connected to the system with automatic ordering."}},
   {ic:"🛵",h:{ar:"أنظمة التوصيل",en:"Delivery operations"},p:{ar:"دعم تشغيل خدمات التوصيل وحساب مستحقات وباقات الموظفين مع كل مشوار.",en:"Delivery operations support and per-trip employee package calculation."}},
 ];
 
@@ -762,7 +819,7 @@ const EXPERIENCE = [
    where:{ar:["🇸🇦 السعودية","🇦🇪 الإمارات"],en:["🇸🇦 Saudi Arabia","🇦🇪 UAE"]},
    p:{ar:"العمل على مشاريع الشركة في السعودية والإمارات.",en:"Worked on the company's projects in Saudi Arabia and the UAE."}},
   {logo:{t:"ERP",bg:"linear-gradient(135deg,#22d3ee,#8b5cf6)"},h:{ar:"مطوّر أنظمة ERP وبرامج مخصصة",en:"ERP & Custom Software Developer"},
-   where:{ar:["🇪🇬 مصر","🇹🇳 تونس","+6 سنين"],en:["🇪🇬 Egypt","🇹🇳 Tunisia","6+ years"]},
+   where:{ar:["🇪🇬 مصر","🇮🇹 إيطاليا","🇹🇳 تونس","+6 سنين"],en:["🇪🇬 Egypt","🇮🇹 Italy","🇹🇳 Tunisia","6+ years"]},
    p:{ar:"أكثر من 20 مشروع لمصانع وشركات خدمية: ملابس، كيماويات، تكييف مركزي، تعليم ومطاعم.",en:"20+ projects for factories and service companies: garments, chemicals, central HVAC, education and restaurants."}},
 ];
 
@@ -782,9 +839,9 @@ const PROJECTS = [
   {icon:"🌍",title:{ar:"مشاريع Mark Rayden",en:"Mark Rayden Projects"},sector:{ar:"🇸🇦 🇦🇪",en:"🇸🇦 🇦🇪"},
    desc:{ar:"العمل على مشاريع الشركة في السعودية والإمارات.",en:"Worked on the company's projects in Saudi Arabia and the UAE."},
    tags:{ar:["السعودية","الإمارات","أنظمة أعمال"],en:["Saudi Arabia","UAE","Business systems"]}},
-  {icon:"🟣",title:{ar:"مشاريع Odoo و SAP و QuickBooks",en:"Odoo, SAP & QuickBooks Projects"},sector:{ar:"أنظمة عالمية",en:"Platforms"},
-   desc:{ar:"تنفيذ وتطوير على Odoo من إصدار 13 حتى الأحدث، ومشاريع على SAP و QuickBooks.",en:"Implementation and development on Odoo from v13 to the latest, plus projects on SAP and QuickBooks."},
-   tags:{ar:["موديولات Odoo","تخصيص","تقارير","SAP","QuickBooks","ربط الأنظمة"],en:["Odoo modules","Customization","Reports","SAP","QuickBooks","Integrations"]}},
+  {icon:"📱",title:{ar:"منيو إلكتروني لمطاعم في إيطاليا",en:"Digital Menu for Restaurants in Italy"},sector:{ar:"🇮🇹 مطاعم",en:"🇮🇹 Restaurants"},
+   desc:{ar:"برامج مطاعم في إيطاليا: منيو إلكتروني متوصل بسيستم المطعم، والعميل يطلب من المنيو والطلب يدخل السيستم أوتوماتيك.",en:"Restaurant software in Italy: a digital menu connected to the restaurant system — guests order from the menu and the order flows into the system automatically."},
+   tags:{ar:["منيو إلكتروني","طلب أوتوماتيك","ربط بالسيستم","المخزون","التقارير"],en:["Digital menu","Automatic ordering","System integration","Inventory","Reports"]}},
   {icon:"🎓",title:{ar:"نظام ERP كامل لـ English Zone",en:"Full ERP for English Zone"},sector:{ar:"تعليم",en:"Education"},
    desc:{ar:"نظام ERP متكامل لإدارة مركز كورسات إنجليزي: الكورسات والمجموعات والطلاب والمدفوعات.",en:"A complete ERP for an English-language training center: courses, groups, students and payments."},
    tags:{ar:["الطلاب","الكورسات والمجموعات","الحضور","الاشتراكات والتحصيل","المدرسين","الحسابات"],en:["Students","Courses & groups","Attendance","Subscriptions","Teachers","Accounting"]}},
@@ -805,6 +862,7 @@ const CLIENTS = [
   {name:"Ocean Goods",mark:"OG",bg:"linear-gradient(135deg,#06b6d4,#0e7490)",d:{ar:"كيماويات السيارات",en:"Car-care chemicals"}},
   {name:"Value",mark:"V",bg:"linear-gradient(135deg,#5a8a99,#2f5a68)",d:{ar:"🇹🇳 AI وبيانات — تونس",en:"🇹🇳 AI & data — Tunisia"}},
   {name:"English Zone",mark:"EZ",bg:"linear-gradient(135deg,#3b82f6,#1d4ed8)",d:{ar:"نظام ERP كامل",en:"Full ERP system"}},
+  {name:{ar:"مطاعم إيطاليا",en:"Restaurants in Italy"},mark:"🇮🇹",bg:"linear-gradient(135deg,#009246,#f1f2f1 50%,#ce2b37)",d:{ar:"منيو إلكتروني وطلب أوتوماتيك",en:"Digital menu & auto-ordering"}},
   {name:"SYE",mark:"SYE",bg:"#fff",color:"#a31f24",d:{ar:"SYE English Community",en:"SYE English Community"}},
 ];
 
@@ -820,12 +878,12 @@ const SECTORS = [
   {ic:"🏭",n:{ar:"مصنع",en:"Factory"},m:[["المخازن والمخزون","Warehouses & inventory"],["المشتريات","Purchasing"],["الإنتاج وأوامر التشغيل","Production & work orders"],["التركيبات / الخامات","Formulas / materials"],["حساب التكاليف","Costing"],["المبيعات والتوزيع","Sales & distribution"],["الحسابات العامة","General accounting"],["الموارد البشرية والمرتبات","HR & payroll"]]},
   {ic:"🧾",n:{ar:"شركة خدمية",en:"Services"},m:[["العملاء CRM","Customers CRM"],["العقود والاشتراكات","Contracts & subscriptions"],["الفواتير والتحصيل","Invoicing & collections"],["إدارة المشاريع","Project management"],["تكاليف المشاريع والاستيراد","Project & import costs"],["الحسابات العامة","General accounting"],["الموارد البشرية والمرتبات","HR & payroll"]]},
   {ic:"🛵",n:{ar:"توصيل",en:"Delivery"},m:[["المشاوير والطلبات","Trips & orders"],["حساب باقات الموظفين","Employee packages"],["مستحقات المناديب","Courier payouts"],["تتبع الأداء","Performance tracking"],["التقارير","Reports"]]},
-  {ic:"🍽️",n:{ar:"مطعم",en:"Restaurant"},m:[["كاشير POS","POS"],["الريسبي","Recipes"],["المخزون","Inventory"],["تكلفة الصنف","Item cost"],["الورديات","Shifts"],["الدليفري","Delivery"]]},
+  {ic:"🍽️",n:{ar:"مطعم",en:"Restaurant"},m:[["كاشير POS","POS"],["الريسبي","Recipes"],["المخزون","Inventory"],["تكلفة الصنف","Item cost"],["الورديات","Shifts"],["الدليفري","Delivery"],["منيو إلكتروني وطلب أوتوماتيك","Digital menu & auto-ordering"]]},
   {ic:"🎓",n:{ar:"مركز تعليمي",en:"Training center"},m:[["الطلاب","Students"],["الكورسات والمجموعات","Courses & groups"],["الحضور والغياب","Attendance"],["الاشتراكات والتحصيل","Subscriptions & payments"],["المدرسين","Teachers"],["الحسابات","Accounting"]]},
 ];
 const COMMON = [["على Odoo","Built on Odoo"],["ربط مع SAP / QuickBooks","SAP / QuickBooks integration"],["الفاتورة الإلكترونية","E-invoicing"],["تعدد الفروع","Multi-branch"],["الصلاحيات والمستخدمين","Users & permissions"],["تقارير و Dashboards","Reports & dashboards"],["نسخة أوفلاين","Offline version"],["نسخة أونلاين","Online version"]];
 
-const FORM_TYPES = [["نظام ERP لمصنع","ERP for a factory"],["نظام ERP لشركة خدمية","ERP for a service company"],["تطوير / تخصيص Odoo","Odoo development / customization"],["مشروع SAP أو QuickBooks","SAP or QuickBooks project"],["برنامج محاسبة","Accounting software"],["نظام توصيل","Delivery system"],["برنامج مطعم / كافيه","Restaurant / café system"],["نظام لمركز تعليمي","Training center system"],["حاجة تانية","Something else"]];
+const FORM_TYPES = [["نظام ERP لمصنع","ERP for a factory"],["نظام ERP لشركة خدمية","ERP for a service company"],["تطوير / تخصيص Odoo","Odoo development / customization"],["مشروع SAP أو QuickBooks","SAP or QuickBooks project"],["برنامج محاسبة","Accounting software"],["نظام توصيل","Delivery system"],["برنامج مطعم / منيو إلكتروني","Restaurant / digital menu"],["حلول محاسبية / مراجعة الحسابات","Accounting solutions / review"],["نظام لمركز تعليمي","Training center system"],["حاجة تانية","Something else"]];
 
 const MSG = {
   ar:{
@@ -833,14 +891,15 @@ const MSG = {
     welcome:{t:"أهلاً بيك في موقعي 👋",p:"لو عندك فكرة نظام أو محتاج تطوير على Odoo، أنا متاح أسمعك دلوقتي.",act:"ابدأ محادثة"},
     exit:{t:"استنى ثانية! ✋",p:"قبل ما تمشي — ابعتلي فكرتك في رسالة واحدة وأنا أرد عليك بالحل.",act:"ابعت على واتساب",wa:"أهلاً يا محمد، عندي فكرة نظام وعايز أتكلم معاك"},
     sec:{
+      why:{t:"حساباتك مش مظبوطة؟ 🧮",p:"ابعتلي المشكلة وأنا أقولك السبب والحل الصح — بعين المحاسب قبل المبرمج.",act:"اسألني",wa:"أهلاً يا محمد، عندي مشكلة في الحسابات وعايز رأيك"},
       services:{t:"لسه بتتابع شغلك على إكسيل؟ 📊",p:"خليني أعملك نظام يجمع المخازن والحسابات والمبيعات في مكان واحد.",act:"عايز أعرف أكتر",wa:"أهلاً يا محمد، لسه بنشتغل على إكسيل وعايز نظام"},
       platforms:{t:"شغال على Odoo؟ 🟣",p:"محتاج موديول جديد أو تعديل أو ترقية إصدار؟ عندي خبرة من 13 للأحدث.",act:"كلمني عن Odoo",wa:"أهلاً يا محمد، محتاج تطوير على Odoo"},
       projects:{t:"عجبك مشروع؟ 👀",p:"أقدر أعملك نظام شبهه ومفصّل على طريقة شغلك بالظبط.",act:"اطلب نظام زيه",wa:"أهلاً يا محمد، عجبتني مشاريعك وعايز نظام لشركتي"},
       build:{t:"جرّب تصمم نظامك 🧩",p:"اختار الموديولات وابعتلي الطلب بضغطة واحدة.",act:""},
       clients:{t:"انضم لعملائي 🤝",p:"شركات في مصر والسعودية والإمارات بتشتغل على أنظمتي. شركتك تبقى الجاية؟",act:"ابدأ دلوقتي",wa:"أهلاً يا محمد، عايز أبدأ مشروع نظام لشركتي"},
     },
-    c1:"أهلاً بيك 👋 أنا محمد يونس، مطوّر أنظمة ERP و Odoo.", c2:"تحب أساعدك في إيه؟",
-    o1:["🏭 نظام لمصنع","🧾 نظام لشركة خدمية","🟣 تطوير Odoo","🔷 SAP / QuickBooks","🛵 نظام توصيل","💡 حاجة تانية"],
+    c1:"أهلاً بيك 👋 أنا محمد يونس، مطوّر أنظمة ERP و Odoo بخلفية محاسبية.", c2:"تحب أساعدك في إيه؟",
+    o1:["🏭 نظام لمصنع","🧾 نظام لشركة خدمية","🟣 تطوير Odoo","🔷 SAP / QuickBooks","🧮 حلول محاسبية","🍽️ نظام مطعم","🛵 نظام توصيل","💡 حاجة تانية"],
     c3:"حلو جداً 👌 النظام يشتغل إزاي؟", o2:["💻 أوفلاين","🌐 أونلاين","🔄 الاتنين","🤷 ساعدني أختار"],
     c4:"تمام! ابعتلي على الواتساب وهرد عليك بتصوّر مبدئي للحل 🚀", go:"💬 كمّل على واتساب",
     need:"محتاج", how:"طريقة التشغيل", hi:"أهلاً يا محمد 👋",
@@ -854,14 +913,15 @@ const MSG = {
     welcome:{t:"Welcome to my site 👋",p:"Have a system idea or need Odoo development? I'm available to chat right now.",act:"Start a chat"},
     exit:{t:"Wait a second! ✋",p:"Before you go — send me your idea in one message and I'll reply with a solution.",act:"Message on WhatsApp",wa:"Hi Mohamed, I have a system idea and would like to talk"},
     sec:{
+      why:{t:"Numbers not adding up? 🧮",p:"Send me the problem and I'll tell you the cause and the right fix — with an accountant's eye first.",act:"Ask me",wa:"Hi Mohamed, I have an accounting issue and would like your opinion"},
       services:{t:"Still running things on Excel? 📊",p:"Let me build you one system for inventory, accounting and sales.",act:"Tell me more",wa:"Hi Mohamed, we still work on Excel and need a proper system"},
       platforms:{t:"Running Odoo? 🟣",p:"Need a new module, a customization or a version upgrade? I've worked with v13 to the latest.",act:"Talk Odoo with me",wa:"Hi Mohamed, I need Odoo development"},
       projects:{t:"Like a project? 👀",p:"I can build you something similar, tailored exactly to your workflow.",act:"Get one like it",wa:"Hi Mohamed, I liked your projects and need a system for my company"},
       build:{t:"Design your own system 🧩",p:"Pick the modules and send me the request in one tap.",act:""},
       clients:{t:"Join my clients 🤝",p:"Companies in Egypt, Saudi Arabia and the UAE run on my systems. Is yours next?",act:"Start now",wa:"Hi Mohamed, I'd like to start a system project for my company"},
     },
-    c1:"Hi there 👋 I'm Mohamed Younis, an ERP & Odoo developer.", c2:"How can I help you?",
-    o1:["🏭 Factory system","🧾 Service company system","🟣 Odoo development","🔷 SAP / QuickBooks","🛵 Delivery system","💡 Something else"],
+    c1:"Hi there 👋 I'm Mohamed Younis, an accounting-minded ERP & Odoo developer.", c2:"How can I help you?",
+    o1:["🏭 Factory system","🧾 Service company system","🟣 Odoo development","🔷 SAP / QuickBooks","🧮 Accounting solutions","🍽️ Restaurant system","🛵 Delivery system","💡 Something else"],
     c3:"Great 👌 How should it run?", o2:["💻 Offline","🌐 Online","🔄 Both","🤷 Help me choose"],
     c4:"Perfect! Message me on WhatsApp and I'll reply with an initial solution 🚀", go:"💬 Continue on WhatsApp",
     need:"I need", how:"Deployment", hi:"Hi Mohamed 👋",
@@ -904,6 +964,10 @@ function renderAll(){
 
   const orb = TECH.filter(t => t.img).filter(t => ["Odoo","SAP","Python","PostgreSQL","React","Node.js","MongoDB","JavaScript"].includes(t.name));
   $("#orbit").innerHTML = orb.map((t, i) => `<div class="o" style="--a:${i * 360 / orb.length}deg"><div><img src="${t.img}" alt="${t.name}"></div></div>`).join("");
+
+  $("#whyList").innerHTML = WHY.map((w, i) => `
+    <div class="card glass spot tilt rv ${w.big ? 'hero-card' : ''}"><span class="num">0${i + 1}</span><div class="ic">${w.ic}</div><h3>${tr(w.h)}</h3><p>${tr(w.p)}</p></div>`).join("");
+  $("#quoteName").textContent = lang === "ar" ? CONFIG.nameAr : CONFIG.nameEn;
 
   $("#serviceList").innerHTML = SERVICES.map(s => `
     <div class="card glass spot tilt rv ${s.wide ? 'wide' : ''}"><div class="ic">${s.ic}</div><h3>${tr(s.h)}</h3><p>${tr(s.p)}</p>
@@ -1008,7 +1072,7 @@ function setLang(l){
   document.body.classList.remove("switching"); void document.body.offsetWidth; document.body.classList.add("switching");
   renderAll(); $$(".rv").forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add("in"); });
   clearTimeout(typeTimer); ci = 0; del = false; typeTick();
-  resetChat(); onScroll();
+  resetChat(); onScroll(); $("#toasts").innerHTML = "";
 }
 $("#langBtn").onclick = () => setLang(lang === "ar" ? "en" : "ar");
 
