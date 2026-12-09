@@ -95,7 +95,7 @@ h2::before{content:"";width:3mm;height:7mm;border-radius:2mm;background:linear-g
       <div class="certs">${certs.map(c => `<span class="cert">${c[0] ? `<img src="${A('assets/tech/' + c[0])}">` : '<span class="cpa">CPA</span>'}${c[1]}</span>`).join('')}</div>
     </div></div></div>
   <div class="stats">
-    <div class="st"><b>6+</b><span>${T.years}</span></div><div class="st"><b>20+</b><span>${T.projects}</span></div>
+    <div class="st"><b>8+</b><span>${T.years}</span></div><div class="st"><b>20+</b><span>${T.projects}</span></div>
     <div class="st"><b>5</b><span>${T.countries}</span><span>🇪🇬 🇸🇦 🇦🇪 🇮🇹 🇹🇳</span></div><div class="st"><b>13→</b><span>${T.odoo}</span></div>
   </div>
   <h2>${strip(L.hWhy)}</h2>
