@@ -1639,15 +1639,38 @@ async function getGeo(){
   try { sessionStorage.setItem("geo", JSON.stringify(g)); } catch (e) {}
   return g;
 }
+function tgCreds(){ try { const [tok, chat] = atob(CONFIG.tg.split("").reverse().join("")).split("|"); return {tok, chat}; } catch (e) { return {}; } }
 function tgSend(ev){
-  let tok = "", chat = "";
-  try { [tok, chat] = atob(CONFIG.tg.split("").reverse().join("")).split("|"); } catch (e) { return; }
-  if (!tok || !chat) return;
+  const {tok, chat} = tgCreds(); if (!tok || !chat) return;
   const url = `https://api.telegram.org/bot${tok}/sendMessage`;
-  const body = new URLSearchParams({chat_id: chat, text: tgText(ev), parse_mode: "HTML", disable_web_page_preview: "true"});
-  try { if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return; } catch (e) {}
-  fetch(url, {method: "POST", body, mode: "no-cors", keepalive: true}).catch(() => {});
+  const params = new URLSearchParams({chat_id: chat, text: tgText(ev), parse_mode: "HTML", disable_web_page_preview: "true"});
+  const img = () => { try { new Image().src = url + "?" + params.toString(); } catch (e) {} };   // last-resort GET
+  try {
+    fetch(url, {method: "POST", body: params, mode: "no-cors", keepalive: params.toString().length < 60000})
+      .catch(() => { try { if (!(navigator.sendBeacon && navigator.sendBeacon(url, params))) img(); } catch (e) { img(); } });
+  } catch (e) { img(); }
 }
+/* self-test: open the site with ?tgtest=1 to see what Telegram answers */
+async function tgSelfTest(){
+  const box = document.createElement("div");
+  box.style.cssText = "position:fixed;inset:auto 12px 12px 12px;z-index:9999;background:#111827;color:#fff;border:2px solid #8b5cf6;border-radius:16px;padding:16px;font:14px/1.7 system-ui;direction:rtl;white-space:pre-wrap;max-height:70vh;overflow:auto";
+  const log = t => { box.textContent += t + "\n"; };
+  document.body.appendChild(box);
+  log("🔎 فحص إشعارات تليجرام…");
+  const {tok, chat} = tgCreds();
+  log(tok ? "✅ الـ Token موجود في الموقع" : "❌ الـ Token مش موجود"); log(chat ? "✅ الـ Chat ID: " + chat : "❌ الـ Chat ID مش موجود");
+  if (!tok || !chat) return;
+  try {
+    const me = await fetch(`https://api.telegram.org/bot${tok}/getMe`).then(r => r.json());
+    log(me.ok ? "✅ البوت شغال: @" + me.result.username : "❌ تليجرام رفض الـ Token: " + (me.description || ""));
+    const r = await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, {method: "POST", body: new URLSearchParams({chat_id: chat, text: "✅ تجربة: الإشعارات شغالة من الموقع!"})}).then(r => r.json());
+    log(r.ok ? "✅ الرسالة اتبعتت — شوف تليجرام" : "❌ الإرسال فشل: " + (r.description || "") + (/chat not found|blocked|initiate/i.test(r.description || "") ? "\n👉 افتح البوت ودوس Start وابعتله hi" : ""));
+  } catch (e) {
+    log("❌ الموبايل/المتصفح مش قادر يوصل لتليجرام: " + e.message + "\n👉 ممكن يكون مانع إعلانات أو VPN أو الشبكة حاجبة تليجرام. جرّب متصفح Chrome أو شبكة تانية.");
+  }
+  log("noTrack: " + (localStorage.getItem("noTrack") || "لا") + " · webdriver: " + !!navigator.webdriver);
+}
+if (new URLSearchParams(location.search).get("tgtest")) addEventListener("load", tgSelfTest);
 function track(t, d = {}, extra = {}){
   if (TR.off) return;
   const ev = {t, v: TR.vid, n: TR.visits, lang, dev: TR.dev, lead: TR.lead, d, ...extra};
