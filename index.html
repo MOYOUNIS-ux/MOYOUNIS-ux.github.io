@@ -30,6 +30,10 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 img{max-width:100%}
 ::selection{background:var(--v);color:#fff}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px;border-radius:10px}
+input,textarea,select{caret-color:var(--c);accent-color:var(--c)}
+html{accent-color:var(--v)}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--v) var(--bg)}}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:linear-gradient(var(--c),var(--v));border-radius:10px}
 body.switching main,body.switching header{animation:langFade .5s ease}
@@ -330,8 +334,8 @@ form{padding:36px;display:grid;gap:16px}
 footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--stroke)}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(40px) scale(.97);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1),filter .8s}
-.rv.in{opacity:1;transform:none;filter:none}
+.rv{opacity:0;transform:translateY(32px) scale(.97);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
 .rv.in.tilt{transition:transform .25s ease,border-color .3s,box-shadow .3s}
 
 /* toasts */
@@ -345,8 +349,8 @@ footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:.9rem
 .toast .av img{width:100%;height:100%;object-fit:cover}
 .toast b{display:block;font-size:.95rem;margin-bottom:2px;padding-inline-end:14px}
 .toast p{color:var(--muted);font-size:.88rem;line-height:1.6}
-.toast .act{display:inline-block;margin-top:8px;font-size:.85rem;font-weight:600;color:var(--c)}
-.toast .x{position:absolute;top:8px;inset-inline-end:10px;color:var(--muted);font-size:1.1rem;line-height:1}
+.toast .act{display:inline-block;margin-top:4px;padding:8px 0;font-size:.85rem;font-weight:600;color:var(--c)}
+.toast .x{position:absolute;top:2px;inset-inline-end:2px;width:36px;height:36px;display:grid;place-items:center;border-radius:12px;color:var(--muted);font-size:1.2rem;line-height:1;transition:.2s}.toast .x:hover{background:var(--glass2);color:#fff}
 .toast .bar{position:absolute;bottom:0;inset-inline-start:0;height:3px;background:var(--grad);animation:bar 9s linear forwards}
 @keyframes bar{from{width:100%}to{width:0}}
 
@@ -1261,7 +1265,13 @@ if (fine && !reduce) {
 
 /* scroll */
 const nav = $("#nav");
+let revealQueued = false;
+function revealPassed(){            // anything already scrolled into or past the viewport must be visible, even if the observer missed it
+  revealQueued = false;
+  $$(".rv:not(.in)").forEach(el => { if (el.getBoundingClientRect().top < innerHeight * .95) { el.classList.add("in"); io.unobserve(el); el.querySelectorAll("[data-count]").forEach(countUp); } });
+}
 function onScroll(){
+  if (!revealQueued) { revealQueued = true; setTimeout(revealPassed, 250); }
   const h = document.documentElement, p = h.scrollTop / (h.scrollHeight - h.clientHeight);
   $("#progress").style.width = p * 100 + "%";
   nav.classList.toggle("scrolled", h.scrollTop > 40);
@@ -1718,9 +1728,15 @@ document.addEventListener("click", e => {
 renderAll(); renderDocks(); renderBooking(); typeTick(); onScroll();
 addEventListener("load", () => {
   setTimeout(() => $("#loader").classList.add("done"), 500);
-  setTimeout(() => {
+  const welcome = () => {
     if (toastCount === 0 && !chat.classList.contains("open")) { toastCount++; lastToast = Date.now();
       const w = M().welcome; toast({t:w.t, p:w.p, act:w.act, onAct:() => chatToggle(true)}); }
+  };
+  setTimeout(() => {
+    // on phones the toast would cover the hero's headline: wait until the visitor has scrolled past it
+    if (!matchMedia("(max-width: 700px)").matches || scrollY > innerHeight * .9) return welcome();
+    const onS = () => { if (scrollY > innerHeight * .9) { removeEventListener("scroll", onS); setTimeout(welcome, 1200); } };
+    addEventListener("scroll", onS, {passive: true});
   }, 6000);
   setTimeout(() => {
     if (!chat.classList.contains("open") && !$("#chatBtn .dotn")) { const d = document.createElement("span"); d.className = "dotn"; d.textContent = "1"; $("#chatBtn").appendChild(d); }
